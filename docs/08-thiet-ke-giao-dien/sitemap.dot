@@ -1,0 +1,43 @@
+digraph Site {
+graph [rankdir=LR,bgcolor="white",pad=.25,nodesep=.20,ranksep=.52,fontname="DejaVu Sans",label="SITEMAP · QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ",labelloc=t,fontsize=20];
+node [shape=box,style="rounded,filled",fillcolor="#f4f6f7",color="#8798a2",fontname="DejaVu Sans",fontsize=11,margin=".15,.10"];
+edge [color="#7a8a95",arrowsize=.65];
+"login" [label="UI-01\nChọn vai trò"];
+"home" [label="UI-02\nTổng quan"];
+"sales" [label="UI-03\nBán hàng tại quầy"];
+"invoices" [label="UI-04\nDanh sách hóa đơn"];
+"invoice" [label="UI-05\nChi tiết hóa đơn"];
+"returns" [label="UI-06\nDanh sách đổi trả"];
+"new-return" [label="UI-07\nTiếp nhận yêu cầu"];
+"return" [label="UI-08\nChi tiết đổi trả"];
+"approvals" [label="UI-09\nPhê duyệt"];
+"refunds" [label="UI-10\nHoàn tiền & đối soát"];
+"refund" [label="UI-11\nChi tiết nghĩa vụ"];
+"catalog" [label="UI-12\nSản phẩm & giá"];
+"inventory" [label="UI-13\nKho hàng"];
+"customers" [label="UI-14\nKhách hàng"];
+"reports" [label="UI-15\nBáo cáo"];
+"shift" [label="UI-16\nĐối soát cuối ca"];
+"staff" [label="UI-17\nTài khoản & quyền"];
+"audit" [label="UI-18\nNhật ký thao tác"];
+subgraph cluster_0 { label="Giao dịch"; color="#dce3e8"; style="rounded"; fontname="DejaVu Sans"; "sales";"invoices";"returns";"approvals";"refunds";"invoice";"new-return";"return";"refund"; }
+subgraph cluster_1 { label="Vận hành"; color="#dce3e8"; style="rounded"; fontname="DejaVu Sans"; "catalog";"inventory";"customers";"reports";"shift"; }
+subgraph cluster_2 { label="Quản trị"; color="#dce3e8"; style="rounded"; fontname="DejaVu Sans"; "staff";"audit"; }
+"login" -> "home";
+"home" -> "sales";
+"home" -> "invoices";
+"invoices" -> "invoice";
+"home" -> "returns";
+"returns" -> "new-return";
+"returns" -> "return";
+"home" -> "approvals";
+"home" -> "refunds";
+"refunds" -> "refund";
+"home" -> "catalog";
+"home" -> "inventory";
+"home" -> "customers";
+"home" -> "reports";
+"home" -> "shift";
+"home" -> "staff";
+"home" -> "audit";
+}

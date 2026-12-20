@@ -1,6 +1,6 @@
 # Hệ thống quản lý bán hàng và đổi trả
 
-**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.7
+**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.8
 
 Dự án mô phỏng bài toán quản lý bán hàng tại cửa hàng bán lẻ, từ lập hóa đơn, ghi nhận thanh toán và xuất kho đến tiếp nhận đổi/trả hàng, phê duyệt ngoại lệ, hoàn tiền và đối soát doanh thu.
 
@@ -106,6 +106,22 @@ Kiểm tra: `python tools/validate_system_models.py`. Đây là mô hình thiế
 
 Kiểm tra: `python tools/validate_acceptance.py`. **Tất cả 139 case và 15 UAT chưa chạy**; đây là bộ thiết kế nghiệm thu, không phải bằng chứng đã triển khai hoặc nghiệm thu MVP.
 
+## Tài liệu Phase 08 — Sitemap, Wireframe, UI/UX và Prototype tương tác
+
+**Trải nghiệm:** tải toàn bộ repository (Code → Download ZIP), giải nén rồi mở `docs/prototype/index.html` trên trình duyệt. Không cần cài đặt hoặc đăng nhập. Chọn vai trò demo để thực hiện và bàn giao các hồ sơ. Thư mục `docs` đã sẵn sàng phục vụ tĩnh; chưa xác nhận GitHub Pages đã xuất bản.
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Tổng quan Phase 08](docs/08-thiet-ke-giao-dien/01-tong-quan.md) | Phạm vi, quyết định và giới hạn |
+| [Sitemap](docs/08-thiet-ke-giao-dien/02-sitemap.md) | 18 màn hình, 6 vai trò, cây điều hướng |
+| [Wireframe](docs/08-thiet-ke-giao-dien/03-wireframe.md) | 10 khung low-fidelity (SVG) |
+| [UI/UX Specification](docs/08-thiet-ke-giao-dien/04-uiux-spec.md) | Design system, dữ liệu và hành vi màn hình |
+| [Truy vết UI](docs/08-thiet-ke-giao-dien/05-truy-vet-ui.md) · [CSV](docs/08-thiet-ke-giao-dien/ui-rtm.csv) | 48 FR → UC, US, AC, TC, UAT → UI; ghi rõ giới hạn |
+| [Hướng dẫn demo](docs/08-thiet-ke-giao-dien/06-huong-dan-demo.md) | 8 kịch bản nghiệp vụ qua nhiều vai trò |
+| [Prototype](docs/prototype/) · [Kiểm tra](docs/08-thiet-ke-giao-dien/07-kiem-tra-phase-08.md) | HTML/CSS/JS; 17 test model, 56 tổ hợp render DOM harness |
+
+**Lưu ý:** prototype frontend dữ liệu mẫu cục bộ, không phải hệ thống thật; chưa kiểm thử bố cục trên browser thực hoặc nghiệm thu MVP. Các TC/NT/UAT gốc vẫn chưa chạy.
+
 ## Lộ trình BA Portfolio
 
 | Phase | Đầu ra | Trạng thái nội dung |
@@ -117,7 +133,7 @@ Kiểm tra: `python tools/validate_acceptance.py`. **Tất cả 139 case và 15 
 | 05 | Use Case Diagram, Use Case Specification | Hoàn thành 46 UC, 11 sơ đồ và đặc tả; đã soát xét tài liệu |
 | 06 | Activity, Sequence, State, ERD, Data Dictionary | Hoàn thành 29 sơ đồ, 38 thực thể, 322 trường và truy vết 46 UC |
 | 07 | User Story, Acceptance Criteria, Test Case, UAT, RTM | Hoàn thành 46 US, 124 AC, 139 case, 15 UAT và RTM 63 yêu cầu; chưa thực thi |
-| 08 | Wireframe, Prototype tiếng Việt | Chưa thực hiện |
+| 08 | Sitemap, Wireframe, UI/UX, Prototype tiếng Việt | Hoàn thành 18 màn hình, 10 khung, truy vết 48 FR; mô phỏng frontend |
 | 09 | Rà soát và hoàn thiện Portfolio | Chưa thực hiện |
 
 ## Cách đọc dự án

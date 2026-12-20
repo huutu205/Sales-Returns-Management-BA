@@ -1,0 +1,226 @@
+[
+  {
+    "id": "UI-01",
+    "route": "login",
+    "title": "Chọn vai trò",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL",
+      "KT",
+      "QT"
+    ],
+    "goal": "Đăng nhập demo, đăng xuất",
+    "parent": ""
+  },
+  {
+    "id": "UI-02",
+    "route": "home",
+    "title": "Tổng quan",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL",
+      "KT",
+      "QT"
+    ],
+    "goal": "Công việc cần xử lý theo vai trò",
+    "parent": "login"
+  },
+  {
+    "id": "UI-03",
+    "route": "sales",
+    "title": "Bán hàng tại quầy",
+    "roles": [
+      "TN"
+    ],
+    "goal": "Giỏ hàng, ưu đãi, tổng tiền, giữ tồn",
+    "parent": "home"
+  },
+  {
+    "id": "UI-04",
+    "route": "invoices",
+    "title": "Danh sách hóa đơn",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL",
+      "KT"
+    ],
+    "goal": "Tìm hóa đơn và trạng thái",
+    "parent": "home"
+  },
+  {
+    "id": "UI-05",
+    "route": "invoice",
+    "title": "Chi tiết hóa đơn",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL",
+      "KT"
+    ],
+    "goal": "Thu, đối soát, hoàn tất, hủy, giao hàng",
+    "parent": "invoices"
+  },
+  {
+    "id": "UI-06",
+    "route": "returns",
+    "title": "Danh sách đổi trả",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL",
+      "KT"
+    ],
+    "goal": "Tìm yêu cầu, trạng thái thực hiện",
+    "parent": "home"
+  },
+  {
+    "id": "UI-07",
+    "route": "new-return",
+    "title": "Tiếp nhận yêu cầu",
+    "roles": [
+      "DT"
+    ],
+    "goal": "Chọn nguồn, vị trí, lý do và hàng thay thế",
+    "parent": "returns"
+  },
+  {
+    "id": "UI-08",
+    "route": "return",
+    "title": "Chi tiết đổi trả",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL",
+      "KT"
+    ],
+    "goal": "Kiểm hàng, gửi, duyệt, thu thêm, chấp nhận và bàn giao",
+    "parent": "returns"
+  },
+  {
+    "id": "UI-09",
+    "route": "approvals",
+    "title": "Phê duyệt",
+    "roles": [
+      "QL"
+    ],
+    "goal": "Duyệt ngoại lệ, hủy có thu, điều chỉnh tồn",
+    "parent": "home"
+  },
+  {
+    "id": "UI-10",
+    "route": "refunds",
+    "title": "Hoàn tiền & đối soát",
+    "roles": [
+      "QL",
+      "KT"
+    ],
+    "goal": "Danh sách nghĩa vụ và số dư",
+    "parent": "home"
+  },
+  {
+    "id": "UI-11",
+    "route": "refund",
+    "title": "Chi tiết nghĩa vụ",
+    "roles": [
+      "QL",
+      "KT"
+    ],
+    "goal": "Chuẩn bị chi, kết quả, đối soát N/P/H",
+    "parent": "refunds"
+  },
+  {
+    "id": "UI-12",
+    "route": "catalog",
+    "title": "Sản phẩm & giá",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL"
+    ],
+    "goal": "Tra cứu SKU, cấu hình mẫu của quản lý",
+    "parent": "home"
+  },
+  {
+    "id": "UI-13",
+    "route": "inventory",
+    "title": "Kho hàng",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL"
+    ],
+    "goal": "B/R/U/Q, nhập và điều chỉnh đã duyệt",
+    "parent": "home"
+  },
+  {
+    "id": "UI-14",
+    "route": "customers",
+    "title": "Khách hàng",
+    "roles": [
+      "TN",
+      "DT",
+      "QL"
+    ],
+    "goal": "Hồ sơ tùy chọn, ẩn liên hệ",
+    "parent": "home"
+  },
+  {
+    "id": "UI-15",
+    "route": "reports",
+    "title": "Báo cáo",
+    "roles": [
+      "QL",
+      "KT"
+    ],
+    "goal": "Doanh số, giá trị trả, dòng tiền, nghĩa vụ",
+    "parent": "home"
+  },
+  {
+    "id": "UI-16",
+    "route": "shift",
+    "title": "Đối soát cuối ca",
+    "roles": [
+      "TN",
+      "DT",
+      "KHO",
+      "QL",
+      "KT"
+    ],
+    "goal": "Sự việc mở và bàn giao",
+    "parent": "home"
+  },
+  {
+    "id": "UI-17",
+    "route": "staff",
+    "title": "Tài khoản & quyền",
+    "roles": [
+      "QL",
+      "QT"
+    ],
+    "goal": "Căn cứ cấp quyền, áp dụng demo",
+    "parent": "home"
+  },
+  {
+    "id": "UI-18",
+    "route": "audit",
+    "title": "Nhật ký thao tác",
+    "roles": [
+      "QL",
+      "KT",
+      "QT"
+    ],
+    "goal": "Tra cứu nhật ký theo vai trò",
+    "parent": "home"
+  }
+]

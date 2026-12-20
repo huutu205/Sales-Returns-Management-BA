@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Danh sách hóa đơn">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#293741}.head{font-size:25px;font-weight:bold}.sm{font-size:14px}.lab{font-size:17px;font-weight:bold}.mut{fill:#63727c}</style>
+<rect x="0" y="0" width="1200" height="720" rx="0" fill="#f4f5f6" stroke="#d1d5d8"/>
+<rect x="0" y="0" width="218" height="720" rx="0" fill="#e5e8eb" stroke="#d2d7dc"/>
+<text class="lab" x="22" y="38">Bán hàng &amp; Đổi trả</text>
+<rect x="15" y="68" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="91">Tổng quan</text>
+<rect x="15" y="115" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="138">Bán hàng</text>
+<rect x="15" y="162" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="185">Hóa đơn</text>
+<rect x="15" y="209" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="232">Đổi trả</text>
+<rect x="15" y="256" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="279">Phê duyệt</text>
+<rect x="15" y="303" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="326">Hoàn tiền</text>
+<rect x="15" y="350" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="373">Sản phẩm</text>
+<rect x="15" y="397" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="420">Kho hàng</text>
+<rect x="15" y="444" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="467">Báo cáo</text>
+<rect x="15" y="491" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="514">Đối soát cuối ca</text>
+<rect x="218" y="0" width="982" height="58" rx="0" fill="#fff" stroke="#d1d5d8"/>
+<text class="sm" x="245" y="35">Cửa hàng mẫu</text>
+<text class="sm" x="890" y="35">Vai trò demo  ▾</text>
+<text class="head" x="245" y="103">Danh sách hóa đơn</text>
+<text class="sm" x="245" y="132">Tra cứu hóa đơn</text>
+<rect x="245" y="158" width="923" height="98" rx="6" fill="#fff" stroke="#b7c0c7"/>
+<text class="sm" x="260.0" y="183">Tìm hóa đơn / SKU</text>
+<rect x="260.0" y="200" width="430.5" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="706.5" y="183">Lọc trạng thái</text>
+<rect x="706.5" y="200" width="430.5" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<rect x="245" y="271" width="923" height="98" rx="6" fill="#fff" stroke="#b7c0c7"/>
+<text class="sm" x="260.0" y="296">Mã hóa đơn</text>
+<rect x="260.0" y="313" width="207.25" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="483.25" y="296">Ngày / loại</text>
+<rect x="483.25" y="313" width="207.25" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="706.5" y="296">Giá trị</text>
+<rect x="706.5" y="313" width="207.25" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="929.75" y="296">Trạng thái</text>
+<rect x="929.75" y="313" width="207.25" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<rect x="245" y="384" width="923" height="98" rx="6" fill="#fff" stroke="#b7c0c7"/>
+<text class="sm" x="260.0" y="409">HD-E01</text>
+<rect x="260.0" y="426" width="207.25" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="483.25" y="409">18/12/2026</text>
+<rect x="483.25" y="426" width="207.25" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="706.5" y="409">289.999 ₫</text>
+<rect x="706.5" y="426" width="207.25" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="929.75" y="409">Hoàn tất</text>
+<rect x="929.75" y="426" width="207.25" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="22" y="699">UI-04 · Khung bố cục tĩnh</text>
+</svg>

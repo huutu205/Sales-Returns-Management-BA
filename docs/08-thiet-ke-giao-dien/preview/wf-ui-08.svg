@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Chi tiết đổi trả">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#293741}.head{font-size:25px;font-weight:bold}.sm{font-size:14px}.lab{font-size:17px;font-weight:bold}.mut{fill:#63727c}</style>
+<rect x="0" y="0" width="1200" height="720" rx="0" fill="#f4f5f6" stroke="#d1d5d8"/>
+<rect x="0" y="0" width="218" height="720" rx="0" fill="#e5e8eb" stroke="#d2d7dc"/>
+<text class="lab" x="22" y="38">Bán hàng &amp; Đổi trả</text>
+<rect x="15" y="68" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="91">Tổng quan</text>
+<rect x="15" y="115" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="138">Bán hàng</text>
+<rect x="15" y="162" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="185">Hóa đơn</text>
+<rect x="15" y="209" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="232">Đổi trả</text>
+<rect x="15" y="256" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="279">Phê duyệt</text>
+<rect x="15" y="303" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="326">Hoàn tiền</text>
+<rect x="15" y="350" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="373">Sản phẩm</text>
+<rect x="15" y="397" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="420">Kho hàng</text>
+<rect x="15" y="444" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="467">Báo cáo</text>
+<rect x="15" y="491" width="188" height="35" rx="6" fill="#f1f3f4" stroke="#d3dade"/>
+<text class="sm" x="29" y="514">Đối soát cuối ca</text>
+<rect x="218" y="0" width="982" height="58" rx="0" fill="#fff" stroke="#d1d5d8"/>
+<text class="sm" x="245" y="35">Cửa hàng mẫu</text>
+<text class="sm" x="890" y="35">Vai trò demo  ▾</text>
+<text class="head" x="245" y="103">Chi tiết đổi trả</text>
+<text class="sm" x="245" y="132">Hồ sơ, trạng thái, phiên bản duyệt</text>
+<rect x="245" y="158" width="620" height="98" rx="6" fill="#fff" stroke="#b7c0c7"/>
+<text class="sm" x="260.0" y="183">Hóa đơn nguồn</text>
+<rect x="260.0" y="200" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="456.66666666666663" y="183">Lý do</text>
+<rect x="456.66666666666663" y="200" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="653.3333333333333" y="183">Điều kiện</text>
+<rect x="653.3333333333333" y="200" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<rect x="245" y="271" width="620" height="98" rx="6" fill="#fff" stroke="#b7c0c7"/>
+<text class="sm" x="260.0" y="296">Hàng nhận</text>
+<rect x="260.0" y="313" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="456.66666666666663" y="296">Đạt / không đạt</text>
+<rect x="456.66666666666663" y="313" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="653.3333333333333" y="296">Kết quả kiểm</text>
+<rect x="653.3333333333333" y="313" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<rect x="245" y="384" width="620" height="98" rx="6" fill="#fff" stroke="#b7c0c7"/>
+<text class="sm" x="260.0" y="409">Phê duyệt</text>
+<rect x="260.0" y="426" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="456.66666666666663" y="409">Thu thêm / chấp nhận</text>
+<rect x="456.66666666666663" y="426" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<text class="sm" x="653.3333333333333" y="409">Bàn giao</text>
+<rect x="653.3333333333333" y="426" width="180.66666666666666" height="32" rx="6" fill="#f4f5f6" stroke="#c6cdd2"/>
+<rect x="885" y="158" width="283" height="395" rx="6" fill="#fff" stroke="#b7c0c7"/>
+<text class="lab" x="903" y="193">Tóm tắt nghiệp vụ</text>
+<text class="sm" x="903" y="238">C / S / K</text>
+<rect x="1091" y="223" width="58" height="20" rx="2" fill="#e1e5e8" stroke="#e1e5e8"/>
+<text class="sm" x="903" y="285">T / F</text>
+<rect x="1091" y="270" width="58" height="20" rx="2" fill="#e1e5e8" stroke="#e1e5e8"/>
+<text class="sm" x="903" y="332">Trạng thái</text>
+<rect x="1091" y="317" width="58" height="20" rx="2" fill="#e1e5e8" stroke="#e1e5e8"/>
+<rect x="903" y="487" width="247" height="44" rx="6" fill="#c4cdd3" stroke="#aab6be"/>
+<text class="sm" x="915" y="514">Thao tác đúng vai trò</text>
+<text class="sm" x="22" y="699">UI-08 · Khung bố cục tĩnh</text>
+</svg>

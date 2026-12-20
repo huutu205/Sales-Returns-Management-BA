@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" role="img" aria-label="Chọn vai trò">
+<style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#293741}.head{font-size:25px;font-weight:bold}.sm{font-size:14px}.lab{font-size:17px;font-weight:bold}.mut{fill:#63727c}</style>
+<rect x="0" y="0" width="1200" height="720" rx="0" fill="#f4f5f6" stroke="#d1d5d8"/>
+<rect x="270" y="88" width="660" height="535" rx="6" fill="#fff" stroke="#b7c0c7"/>
+<text class="head" x="315" y="150">Chọn vai trò</text>
+<text class="lab" x="315" y="190">Chọn vai trò để bắt đầu</text>
+<rect x="315" y="235" width="172" height="84" rx="6" fill="#f1f2f3" stroke="#b7c0c7"/>
+<text class="sm" x="331" y="280">Thu ngân</text>
+<rect x="501" y="235" width="172" height="84" rx="6" fill="#f1f2f3" stroke="#b7c0c7"/>
+<text class="sm" x="517" y="280">Nhân viên đổi trả</text>
+<rect x="687" y="235" width="172" height="84" rx="6" fill="#f1f2f3" stroke="#b7c0c7"/>
+<text class="sm" x="703" y="280">Nhân viên kho</text>
+<rect x="315" y="337" width="172" height="84" rx="6" fill="#f1f2f3" stroke="#b7c0c7"/>
+<text class="sm" x="331" y="382">Quản lý</text>
+<rect x="501" y="337" width="172" height="84" rx="6" fill="#f1f2f3" stroke="#b7c0c7"/>
+<text class="sm" x="517" y="382">Kế toán</text>
+<rect x="687" y="337" width="172" height="84" rx="6" fill="#f1f2f3" stroke="#b7c0c7"/>
+<text class="sm" x="703" y="382">Quản trị</text>
+<text class="mut" x="315" y="530">Dữ liệu mô phỏng · Không cần tài khoản thật</text>
+<text class="sm" x="22" y="699">UI-01 · Khung bố cục tĩnh</text>
+</svg>
