@@ -1,0 +1,1985 @@
+[
+  {
+    "id": "US-01",
+    "uc": "UC-01",
+    "group": "01",
+    "title": "Đăng nhập",
+    "persona": "Nhân viên",
+    "want": "đăng nhập bằng tài khoản nội bộ",
+    "value": "truy cập công việc đúng vai trò",
+    "criteria": [
+      {
+        "id": "AC-01.01",
+        "fr": [
+          "FR-01",
+          "FR-03"
+        ],
+        "kind": "Chính",
+        "title": "Đăng nhập hợp lệ",
+        "given": "Tài khoản TN-A hoạt động, có quyền bán trong ca C01; thông tin xác thực demo hợp lệ.",
+        "when": "Mở trang đăng nhập; nhập TN-A và mật khẩu demo hợp lệ; xác nhận.",
+        "then": "Cấp phiên TN-A; menu bán/tra cứu trong phạm vi; không có quyền xác minh chi."
+      },
+      {
+        "id": "AC-01.02",
+        "fr": [
+          "FR-01"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Sai hoặc khóa",
+        "given": "TN-A hoạt động, TN-B đã ngừng; không có phiên.",
+        "when": "Thử TN-A với mật khẩu sai; thử TN-B với mật khẩu đúng.",
+        "then": "Cả hai không có phiên; thông báo tiếng Việt không lộ bí mật; không truy cập chức năng bảo vệ."
+      },
+      {
+        "id": "AC-01.03",
+        "fr": [
+          "FR-03"
+        ],
+        "kind": "Quyền",
+        "title": "Truy cập trực tiếp",
+        "given": "TN-A đã đăng nhập, lần chi LC-001 thuộc KT.",
+        "when": "Mở trực tiếp ID LC-001 và thử xác minh chi.",
+        "then": "Từ chối truy cập/thao tác ngoài quyền; dữ liệu chi và P/H không đổi."
+      }
+    ]
+  },
+  {
+    "id": "US-02",
+    "uc": "UC-02",
+    "group": "01",
+    "title": "Đăng xuất",
+    "persona": "Nhân viên",
+    "want": "đăng xuất an toàn",
+    "value": "người dùng máy sau không dùng phiên của tôi",
+    "criteria": [
+      {
+        "id": "AC-02.01",
+        "fr": [
+          "FR-01"
+        ],
+        "kind": "Chính",
+        "title": "Thu hồi phiên",
+        "given": "TN-A có phiên hợp lệ đang xem hóa đơn.",
+        "when": "Đăng xuất; dùng lại phiên cũ để tải hóa đơn.",
+        "then": "Phiên bị thu hồi; yêu cầu bảo vệ bị chặn và yêu cầu đăng nhập lại."
+      },
+      {
+        "id": "AC-02.02",
+        "fr": [
+          "FR-01",
+          "FR-03"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Quay lại màn hình cũ",
+        "given": "Đã đăng xuất khỏi ca, trình duyệt còn màn hình trước đó.",
+        "when": "Quay lại trang và thử lưu hóa đơn nháp; tải lại.",
+        "then": "Không ghi nháp, không đọc thêm dữ liệu bảo vệ bằng phiên cũ."
+      }
+    ]
+  },
+  {
+    "id": "US-03",
+    "uc": "UC-03",
+    "group": "01",
+    "title": "Xác nhận yêu cầu cấp quyền",
+    "persona": "Quản lý cửa hàng",
+    "want": "xác nhận căn cứ cấp/thu hồi vai trò",
+    "value": "không trao quyền nghiệp vụ tùy tiện",
+    "criteria": [
+      {
+        "id": "AC-03.01",
+        "fr": [
+          "FR-02",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Xác nhận cấp quyền",
+        "given": "Hồ sơ nhân viên TN-B hoạt động; đề nghị quyền TN cho ca C01, căn cứ YC-Q01.",
+        "when": "QL-A kiểm tra căn cứ; xác nhận quyền TN cho TN-B.",
+        "then": "Lưu quyết định đúng nhân viên/vai trò/phạm vi, QL-A, giờ và căn cứ; chưa tự gán quyền kỹ thuật."
+      },
+      {
+        "id": "AC-03.02",
+        "fr": [
+          "FR-02",
+          "FR-03"
+        ],
+        "kind": "Quyền",
+        "title": "Thiếu căn cứ hoặc sai thẩm quyền",
+        "given": "YC-Q02 đề nghị cấp KT cho TN-B nhưng thiếu căn cứ nghiệp vụ; QT-A không có quyền xác nhận QL.",
+        "when": "QL-A thử xác nhận yêu cầu thiếu căn cứ; QT-A thử xác nhận thay QL.",
+        "then": "Từ chối hoặc giữ chờ bổ sung căn cứ đúng thẩm quyền; không phát sinh quyền."
+      }
+    ]
+  },
+  {
+    "id": "US-04",
+    "uc": "UC-04",
+    "group": "01",
+    "title": "Quản lý tài khoản và quyền",
+    "persona": "Quản trị viên",
+    "want": "quản lý tài khoản theo quyết định hợp lệ",
+    "value": "duy trì danh tính và quyền có kiểm soát",
+    "criteria": [
+      {
+        "id": "AC-04.01",
+        "fr": [
+          "FR-02",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Cấp quyền có căn cứ",
+        "given": "YC-Q01 đã được QL độc lập xác nhận cho TN-B; QT-A không có quyền tài chính mặc định.",
+        "when": "QT-A gán vai trò TN đúng YC-Q01; đọc lịch sử quyền.",
+        "then": "Quyền TN có hiệu lực đúng phạm vi; lưu căn cứ, QT-A, quyền trước/sau."
+      },
+      {
+        "id": "AC-04.02",
+        "fr": [
+          "FR-02",
+          "FR-03"
+        ],
+        "kind": "Quyền",
+        "title": "Cấp quyền không căn cứ",
+        "given": "QT-A có quyền quản trị nhưng không có xác nhận cấp KT cho TN-B.",
+        "when": "Thử gán KT; thử trực tiếp xác minh chi bằng QT-A.",
+        "then": "Từ chối cả hai; không tạo quyền tài chính hoặc sự kiện chi."
+      },
+      {
+        "id": "AC-04.03",
+        "fr": [
+          "FR-02",
+          "FR-04"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Thu hồi giữa phiên",
+        "given": "TN-B đang có phiên và có hóa đơn lịch sử; có căn cứ ngừng hoạt động.",
+        "when": "QT-A ngừng TN-B theo căn cứ; TN-B gửi thao tác tiếp theo.",
+        "then": "Chặn thao tác; lịch sử hóa đơn vẫn liên kết TN-B; ghi lần thay đổi."
+      },
+      {
+        "id": "AC-04.04",
+        "fr": [
+          "FR-02",
+          "FR-03",
+          "FR-04"
+        ],
+        "kind": "Quyền",
+        "title": "Thu hồi một vai trò",
+        "given": "NV-A có TN và DT trong các phạm vi hợp lệ, đang đăng nhập; có quyết định thu hồi DT.",
+        "when": "QT-A thu hồi DT theo căn cứ; NV-A gửi truy vấn DT rồi thao tác TN còn quyền.",
+        "then": "DT bị chặn từ lần yêu cầu kế tiếp; TN còn hợp lệ theo phạm vi; lưu căn cứ và quyền trước/sau."
+      }
+    ]
+  },
+  {
+    "id": "US-05",
+    "uc": "UC-05",
+    "group": "01",
+    "title": "Tra cứu nhật ký",
+    "persona": "Người có quyền tra nhật ký",
+    "want": "lọc lịch sử thao tác theo chứng từ",
+    "value": "giải trình và đối soát quyết định",
+    "criteria": [
+      {
+        "id": "AC-05.01",
+        "fr": [
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Tra quyết định",
+        "given": "YC-R01 đã duyệt bởi QL-A, gửi bởi DT-A; có lịch sử trước/sau.",
+        "when": "QL-A lọc ID YC-R01 và hành động duyệt.",
+        "then": "Hiện người, thời điểm, nguồn, hành động, lý do, phiên bản và trạng thái trước/sau."
+      },
+      {
+        "id": "AC-05.02",
+        "fr": [
+          "FR-03",
+          "FR-04"
+        ],
+        "kind": "Quyền",
+        "title": "Không sửa và không lộ",
+        "given": "KT-A được xem nhật ký tài chính; KHO-A không có quyền đó.",
+        "when": "KT-A thử sửa/xóa log; KHO-A mở ID log chi.",
+        "then": "Không thao tác nào thành công; nội dung log không đổi, không lộ chi tiết tài chính."
+      }
+    ]
+  },
+  {
+    "id": "US-06",
+    "uc": "UC-06",
+    "group": "02",
+    "title": "Quản lý nhóm và SKU",
+    "persona": "Quản lý cửa hàng",
+    "want": "quản lý nhóm và SKU",
+    "value": "bảo đảm danh mục bán hợp lệ và lịch sử không mất",
+    "criteria": [
+      {
+        "id": "AC-06.01",
+        "fr": [
+          "FR-05",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Tạo và ngừng SKU",
+        "given": "Chưa có SKU ST-NEW; có SKU ST-A đã bán trên HD-01.",
+        "when": "Tạo ST-NEW với tên, nhóm, đơn vị hợp lệ; ngừng kinh doanh ST-A.",
+        "then": "Mã duy nhất, có trạng thái; ST-A không chọn bán mới nhưng hóa đơn cũ còn; ghi audit."
+      },
+      {
+        "id": "AC-06.02",
+        "fr": [
+          "FR-05"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Trùng mã và giá âm",
+        "given": "ST-A đã tồn tại; QL-A mở danh mục.",
+        "when": "Thử tạo mã ST-A; thử khai báo giá -1.",
+        "then": "Cả hai bị chặn; không tạo SKU trùng hay giá âm, danh mục cũ giữ nguyên."
+      }
+    ]
+  },
+  {
+    "id": "US-07",
+    "uc": "UC-07",
+    "group": "02",
+    "title": "Cấu hình giá và chính sách nhóm",
+    "persona": "Quản lý cửa hàng",
+    "want": "cấu hình giá/giảm và phiên bản chính sách",
+    "value": "chốt theo hiệu lực mà không thay đổi giao dịch cũ",
+    "criteria": [
+      {
+        "id": "AC-07.01",
+        "fr": [
+          "FR-06",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Giá theo phiên bản",
+        "given": "ST-A giá 100.000 tại HD-01 hoàn tất; phiên bản mới 110.000 từ 21/12/2026.",
+        "when": "QL-A lưu phiên bản mới và điều kiện nhóm; TN-A chốt bán ngày 21/12; tra HD-01.",
+        "then": "Hóa đơn mới dùng 110.000; HD-01 vẫn 100.000 và giá trị phân bổ cũ; nhật ký ghi phiên bản."
+      },
+      {
+        "id": "AC-07.02",
+        "fr": [
+          "FR-06"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Giảm sai điều kiện",
+        "given": "Giá trị hàng 100.000; giảm cấp hóa đơn được đề nghị 100.001; nhóm có chính sách baseline.",
+        "when": "Thử cấu hình/áp dụng giảm vượt giá trị; thử đổi ngày hạn riêng cho giao dịch.",
+        "then": "Không cho giảm vượt tiền hàng; không có quyền chỉnh tùy ý hạn D+7/ngưỡng duyệt cho một giao dịch."
+      }
+    ]
+  },
+  {
+    "id": "US-08",
+    "uc": "UC-08",
+    "group": "02",
+    "title": "Tra cứu sản phẩm",
+    "persona": "Thu ngân hoặc nhân viên đổi trả",
+    "want": "tìm SKU và thông tin hiệu lực",
+    "value": "chọn được hàng hợp lệ nhanh",
+    "criteria": [
+      {
+        "id": "AC-08.01",
+        "fr": [
+          "FR-07",
+          "FR-08"
+        ],
+        "kind": "Chính",
+        "title": "Tìm theo mã/tên",
+        "given": "ST-A đang bán, tên Sổ tay, giá 100.000, B=5,R=2; ST-X ngừng bán.",
+        "when": "Tìm ST-A rồi tìm Sổ tay; lọc nhóm và trạng thái đang bán.",
+        "then": "Đúng SKU, giá, điều kiện nhóm, khả dụng 3 theo quyền; ST-X không nằm trong lựa chọn bán/đổi."
+      },
+      {
+        "id": "AC-08.02",
+        "fr": [
+          "FR-07"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Không có kết quả",
+        "given": "Nhân viên có quyền tra cứu; mã KHONG-CO không tồn tại.",
+        "when": "Tìm mã KHONG-CO; thử chọn ST-X làm hàng thay thế.",
+        "then": "Danh sách rỗng có thông báo; không chọn SKU ngừng bán."
+      }
+    ]
+  },
+  {
+    "id": "US-09",
+    "uc": "UC-09",
+    "group": "03",
+    "title": "Tra cứu tồn và sổ kho",
+    "persona": "Nhân viên kho",
+    "want": "tra tồn và lịch sử theo SKU",
+    "value": "phân biệt hàng bán, giữ và hàng kiểm tra",
+    "criteria": [
+      {
+        "id": "AC-09.01",
+        "fr": [
+          "FR-08"
+        ],
+        "kind": "Chính",
+        "title": "Tách B/R/U/Q",
+        "given": "ST-A: B=5,R=2,U=1,Q=2, có sổ kho gắn HD-01.",
+        "when": "KHO-A tra tồn, lọc SKU ST-A và mở sổ.",
+        "then": "Hiển thị B=5,R=2,U=1,Q=2, khả dụng=3; liên kết HD-01; Q không thuộc tồn cửa hàng."
+      },
+      {
+        "id": "AC-09.02",
+        "fr": [
+          "FR-08",
+          "FR-07"
+        ],
+        "kind": "Quyền",
+        "title": "Giới hạn dữ liệu kho",
+        "given": "TN-A và KHO-A được giao cùng SKU; TN chỉ xem khả dụng.",
+        "when": "TN-A tra SKU rồi truy cập trực tiếp chi tiết sổ kho.",
+        "then": "Thấy khả dụng 3; không thấy bản ghi ngoài phạm vi kho."
+      }
+    ]
+  },
+  {
+    "id": "US-10",
+    "uc": "UC-10",
+    "group": "03",
+    "title": "Ghi nhập tồn",
+    "persona": "Nhân viên kho",
+    "want": "ghi nhập bổ sung theo phân loại",
+    "value": "tồn chính xác và có sổ chứng từ",
+    "criteria": [
+      {
+        "id": "AC-10.01",
+        "fr": [
+          "FR-09",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Nhập hai nhóm",
+        "given": "ST-A B=5,R=0,U=1; chứng từ NK-01 và NK-02 có căn cứ.",
+        "when": "Ghi nhập 3 bán được NK-01; ghi 2 không bán được NK-02.",
+        "then": "B=8,R=0,U=3, hai bút toán đúng nguồn, người, thời điểm, lý do."
+      },
+      {
+        "id": "AC-10.02",
+        "fr": [
+          "FR-09"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Lượng sai và gửi lại",
+        "given": "NK-01 đã ghi thành công; B=8,U=3.",
+        "when": "Gửi lại NK-01 cùng dữ liệu; thử nhập lượng 0 hoặc -1 với mã mới.",
+        "then": "Không tăng B lần hai; lượng không dương bị chặn; sổ không phát sinh bút toán sai."
+      }
+    ]
+  },
+  {
+    "id": "US-11",
+    "uc": "UC-11",
+    "group": "03",
+    "title": "Đề nghị điều chỉnh tồn",
+    "persona": "Nhân viên kho",
+    "want": "gửi phiếu đề nghị điều chỉnh tồn",
+    "value": "quản lý xem xét căn cứ trước khi thay số dư",
+    "criteria": [
+      {
+        "id": "AC-11.01",
+        "fr": [
+          "FR-10",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Đề nghị giảm tồn",
+        "given": "ST-A B=5,R=0,U=1; kiểm kê lệch 2 bán được, có chứng từ DC-01.",
+        "when": "KHO-A gửi phiếu delta B=-2, lý do và chứng từ.",
+        "then": "Phiếu chờ duyệt đúng phiên bản; B vẫn 5; ghi nguồn/người gửi."
+      },
+      {
+        "id": "AC-11.02",
+        "fr": [
+          "FR-10"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Thiếu lý do",
+        "given": "Có SKU ST-A nhưng không có căn cứ điều chỉnh.",
+        "when": "Thử gửi delta B=-2 bỏ trống lý do/chứng từ.",
+        "then": "Không gửi phiếu hợp lệ; B/R/U không đổi."
+      }
+    ]
+  },
+  {
+    "id": "US-12",
+    "uc": "UC-12",
+    "group": "03",
+    "title": "Duyệt điều chỉnh tồn",
+    "persona": "Quản lý cửa hàng",
+    "want": "duyệt phiếu điều chỉnh độc lập",
+    "value": "chỉ cho phép ghi số dư có căn cứ",
+    "criteria": [
+      {
+        "id": "AC-12.01",
+        "fr": [
+          "FR-10",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Duyệt đúng phiên bản",
+        "given": "DC-01 chờ duyệt, KHO-A gửi giảm B=2; QL-A độc lập.",
+        "when": "QL-A xem căn cứ; duyệt đúng revision 1.",
+        "then": "Lưu quyết định, lý do, người/thời điểm; B chưa đổi; đúng phiên bản được phép thực hiện."
+      },
+      {
+        "id": "AC-12.02",
+        "fr": [
+          "FR-10",
+          "FR-03"
+        ],
+        "kind": "Quyền",
+        "title": "Tự duyệt và sửa",
+        "given": "KHO-A kiêm QL đã gửi DC-01; hoặc revision 2 sửa delta từ -2 thành -3.",
+        "when": "Thử tự duyệt; thử thực hiện bằng quyết định revision 1 sau khi sửa.",
+        "then": "Tự duyệt bị chặn; quyết định cũ không còn hiệu lực, cần duyệt lại."
+      }
+    ]
+  },
+  {
+    "id": "US-13",
+    "uc": "UC-13",
+    "group": "03",
+    "title": "Thực hiện điều chỉnh đã duyệt",
+    "persona": "Nhân viên kho",
+    "want": "thực hiện đúng phiếu đã duyệt",
+    "value": "sổ kho và tồn không sai lệch",
+    "criteria": [
+      {
+        "id": "AC-13.01",
+        "fr": [
+          "FR-11",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Thực hiện hợp lệ",
+        "given": "DC-01 duyệt giảm B=2, ST-A B=5,R=1,U=1, chưa thực hiện.",
+        "when": "KHO-A thực hiện; gửi lại cùng khóa.",
+        "then": "B=3,R=1,U=1, khả dụng 2; một bút toán và một hiệu lực, audit đầy đủ."
+      },
+      {
+        "id": "AC-13.02",
+        "fr": [
+          "FR-11"
+        ],
+        "kind": "Biên",
+        "title": "Tồn thay đổi sau duyệt",
+        "given": "DC-01 duyệt giảm B=2, B=5 nhưng R tăng 4.",
+        "when": "Thực hiện DC-01.",
+        "then": "Chặn vì B mới 3 nhỏ hơn R=4; cần rà soát, B/R/U và sổ không đổi."
+      }
+    ]
+  },
+  {
+    "id": "US-14",
+    "uc": "UC-14",
+    "group": "04",
+    "title": "Quản lý hồ sơ khách tùy chọn",
+    "persona": "Thu ngân hoặc nhân viên đổi trả",
+    "want": "chọn khách lẻ hoặc lưu hồ sơ khi đồng ý",
+    "value": "phục vụ mà không bắt buộc thu thập thông tin",
+    "criteria": [
+      {
+        "id": "AC-14.01",
+        "fr": [
+          "FR-12"
+        ],
+        "kind": "Chính",
+        "title": "Khách lẻ",
+        "given": "Khách không đồng ý lưu hồ sơ, SKU hợp lệ.",
+        "when": "Chọn khách lẻ và lập hóa đơn; tra lại hóa đơn theo mã.",
+        "then": "Không bắt nhập thông tin khách; lập/tra được, liên kết khách để trống."
+      },
+      {
+        "id": "AC-14.02",
+        "fr": [
+          "FR-12",
+          "FR-03",
+          "FR-04"
+        ],
+        "kind": "Quyền",
+        "title": "Liên hệ tùy chọn",
+        "given": "KH-GIA01 đồng ý lưu tên/liên hệ giả lập; DT-A có quyền, KHO-A không.",
+        "when": "DT-A cập nhật tên; tra hóa đơn cũ; KHO-A mở liên hệ trực tiếp.",
+        "then": "Liên kết hóa đơn giữ ID KH-GIA01; audit thay đổi phù hợp; KHO-A không thấy liên hệ."
+      }
+    ]
+  },
+  {
+    "id": "US-15",
+    "uc": "UC-15",
+    "group": "04",
+    "title": "Rà soát thông tin khách",
+    "persona": "Quản lý cửa hàng",
+    "want": "rà soát hồ sơ lâu không giao dịch",
+    "value": "giảm lưu giữ liên hệ không cần thiết",
+    "criteria": [
+      {
+        "id": "AC-15.01",
+        "fr": [
+          "FR-12",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Ẩn liên hệ theo rà soát",
+        "given": "Ngày rà soát 20/12/2026; KH-GIA01 giao dịch cuối 19/12/2025, có hóa đơn lịch sử.",
+        "when": "QL-A lọc không giao dịch 12 tháng; quyết định ẩn/ẩn danh liên hệ.",
+        "then": "KH-GIA01 xuất hiện; liên hệ không hiển thị, khóa và hóa đơn lịch sử giữ nguyên; lưu quyết định."
+      },
+      {
+        "id": "AC-15.02",
+        "fr": [
+          "FR-12"
+        ],
+        "kind": "Biên",
+        "title": "Hồ sơ gần đây",
+        "given": "KH-GIA02 giao dịch cuối 01/12/2026; chưa quyết định ẩn.",
+        "when": "Chạy danh sách; tra KH-GIA02.",
+        "then": "Không được đưa vào nhóm 12 tháng; không tự xóa/ẩn hồ sơ."
+      }
+    ]
+  },
+  {
+    "id": "US-16",
+    "uc": "UC-16",
+    "group": "05",
+    "title": "Lập hóa đơn nháp",
+    "persona": "Thu ngân",
+    "want": "lập hóa đơn nháp và xem tổng",
+    "value": "xác nhận hàng/giá với khách trước thu",
+    "criteria": [
+      {
+        "id": "AC-16.01",
+        "fr": [
+          "FR-13",
+          "FR-14",
+          "FR-12"
+        ],
+        "kind": "Chính",
+        "title": "Nháp khách lẻ 2 dòng",
+        "given": "Ca C01, ST-A 100.000, BN-B 120.000 đang bán; khách lẻ.",
+        "when": "Thêm 2 ST-A và 1 BN-B; chọn tiền mặt; xem tổng không giảm.",
+        "then": "G=A=320.000, phải thu 320.000; nháp, B/R và doanh số không thay đổi."
+      },
+      {
+        "id": "AC-16.02",
+        "fr": [
+          "FR-13"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Dòng và phương thức không hợp lệ",
+        "given": "Nháp HD-N01; ST-X ngừng bán.",
+        "when": "Thử lượng 0, -1, 1,5; thêm ST-X; chọn đồng thời tiền mặt/chuyển khoản.",
+        "then": "Không lưu dòng sai hoặc hai phương thức; nháp hợp lệ trước đó không đổi."
+      },
+      {
+        "id": "AC-16.03",
+        "fr": [
+          "FR-13",
+          "FR-14"
+        ],
+        "kind": "Chính",
+        "title": "Sửa và bỏ dòng nháp",
+        "given": "Nháp có 2 ST-A giá 100.000 và 1 BN-B giá 120.000, không giảm.",
+        "when": "Sửa ST-A còn 1; bỏ BN-B; xem nháp.",
+        "then": "Còn một dòng ST-A, A=100.000; lưu nháp hợp lệ; B/R/doanh số không thay đổi."
+      }
+    ]
+  },
+  {
+    "id": "US-17",
+    "uc": "UC-17",
+    "group": "05",
+    "title": "Chốt hóa đơn và giữ tồn",
+    "persona": "Thu ngân",
+    "want": "chốt giá và giữ tồn đủ",
+    "value": "tránh xác nhận bán vượt hàng thực tế",
+    "criteria": [
+      {
+        "id": "AC-17.01",
+        "fr": [
+          "FR-14"
+        ],
+        "kind": "Biên",
+        "title": "Phân bổ đồng lẻ E-01",
+        "given": "ST-A 2×100.000 giảm dòng 20.000; BN-B 1×120.000; giảm hóa đơn 10.001 hợp lệ.",
+        "when": "Chốt và xem chi tiết phân bổ.",
+        "then": "G=300.000, D=10.001, D dòng=6.001/4.000, A dòng=173.999/116.000, A=289.999, đơn vị ST-A=87.000/86.999."
+      },
+      {
+        "id": "AC-17.02",
+        "fr": [
+          "FR-14"
+        ],
+        "kind": "Biên",
+        "title": "Tổng 0 và giảm vượt",
+        "given": "Một dòng giá 0, D=0; tình huống khác G=100.000, nhập D=100.001.",
+        "when": "Chốt từng dữ liệu độc lập.",
+        "then": "Giá 0 không chia cho 0, A=0; giảm vượt G bị chặn, không giữ/ghi một phần."
+      },
+      {
+        "id": "AC-17.03",
+        "fr": [
+          "FR-15"
+        ],
+        "kind": "Đồng thời",
+        "title": "Hai thu ngân tranh tồn",
+        "given": "B=5,R=0 ST-A; TN-A và TN-B có nháp mỗi nháp 3.",
+        "when": "Gửi chốt cả hai đồng thời.",
+        "then": "Chỉ một nháp chốt, R=3, khả dụng=2; nháp thua không giữ một phần và có lý do."
+      },
+      {
+        "id": "AC-17.04",
+        "fr": [
+          "FR-15",
+          "FR-14"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Sửa chốt trước thu",
+        "given": "HD-N01 đã chốt 2 ST-A, B=5,R=2, chưa thu; muốn đổi thành 3.",
+        "when": "Sửa lượng; xác nhận giá/giảm và chốt lại.",
+        "then": "Giữ cũ thay nguyên vẹn thành R=3, tổng tính lại, revision cũ không dùng; không thu trên bản cũ."
+      },
+      {
+        "id": "AC-17.05",
+        "fr": [
+          "FR-15",
+          "FR-14"
+        ],
+        "kind": "Chính",
+        "title": "Chốt một hóa đơn đủ tồn",
+        "given": "Nháp 2 ST-A giá 100.000, B=5,R=0, chưa thu, không giảm.",
+        "when": "TN-A xác nhận giá, phương thức và chốt.",
+        "then": "Chờ thanh toán, A=200.000 và giá khóa; B=5,R=2, khả dụng 3, chưa ghi doanh số."
+      }
+    ]
+  },
+  {
+    "id": "US-18",
+    "uc": "UC-18",
+    "group": "05",
+    "title": "Ghi nhận và xác minh thu",
+    "persona": "Thu ngân",
+    "want": "ghi nhận và xác minh khoản thu theo hóa đơn",
+    "value": "chỉ bán khi tiền đúng hoặc không cần thu",
+    "criteria": [
+      {
+        "id": "AC-18.01",
+        "fr": [
+          "FR-16"
+        ],
+        "kind": "Chính",
+        "title": "Tiền mặt ròng",
+        "given": "HD-300 đã chốt phải thu 300.000, tiền mặt.",
+        "when": "Ghi khách đưa 500.000, thối 200.000; xác minh.",
+        "then": "Thực thu ròng 300.000, ghi chứng từ/thời điểm, trạng thái thu đúng; chưa tự xuất kho."
+      },
+      {
+        "id": "AC-18.02",
+        "fr": [
+          "FR-16"
+        ],
+        "kind": "Biên",
+        "title": "Hóa đơn 0 đồng",
+        "given": "HD-ZERO đã chốt A=0, phương thức chuyển khoản.",
+        "when": "Xác nhận không cần thu.",
+        "then": "Thu=0, không phát sinh sự kiện tiền thực; phương thức chọn giữ, đủ điều kiện tiền."
+      },
+      {
+        "id": "AC-18.03",
+        "fr": [
+          "FR-16",
+          "FR-17"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Sai số/chưa rõ",
+        "given": "Phải thu 300.000; dữ liệu độc lập: mặt ròng 299.000 hoặc chuyển khoản ảnh chưa kiểm chứng.",
+        "when": "Ghi bằng chứng từng trường hợp; thử đánh dấu thu đúng và thu tiếp.",
+        "then": "Không coi là thu đúng; chuyển đối soát, chặn hoàn tất/thu mới đến khi xác minh."
+      }
+    ]
+  },
+  {
+    "id": "US-19",
+    "uc": "UC-19",
+    "group": "05",
+    "title": "Hoàn tất bán",
+    "persona": "Thu ngân",
+    "want": "hoàn tất hóa đơn đã xác minh",
+    "value": "ghi doanh số và xuất kho đúng một lần",
+    "criteria": [
+      {
+        "id": "AC-19.01",
+        "fr": [
+          "FR-18",
+          "FR-14",
+          "FR-15",
+          "FR-16"
+        ],
+        "kind": "Chính",
+        "title": "Hoàn tất đúng thu",
+        "given": "HD-01 chốt 2 ST-A, B=5,R=2, A=200.000, thu đúng.",
+        "when": "Hoàn tất HD-01; gửi lại cùng khóa.",
+        "then": "Hóa đơn hoàn tất bất biến, phân bổ 100.000/đơn vị; B=3,R=0; doanh số 200.000 đúng một lần; bàn giao theo dõi riêng."
+      },
+      {
+        "id": "AC-19.02",
+        "fr": [
+          "FR-18"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Điều kiện bị mất",
+        "given": "HD-02 có thu sai hoặc giữ hết hiệu lực trong hai fixture độc lập.",
+        "when": "Thử hoàn tất từng HD-02.",
+        "then": "Chặn; không ghi doanh số, xuất kho, thay trạng thái thành hoàn tất."
+      }
+    ]
+  },
+  {
+    "id": "US-20",
+    "uc": "UC-20",
+    "group": "05",
+    "title": "Tra cứu hóa đơn và chứng từ",
+    "persona": "Nhân viên được phân quyền tra hóa đơn",
+    "want": "tìm chứng từ và nguồn trả",
+    "value": "phục vụ khách và xác minh lịch sử",
+    "criteria": [
+      {
+        "id": "AC-20.01",
+        "fr": [
+          "FR-19",
+          "FR-24"
+        ],
+        "kind": "Chính",
+        "title": "Tra hóa đơn có SKU ngừng",
+        "given": "HD-E01 hoàn tất khách lẻ, ST-A đã ngừng; vị trí 1 đã trả.",
+        "when": "DT-A tìm mã HD-E01 và mở chi tiết dòng.",
+        "then": "Hiện phân bổ gốc và liên kết trả; vị trí còn giá trị 86.999; vẫn tra SKU ngừng bán."
+      },
+      {
+        "id": "AC-20.02",
+        "fr": [
+          "FR-19"
+        ],
+        "kind": "Quyền",
+        "title": "Bất biến và phạm vi",
+        "given": "HD-E01 hoàn tất; KHO-A chỉ có quyền giao nhận.",
+        "when": "KHO-A tra HD-E01; TN-A thử sửa giá hóa đơn hoàn tất.",
+        "then": "Kho chỉ thấy thông tin hàng cần thiết; sửa giá bị chặn, lịch sử không đổi."
+      }
+    ]
+  },
+  {
+    "id": "US-21",
+    "uc": "UC-21",
+    "group": "05",
+    "title": "Hủy bán chưa hoàn tất",
+    "persona": "Thu ngân",
+    "want": "hủy bán chưa hoàn tất đúng trạng thái thu",
+    "value": "không ghi doanh số hoặc bỏ sót tiền khách",
+    "criteria": [
+      {
+        "id": "AC-21.01",
+        "fr": [
+          "FR-20"
+        ],
+        "kind": "Chính",
+        "title": "Hủy chưa thu",
+        "given": "HD-C01 chờ thanh toán giữ 2 ST-A, B=5,R=2; chắc chắn chưa thu, bàn giao đủ.",
+        "when": "TN-A xác nhận không tiếp tục và hủy.",
+        "then": "B=5,R=0; đã hủy; không tạo nghĩa vụ, doanh số và C=0."
+      },
+      {
+        "id": "AC-21.02",
+        "fr": [
+          "FR-20",
+          "FR-17"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Tiền chưa rõ hoặc đã hoàn tất",
+        "given": "HD-C02 chuyển khoản chưa rõ, R=2; HD-01 đã hoàn tất.",
+        "when": "Thử hủy trực tiếp cả hai.",
+        "then": "HD-C02 chờ đối soát, giữ R; HD-01 không hủy, hướng đổi/trả; không ghi hủy sai."
+      },
+      {
+        "id": "AC-21.03",
+        "fr": [
+          "FR-20",
+          "FR-38",
+          "FR-44"
+        ],
+        "kind": "Chính",
+        "title": "Hủy có thực thu E-05",
+        "given": "HD-C03 phải thu 500.000, xác minh thực thu 550.000; QL-A độc lập xác nhận hủy có tiền; đủ giao nhận.",
+        "when": "TN-A chuyển hủy; QL-A duyệt hoàn; xem trạng thái trước và sau P=550.000 sạch.",
+        "then": "Giải phóng giữ, một N=550.000 theo phương thức gốc; chưa đủ P không đóng, đủ sạch đóng hủy; không doanh số/C."
+      }
+    ]
+  },
+  {
+    "id": "US-22",
+    "uc": "UC-22",
+    "group": "05",
+    "title": "Đối soát thu chưa rõ hoặc sai số",
+    "persona": "Kế toán",
+    "want": "đối soát khoản thu chưa rõ hoặc sai số",
+    "value": "không thu lại hoặc hợp thức hóa sai lệch",
+    "criteria": [
+      {
+        "id": "AC-22.01",
+        "fr": [
+          "FR-17",
+          "FR-16",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Xác minh đúng",
+        "given": "HD-C02 phải thu 300.000 đang chưa rõ, có chứng từ hợp lệ 300.000.",
+        "when": "KT-A đối chiếu nguồn, tiền, phương thức và chứng từ; xác nhận đúng.",
+        "then": "Ghi đúng thực thu 300.000 một lần, mở luồng tiếp tục; lưu quyết định và căn cứ."
+      },
+      {
+        "id": "AC-22.02",
+        "fr": [
+          "FR-17",
+          "FR-32"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chưa rõ rồi chắc chắn chưa thu",
+        "given": "YC-D01 T=20.000, lần thu chưa rõ.",
+        "when": "TN-A thử thu thêm lần mới; KT-A ghi căn cứ chắc chắn chưa thu; TN-A mở lại thu.",
+        "then": "Lần mới trước đối soát bị chặn; chỉ sau chắc chắn chưa thu mới được thu lại với tham chiếu mới."
+      },
+      {
+        "id": "AC-22.03",
+        "fr": [
+          "FR-17",
+          "FR-20",
+          "FR-33"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Thực thu sai",
+        "given": "HD-C03 dự kiến 500.000, thực 550.000; YC-D02 T=20.000 thực 25.000; hai fixture.",
+        "when": "KT-A xác minh lệch; thử đổi giá/T và hoàn tất; chọn không tiếp tục.",
+        "then": "Giữ thực thu 550.000/25.000, không sửa giá; chuyển luồng hủy tương ứng cần QL duyệt hoàn toàn bộ thực thu."
+      }
+    ]
+  },
+  {
+    "id": "US-23",
+    "uc": "UC-23",
+    "group": "06a",
+    "title": "Tiếp nhận yêu cầu đổi/trả",
+    "persona": "Nhân viên đổi trả",
+    "want": "tra hóa đơn và tiếp nhận hàng tại quầy",
+    "value": "xác định đúng nguồn và lý do trả/đổi",
+    "criteria": [
+      {
+        "id": "AC-23.01",
+        "fr": [
+          "FR-21",
+          "FR-24",
+          "FR-12"
+        ],
+        "kind": "Chính",
+        "title": "Khởi tạo từ hóa đơn",
+        "given": "HD-E01 hoàn tất, khách lẻ, dòng ST-A còn tự do; tiếp nhận 20/12/2026.",
+        "when": "DT-A tra mã; chọn 1 ST-A loại trả, lý do và chứng từ; lưu.",
+        "then": "Tạo hồ sơ đang kiểm tra đúng một hóa đơn và dòng; không yêu cầu tài khoản khách; chưa tiêu thụ quyền."
+      },
+      {
+        "id": "AC-23.02",
+        "fr": [
+          "FR-21",
+          "FR-23"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Sai nguồn hoặc mất giấy",
+        "given": "HD-C01 đã hủy; SKU không thuộc HD-E01; HD-01 hoàn tất nhưng mất giấy.",
+        "when": "Thử tạo từ nguồn hủy/sai SKU; với HD-01 lưu căn cứ thay thế.",
+        "then": "Sai nguồn/dòng bị chặn, không ghi đè; mất giấy có thể xem xét ngoại lệ có căn cứ, không mặc định chấp nhận."
+      }
+    ]
+  },
+  {
+    "id": "US-24",
+    "uc": "UC-24",
+    "group": "06a",
+    "title": "Kiểm tra và giữ hàng khách",
+    "persona": "Nhân viên kho",
+    "want": "kiểm tra và ghi hàng khách đang giữ",
+    "value": "không nhầm hàng kiểm tra với tồn cửa hàng",
+    "criteria": [
+      {
+        "id": "AC-24.01",
+        "fr": [
+          "FR-22",
+          "FR-36"
+        ],
+        "kind": "Chính",
+        "title": "Nhận Q đúng SKU",
+        "given": "YC-R01 có 2 ST-A thực tế giao, B=3,U=0,Q=0; kiểm 1 đạt, 1 lỗi.",
+        "when": "KHO-A ghi nhận từng phân loại, lý do và giao nhận; gửi lại cùng tham chiếu.",
+        "then": "Q=2, B=3,U=0; lưu người, thời điểm, tình trạng; lặp không tăng Q."
+      },
+      {
+        "id": "AC-24.02",
+        "fr": [
+          "FR-22",
+          "FR-23"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Hàng không khớp",
+        "given": "YC-R01 dòng ST-A, khách đưa BN-B hoặc thiếu phụ kiện.",
+        "when": "Thử xác nhận BN-B; ghi thiếu phụ kiện với đúng ST-A.",
+        "then": "BN-B không hợp lệ cho nguồn; đúng SKU thiếu phụ kiện ghi tình trạng để đánh giá chính sách, chưa tăng B/U."
+      }
+    ]
+  },
+  {
+    "id": "US-25",
+    "uc": "UC-25",
+    "group": "06a",
+    "title": "Chọn hàng thay thế",
+    "persona": "Nhân viên đổi trả",
+    "want": "chọn hàng thay thế trước gửi",
+    "value": "tính chênh lệch theo lựa chọn thực tế",
+    "criteria": [
+      {
+        "id": "AC-25.01",
+        "fr": [
+          "FR-25",
+          "FR-26"
+        ],
+        "kind": "Chính",
+        "title": "Đổi rẻ hơn",
+        "given": "C=100.000; SKU BN-80 giá ròng 80.000 đang bán, khả dụng 1.",
+        "when": "Chọn loại đổi và 1 BN-80; tính chênh lệch.",
+        "then": "S=80.000,K=80.000,T=0,F=20.000; lựa chọn tồn hợp lệ, chưa xuất hàng."
+      },
+      {
+        "id": "AC-25.02",
+        "fr": [
+          "FR-25",
+          "FR-26"
+        ],
+        "kind": "Biên",
+        "title": "SKU giá 0",
+        "given": "C=100.000; SKU ZERO đang bán giá 0, còn 1.",
+        "when": "Chọn loại đổi, thêm ZERO.",
+        "then": "S=0,K=0,T=0,F=100.000 nhưng vẫn loại đổi vì có dòng thay thế."
+      },
+      {
+        "id": "AC-25.03",
+        "fr": [
+          "FR-25"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Hết hàng",
+        "given": "BN-80 khả dụng 0 hoặc đã ngừng bán.",
+        "when": "Chọn BN-80; thử gửi loại đổi không có dòng thay thế.",
+        "then": "Chặn gửi; cho chọn lại hoặc đổi loại trước chấp nhận, cần xác nhận lại."
+      }
+    ]
+  },
+  {
+    "id": "US-26",
+    "uc": "UC-26",
+    "group": "06a",
+    "title": "Gửi yêu cầu đổi/trả",
+    "persona": "Nhân viên đổi trả",
+    "want": "gửi yêu cầu với dữ liệu và giữ hợp lệ",
+    "value": "đưa hồ sơ vào đúng luồng nghiệp vụ",
+    "criteria": [
+      {
+        "id": "AC-26.01",
+        "fr": [
+          "FR-23"
+        ],
+        "kind": "Biên",
+        "title": "Ranh giới hạn ngày",
+        "given": "HD hoàn tất 13/12/2026; hai fixture hàng hợp lệ nhận 20/12 23:59 và 21/12 00:00 giờ VN.",
+        "when": "DT-A gửi từng yêu cầu; đánh giá thời hạn.",
+        "then": "20/12 23:59 trong hạn; 21/12 00:00 ngoài hạn, cần QL duyệt nếu cứng đạt; không dùng ngày xử lý nội bộ."
+      },
+      {
+        "id": "AC-26.02",
+        "fr": [
+          "FR-24",
+          "FR-27"
+        ],
+        "kind": "Đồng thời",
+        "title": "Hai hồ sơ tranh vị trí",
+        "given": "HD mua 1 ST-A, vị trí giá trị 100.000 chưa giữ; hai yêu cầu có kiểm tra hợp lệ cùng đơn vị.",
+        "when": "Gửi đồng thời cả hai yêu cầu.",
+        "then": "Một yêu cầu giữ vị trí, yêu cầu kia không gửi vượt quyền; không có giữ dở dang hoặc tiêu thụ trước chấp nhận."
+      },
+      {
+        "id": "AC-26.03",
+        "fr": [
+          "FR-25",
+          "FR-26",
+          "FR-27",
+          "FR-29"
+        ],
+        "kind": "Chính",
+        "title": "Gửi đổi đắt hơn",
+        "given": "C=100.000, BN-120 S=120.000, khả dụng 1, trong hạn, kiểm kho đủ.",
+        "when": "DT-A xác nhận phương án; gửi; tải lại và gửi lặp.",
+        "then": "K=100.000,T=20.000,F=0, giữ quyền trả và 1 BN-120 đúng một lần; đủ điều kiện thông thường, chưa ghi tiền/kho xuất."
+      },
+      {
+        "id": "AC-26.04",
+        "fr": [
+          "FR-27"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Thiếu kiểm tra kho",
+        "given": "Hồ sơ có nguồn hợp lệ nhưng chưa xác nhận Q/kết quả kiểm.",
+        "when": "Thử gửi.",
+        "then": "Chặn, nêu dữ liệu cần bổ sung; không giữ vị trí hoặc thay thế một phần."
+      },
+      {
+        "id": "AC-26.05",
+        "fr": [
+          "FR-23",
+          "FR-27"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Nhiều dòng, một dòng không hợp lệ",
+        "given": "Hóa đơn hoàn tất gồm ST-A và BN-B; ST-A đủ điều kiện, BN-B yêu cầu 2 nhưng chỉ mua 1.",
+        "when": "Thử gửi cả hai; khách đồng ý loại dòng sai, xác nhận lại rồi gửi ST-A.",
+        "then": "Lần đầu chặn toàn bộ, không giữ một phần; sau khi sửa có đồng ý, chỉ giữ vị trí ST-A đúng lượng và giá trị."
+      },
+      {
+        "id": "AC-26.06",
+        "fr": [
+          "FR-23"
+        ],
+        "kind": "Biên",
+        "title": "Ngoại lệ chính sách và xử lý nội bộ muộn",
+        "given": "Nguồn hợp lệ D=13/12/2026; đề nghị trong hạn đã gửi 20/12; fixture khác sản phẩm vệ sinh cá nhân đã mở, hoặc nghi lỗi sản phẩm.",
+        "when": "Xử lý hồ sơ đã gửi ngày 22/12; đánh giá nhóm hạn chế và hàng nghi lỗi.",
+        "then": "Hồ sơ đã gửi đúng hạn không mất quyền chỉ vì xử lý muộn; hai tình trạng hàng cần duyệt ngoại lệ nếu cứng đạt, ghi lý do đầy đủ."
+      }
+    ]
+  },
+  {
+    "id": "US-27",
+    "uc": "UC-27",
+    "group": "06a",
+    "title": "Sửa yêu cầu đã gửi",
+    "persona": "Nhân viên đổi trả",
+    "want": "sửa yêu cầu chưa chấp nhận và chưa thu",
+    "value": "cập nhật lựa chọn mà không dùng duyệt cũ",
+    "criteria": [
+      {
+        "id": "AC-27.01",
+        "fr": [
+          "FR-28",
+          "FR-27",
+          "FR-30"
+        ],
+        "kind": "Chính",
+        "title": "Đổi bản đã duyệt",
+        "given": "YC-D03 revision 1 đã duyệt, giữ BN-80=1, chưa thu; khách chọn BN-120 còn tồn.",
+        "when": "Xác nhận sửa; gửi revision 2 với BN-120.",
+        "then": "Giữ BN-80 giải phóng, BN-120 giữ 1 nhất quán; tính lại; duyệt revision 1 hết hiệu lực, đánh giá mới."
+      },
+      {
+        "id": "AC-27.02",
+        "fr": [
+          "FR-28"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Cấm sửa khi thu",
+        "given": "YC-D01 T=20.000 đã thu đúng; fixture khác đang chưa rõ.",
+        "when": "Thử sửa SKU, lượng và T.",
+        "then": "Chặn cả hai; chuyển đối soát/hủy nếu không tiếp tục; không sửa giữ/giá/tiền."
+      },
+      {
+        "id": "AC-27.03",
+        "fr": [
+          "FR-28",
+          "FR-27"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Giữ thay thế mới không đủ",
+        "given": "YC-D03 revision 1 giữ hợp lệ; SKU mới khả dụng 0.",
+        "when": "Thử gửi sửa revision 2.",
+        "then": "Không ghi bản sửa thành công dở dang; giữ/revision cũ còn nhất quán; thông báo thiếu tồn."
+      }
+    ]
+  },
+  {
+    "id": "US-28",
+    "uc": "UC-28",
+    "group": "06a",
+    "title": "Tính và giữ hạn mức đổi/trả",
+    "persona": "Nhân viên đổi trả (qua gửi/sửa UC gọi)",
+    "want": "hệ thống tính và giữ hạn mức một cách nguyên tử",
+    "value": "giá trị trả không vượt phân bổ gốc",
+    "criteria": [
+      {
+        "id": "AC-28.01",
+        "fr": [
+          "FR-24",
+          "FR-27"
+        ],
+        "kind": "Biên",
+        "title": "Vị trí giá trị E-01",
+        "given": "HD-E01 ST-A vị trí 1=87.000 đã tiêu thụ, vị trí 2=86.999 tự do.",
+        "when": "Gửi yêu cầu trả 1 ST-A qua UC-26; thử gửi yêu cầu tiếp theo cùng dòng.",
+        "then": "Giữ vị trí 2 và C=86.999; yêu cầu sau bị chặn; không tính lại theo giá hiện tại."
+      },
+      {
+        "id": "AC-28.02",
+        "fr": [
+          "FR-26"
+        ],
+        "kind": "Chính",
+        "title": "Bảo toàn chênh lệch",
+        "given": "C=100.000; ba fixture S=0 (trả),80.000,120.000.",
+        "when": "Tính từ phiên bản hợp lệ trong lúc gửi/sửa.",
+        "then": "K/T/F lần lượt 0/0/100.000; 80.000/0/20.000; 100.000/20.000/0. C=K+F,S=K+T,T×F=0."
+      },
+      {
+        "id": "AC-28.03",
+        "fr": [
+          "FR-29"
+        ],
+        "kind": "Biên",
+        "title": "Ngưỡng F và X",
+        "given": "Các fixture F=500.000,X=2.000.000; F=600.000,X=2.100.000; F=0,X=2.100.000; không ngoại lệ.",
+        "when": "Gửi mỗi fixture độc lập qua UC gọi.",
+        "then": "Chỉ fixture 2 cần duyệt do tiền; F=0 không kích hoạt; nếu ngoại lệ chính sách vẫn cần duyệt."
+      }
+    ]
+  },
+  {
+    "id": "US-29",
+    "uc": "UC-29",
+    "group": "06b",
+    "title": "Từ chối hoặc hủy trước chấp nhận",
+    "persona": "Nhân viên đổi trả",
+    "want": "hủy hoặc xử lý từ chối trước chấp nhận",
+    "value": "giải phóng giữ và trả hàng khách đúng thực tế",
+    "criteria": [
+      {
+        "id": "AC-29.01",
+        "fr": [
+          "FR-31"
+        ],
+        "kind": "Chính",
+        "title": "Trả lại hàng khi từ chối",
+        "given": "YC-D03 chờ duyệt giữ 1 quyền trả, 1 BN-80; Q=1, xác minh chưa thu.",
+        "when": "QL-A từ chối có lý do; DT-A xử lý; KHO-A xác nhận trả hàng khách.",
+        "then": "Giải phóng vị trí và giữ BN-80; B/U không đổi, Q giảm chỉ khi giao thực tế; thông báo từ chối."
+      },
+      {
+        "id": "AC-29.02",
+        "fr": [
+          "FR-31",
+          "FR-17"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Đã chấp nhận hoặc tiền chưa rõ",
+        "given": "YC-R01 đã chấp nhận; YC-D01 T chưa rõ.",
+        "when": "Thử hủy như hồ sơ chưa thu.",
+        "then": "YC-R01 không hủy; YC-D01 chuyển đối soát, chưa đóng; không tự giải phóng/hoàn tùy ý."
+      },
+      {
+        "id": "AC-29.03",
+        "fr": [
+          "FR-33",
+          "FR-38",
+          "FR-44"
+        ],
+        "kind": "Chính",
+        "title": "Hủy đổi đã thu T",
+        "given": "YC-D02 C=100.000,T thực thu 20.000, chưa chấp nhận; QL độc lập duyệt, bàn giao đủ.",
+        "when": "DT-A hủy; QL-A duyệt hoàn; xem nghĩa vụ; xác minh P đủ.",
+        "then": "Tạo N=20.000 không phải C/F; giải phóng giữ, không hóa đơn đổi/C; chưa đủ hoàn chờ xử lý hủy, đủ sạch đóng."
+      }
+    ]
+  },
+  {
+    "id": "US-30",
+    "uc": "UC-30",
+    "group": "06b",
+    "title": "Thu thêm tiền khi đổi",
+    "persona": "Thu ngân",
+    "want": "thu chênh lệch T theo phương thức gốc",
+    "value": "không chấp nhận đổi thiếu tiền",
+    "criteria": [
+      {
+        "id": "AC-30.01",
+        "fr": [
+          "FR-32",
+          "FR-16"
+        ],
+        "kind": "Chính",
+        "title": "Thu đúng T",
+        "given": "YC-D01 đã gửi, đủ điều kiện T=20.000; nguồn chuyển khoản.",
+        "when": "Ghi chứng từ chuyển khoản 20.000 và xác minh; mở lại hồ sơ.",
+        "then": "T đúng đã xác minh; dùng lại chứng từ, không tạo lần thu thứ hai; chưa tự chấp nhận."
+      },
+      {
+        "id": "AC-30.02",
+        "fr": [
+          "FR-32",
+          "FR-17"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Sai phương thức và chưa rõ",
+        "given": "YC-D01 nguồn chuyển khoản, T=20.000; bằng chứng chưa rõ.",
+        "when": "Thử ghi tiền mặt; thử tiếp tục đổi hoặc thu lại khi chứng từ chưa rõ.",
+        "then": "Chặn phương thức sai; chờ đối soát, không đổi/thu trùng."
+      },
+      {
+        "id": "AC-30.03",
+        "fr": [
+          "FR-32"
+        ],
+        "kind": "Biên",
+        "title": "T bằng 0",
+        "given": "YC-D03 T=0, đủ điều kiện khác.",
+        "when": "Mở bước thu thêm.",
+        "then": "Không cần thu; không tạo sự kiện tiền thực, có thể sang kiểm tra cuối."
+      }
+    ]
+  },
+  {
+    "id": "US-31",
+    "uc": "UC-31",
+    "group": "06b",
+    "title": "Chấp nhận trả hàng",
+    "persona": "Nhân viên đổi trả",
+    "want": "chấp nhận trả hàng đúng điều kiện",
+    "value": "tiêu thụ quyền và ghi nghĩa vụ nhất quán",
+    "criteria": [
+      {
+        "id": "AC-31.01",
+        "fr": [
+          "FR-34",
+          "FR-38"
+        ],
+        "kind": "Chính",
+        "title": "Hàng đạt và lỗi E-07",
+        "given": "YC-R01 loại trả, C=200.000, 2 ST-A: 1 đạt,1 lỗi đủ duyệt; B=3,U=0,Q=2, giữ 2 vị trí.",
+        "when": "Chấp nhận trả; gửi lại cùng khóa.",
+        "then": "Q=0,B=4,U=1; tiêu thụ đúng 2 vị trí, ghi C=200.000 một lần và một N=200.000,P=H=0."
+      },
+      {
+        "id": "AC-31.02",
+        "fr": [
+          "FR-34",
+          "FR-30"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Duyệt/hạn mức không còn hợp lệ",
+        "given": "YC-R02 cần duyệt nhưng quyết định cũ hoặc giữ vị trí mất hiệu lực.",
+        "when": "Thử chấp nhận.",
+        "then": "Chặn, đánh giá lại/bổ sung; không ghi C, B/U hoặc N."
+      },
+      {
+        "id": "AC-31.03",
+        "fr": [
+          "FR-36",
+          "FR-44"
+        ],
+        "kind": "Chính",
+        "title": "Trạng thái chờ hoàn",
+        "given": "YC-R01 đã chấp nhận, bàn giao đạt, N=200.000,P=0.",
+        "when": "Xem trạng thái và thử đóng; giả lập chi thất bại chắc chắn.",
+        "then": "Chờ hoàn, chưa đóng; kho không đảo khi chi thất bại."
+      }
+    ]
+  },
+  {
+    "id": "US-32",
+    "uc": "UC-32",
+    "group": "06b",
+    "title": "Chấp nhận đổi hàng",
+    "persona": "Nhân viên đổi trả",
+    "want": "chấp nhận đổi hàng và tạo hóa đơn thay thế",
+    "value": "bảo toàn giá trị, tồn và tiền",
+    "criteria": [
+      {
+        "id": "AC-32.01",
+        "fr": [
+          "FR-35",
+          "FR-34",
+          "FR-32",
+          "FR-38"
+        ],
+        "kind": "Chính",
+        "title": "Đổi đắt hơn",
+        "given": "C=100.000,S=120.000,K=100.000,T=20.000 đã xác minh; BN-120 B=1,R=1; quyền/Q hợp lệ.",
+        "when": "Chấp nhận đổi; tra hóa đơn mới và tiền.",
+        "then": "Ghi C=100.000, tiêu thụ quyền, chuyển Q đúng nhóm, BN B=0,R=0; hóa đơn đổi A=120.000, tiền mới 20.000, K không là thu, không N."
+      },
+      {
+        "id": "AC-32.02",
+        "fr": [
+          "FR-35",
+          "FR-38"
+        ],
+        "kind": "Chính",
+        "title": "Đổi rẻ hơn và chuỗi đổi",
+        "given": "C=100.000,S=80.000,K=80.000,F=20.000, không thu T; nguồn đủ điều kiện.",
+        "when": "Chấp nhận; tra hóa đơn đổi; lập trả hợp lệ hàng thay thế.",
+        "then": "Một N=20.000; hóa đơn đổi có A=80.000 và ngày mới, quyền trả 80.000; quyền nguồn đã tiêu thụ không phục hồi."
+      },
+      {
+        "id": "AC-32.03",
+        "fr": [
+          "FR-35",
+          "FR-32",
+          "FR-30"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chặn trước ghi nguyên tử",
+        "given": "Fixture A thu T chưa đúng; B giữ thay thế không còn; C duyệt hết hiệu lực.",
+        "when": "Thử chấp nhận mỗi fixture.",
+        "then": "Cả ba bị chặn; không ghi dở C, xuất thay thế, hóa đơn mới hoặc N."
+      },
+      {
+        "id": "AC-32.04",
+        "fr": [
+          "FR-35",
+          "FR-38",
+          "FR-36",
+          "FR-44"
+        ],
+        "kind": "Biên",
+        "title": "Đổi cùng giá",
+        "given": "C=S=100.000, K=100.000,T=F=0, đủ giữ/kiểm tra/duyệt; giao hàng thay thế chưa xác nhận.",
+        "when": "Chấp nhận đổi; thử đóng; kho xác nhận giao đủ.",
+        "then": "Hóa đơn đổi 100.000, không thu/hoàn, không N; chờ bàn giao trước khi đóng, sau giao đủ và không chặn thì hoàn tất."
+      }
+    ]
+  },
+  {
+    "id": "US-33",
+    "uc": "UC-33",
+    "group": "06b",
+    "title": "Ghi nhận phần hàng trả",
+    "persona": "Nhân viên đổi trả (qua UC chấp nhận)",
+    "want": "hệ thống ghi nhận phần hàng trả trong cùng giao dịch",
+    "value": "không phát sinh nửa giao dịch hoặc trả trùng",
+    "criteria": [
+      {
+        "id": "AC-33.01",
+        "fr": [
+          "FR-34",
+          "FR-24",
+          "FR-22"
+        ],
+        "kind": "Chính",
+        "title": "Tiêu thụ đúng vị trí",
+        "given": "YC-R01 đã giữ 2 vị trí, Q=2, 1 đạt/1 lỗi; gọi từ UC-31 hợp lệ.",
+        "when": "Thực hiện bước ghi hàng trả trong giao dịch chấp nhận.",
+        "then": "Hai vị trí tiêu thụ; Q giảm 2, B tăng 1,U tăng 1; C đúng tổng phân bổ, audit nguồn."
+      },
+      {
+        "id": "AC-33.02",
+        "fr": [
+          "FR-34"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Không gọi riêng phần hàng",
+        "given": "YC-D01 loại đổi chưa đủ T; thử thao tác ghi phần hàng trực tiếp.",
+        "when": "Gửi lệnh ghi phần hàng trả tách khỏi UC-32.",
+        "then": "Từ chối; không ghi C, Q/B/U, không có nửa giao dịch."
+      }
+    ]
+  },
+  {
+    "id": "US-34",
+    "uc": "UC-34",
+    "group": "06b",
+    "title": "Xác nhận bàn giao và thông báo",
+    "persona": "Nhân viên kho và nhân viên quầy",
+    "want": "xác nhận giao nhận thực tế và thông báo đúng trạng thái",
+    "value": "khách không bị thông báo hoàn tất sớm",
+    "criteria": [
+      {
+        "id": "AC-34.01",
+        "fr": [
+          "FR-36"
+        ],
+        "kind": "Chính",
+        "title": "Giao hàng đã ghi sổ",
+        "given": "YC-D01 chấp nhận đổi, BN-120 B=0,R=0; giao nhận đang chờ.",
+        "when": "KHO-A xác nhận giao đủ 1, thời điểm và người; lặp cùng ID; DT-A xem.",
+        "then": "Giao nhận hoàn thành đúng một lần, không xuất kho lần nữa; DT-A thấy trạng thái để thông báo."
+      },
+      {
+        "id": "AC-34.02",
+        "fr": [
+          "FR-22",
+          "FR-31",
+          "FR-33",
+          "FR-36"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Trả khách chưa đủ",
+        "given": "YC-D03 từ chối/hủy trước chấp nhận, Q=2; kho mới trả 1 thực tế.",
+        "when": "Xác nhận giao 1/2, mở sự việc và theo dõi.",
+        "then": "Q còn 1, B/U không tăng; hiển thị bàn giao chưa đủ, không đóng khi còn chặn."
+      },
+      {
+        "id": "AC-34.03",
+        "fr": [
+          "FR-44",
+          "FR-36"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Hoàn đủ nhưng bàn giao thiếu",
+        "given": "YC đã chấp nhận và nghĩa vụ sạch P=N; còn một giao nhận bắt buộc chưa xác nhận.",
+        "when": "DT-A xem/thử đóng; KHO-A xác nhận giao đủ có căn cứ.",
+        "then": "Trước giao không đóng; sau giao đủ và không sự việc chặn thì hoàn tất, thông báo đúng trạng thái."
+      }
+    ]
+  },
+  {
+    "id": "US-35",
+    "uc": "UC-35",
+    "group": "06b",
+    "title": "Theo dõi hồ sơ đổi/trả",
+    "persona": "Nhân viên theo phạm vi công việc",
+    "want": "theo dõi hồ sơ đổi trả và bước tiếp theo",
+    "value": "không bỏ sót hàng/tiền/duyệt đang chờ",
+    "criteria": [
+      {
+        "id": "AC-35.01",
+        "fr": [
+          "FR-37",
+          "FR-36",
+          "FR-39"
+        ],
+        "kind": "Chính",
+        "title": "Trạng thái độc lập",
+        "given": "YC-R01 gửi 20/12 08:00, xem lúc 11:30, chấp nhận chờ hoàn, bàn giao đủ.",
+        "when": "DT-A tìm mã/hóa đơn, lọc chờ hoàn; mở hồ sơ.",
+        "then": "Tuổi 3,5 giờ; trạng thái yêu cầu, duyệt, hàng, tiền, C/S/K/T/F theo quyền, bước tiếp theo chờ KT."
+      },
+      {
+        "id": "AC-35.02",
+        "fr": [
+          "FR-37"
+        ],
+        "kind": "Quyền",
+        "title": "Phạm vi vai trò",
+        "given": "KHO-A có giao nhận YC-R01, TN-B ngoài ca/phần việc.",
+        "when": "KHO-A xem hồ sơ; TN-B nhập ID trực tiếp.",
+        "then": "Kho chỉ thấy phần hàng cần thiết; TN-B bị chặn ngoài phạm vi; không lộ chứng từ chi."
+      }
+    ]
+  },
+  {
+    "id": "US-36",
+    "uc": "UC-36",
+    "group": "07",
+    "title": "Duyệt ngoại lệ đổi/trả",
+    "persona": "Quản lý cửa hàng",
+    "want": "duyệt ngoại lệ và ngưỡng hoàn theo căn cứ",
+    "value": "không tự duyệt hay vượt kiểm soát cứng",
+    "criteria": [
+      {
+        "id": "AC-36.01",
+        "fr": [
+          "FR-29",
+          "FR-30"
+        ],
+        "kind": "Biên",
+        "title": "Lũy kế vượt ngưỡng",
+        "given": "Cùng hóa đơn, A giữ F=1.500.000 chưa chấp nhận; B gửi F=600.000, không ngoại lệ.",
+        "when": "Gửi B; kiểm tra A và B trước chấp nhận.",
+        "then": "X=2.100.000; cả hai F>0 đang mở phải đánh giá lại và chờ duyệt nếu chưa có quyết định hợp lệ."
+      },
+      {
+        "id": "AC-36.02",
+        "fr": [
+          "FR-30",
+          "FR-03"
+        ],
+        "kind": "Quyền",
+        "title": "Tự duyệt/lỗi cứng",
+        "given": "DT-A kiêm QL gửi YC-R02; fixture khác chọn SKU sai hóa đơn.",
+        "when": "DT-A tự duyệt; QL-A thử ghi đè SKU sai.",
+        "then": "Không tự duyệt, không bỏ qua lỗi cứng; không có chấp nhận."
+      },
+      {
+        "id": "AC-36.03",
+        "fr": [
+          "FR-30",
+          "FR-04",
+          "FR-31"
+        ],
+        "kind": "Chính",
+        "title": "Quyết định đúng phiên bản",
+        "given": "YC-R02 ngoài hạn nhưng cứng đạt, revision 1, DT-A gửi, QL-A độc lập.",
+        "when": "QL-A xem F/X và chứng từ, quyết định có lý do; thử dùng quyết định khi nội dung đã sửa revision 2.",
+        "then": "Lưu quyết định và audit đúng revision; revision 2 không dùng duyệt cũ; nếu từ chối chuyển xử lý trả hàng."
+      },
+      {
+        "id": "AC-36.04",
+        "fr": [
+          "FR-29",
+          "FR-30"
+        ],
+        "kind": "Biên",
+        "title": "Không hồi tố đã chấp nhận",
+        "given": "A F=1.500.000 đã chấp nhận, B mới F=600.000 cùng hóa đơn, C từng gửi nhưng đã hủy F=400.000.",
+        "when": "Đánh giá B và tra trạng thái A/C.",
+        "then": "X=2.100.000 kể cả A chưa hoàn, không cộng C đã hủy; B cần duyệt, không hồi tố A."
+      }
+    ]
+  },
+  {
+    "id": "US-37",
+    "uc": "UC-37",
+    "group": "07",
+    "title": "Duyệt hoàn do hủy có tiền",
+    "persona": "Quản lý cửa hàng",
+    "want": "duyệt hoàn khoản thực thu khi hủy",
+    "value": "không trả sai giá trị hoặc bỏ qua phân tách quyền",
+    "criteria": [
+      {
+        "id": "AC-37.01",
+        "fr": [
+          "FR-20",
+          "FR-33",
+          "FR-38",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Duyệt hai nguồn hủy",
+        "given": "HD-C03 thực thu 550.000 dự kiến 500.000; YC-D02 thu T 20.000 chưa chấp nhận; hai nguồn đã xác nhận không tiếp tục.",
+        "when": "QL-A độc lập duyệt từng nguồn có căn cứ.",
+        "then": "N riêng 550.000 và 20.000, đúng phương thức/nguồn, P=H=0; audit; không ghi doanh số/C."
+      },
+      {
+        "id": "AC-37.02",
+        "fr": [
+          "FR-03",
+          "FR-38",
+          "FR-44"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Tự duyệt/chưa xác minh",
+        "given": "Nguồn tiền chưa rõ hoặc QL là người gửi; nguồn khác đã có N chưa đủ P.",
+        "when": "Thử duyệt hai fixture đầu; thử đóng nguồn thứ ba.",
+        "then": "Không tạo N khi thiếu căn cứ hoặc tự duyệt; nguồn thứ ba vẫn chờ hoàn, không tạo N lần hai."
+      }
+    ]
+  },
+  {
+    "id": "US-38",
+    "uc": "UC-38",
+    "group": "08",
+    "title": "Tra cứu nghĩa vụ hoàn",
+    "persona": "Kế toán",
+    "want": "tra nghĩa vụ, số còn và lịch sử chi",
+    "value": "biết chính xác khoản có thể xử lý",
+    "criteria": [
+      {
+        "id": "AC-38.01",
+        "fr": [
+          "FR-39",
+          "FR-38"
+        ],
+        "kind": "Chính",
+        "title": "Số dư N/P/H",
+        "given": "NVH-01 N=300.000,P=200.000,H=0; có chi đã xác minh.",
+        "when": "KT-A lọc hoàn một phần; mở NVH-01.",
+        "then": "Còn phải hoàn 100.000, lịch sử/người/nguồn/tham chiếu/phương thức; N cố định."
+      },
+      {
+        "id": "AC-38.02",
+        "fr": [
+          "FR-39",
+          "FR-44"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chưa rõ và người ngoài quyền",
+        "given": "NVH-01 N=300.000,P=0,H=200.000 chưa rõ; TN-A liên quan quầy.",
+        "when": "KT-A xem số dư; TN-A xem hồ sơ quầy và truy cập chứng từ chi.",
+        "then": "Còn phải hoàn 300.000, H=200.000 đang giữ, chi mới bị chặn; TN chỉ thấy trạng thái được phép."
+      }
+    ]
+  },
+  {
+    "id": "US-39",
+    "uc": "UC-39",
+    "group": "08",
+    "title": "Chuẩn bị lần chi hoàn",
+    "persona": "Kế toán",
+    "want": "chuẩn bị lần chi có giữ tiền",
+    "value": "không chi vượt nghĩa vụ hoặc chi trùng",
+    "criteria": [
+      {
+        "id": "AC-39.01",
+        "fr": [
+          "FR-40",
+          "FR-39"
+        ],
+        "kind": "Chính",
+        "title": "Giữ H trước chi",
+        "given": "NVH-01 N=300.000,P=200.000,H=0; đủ bàn giao, nguồn/phương thức gốc hợp lệ.",
+        "when": "Chuẩn bị 100.000 với tham chiếu LC-02.",
+        "then": "Tạo lần chi duy nhất H=100.000,P=200.000; chưa có thực chi, không tự chuyển tiền."
+      },
+      {
+        "id": "AC-39.02",
+        "fr": [
+          "FR-40"
+        ],
+        "kind": "Biên",
+        "title": "Vượt số dư hoặc chi 0",
+        "given": "N=300.000,P=200.000,H=0; còn 100.000.",
+        "when": "Thử chuẩn bị 150.000, 0, -1.",
+        "then": "Chặn tất cả; H=0, không tạo lần chi."
+      },
+      {
+        "id": "AC-39.03",
+        "fr": [
+          "FR-40"
+        ],
+        "kind": "Đồng thời",
+        "title": "Một lần chưa rõ",
+        "given": "N=300.000,P=0,H=0, đủ điều kiện; 2 KT chuẩn bị 100.000 cùng lúc.",
+        "when": "Gửi hai tham chiếu khác nhau đồng thời; thử chi mới khi lần đầu chưa rõ.",
+        "then": "Chỉ một lần chưa giải quyết được tạo, H=100.000; cả lần khác bị chặn dù còn số chưa giữ."
+      },
+      {
+        "id": "AC-39.04",
+        "fr": [
+          "FR-40"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chưa đủ bàn giao hoặc sai phương thức",
+        "given": "NVH-01 có giao nhận bắt buộc chưa xác nhận hoặc chứng từ phương thức khác nguồn.",
+        "when": "Thử chuẩn bị 100.000 từng fixture.",
+        "then": "Không tạo lần chi/H; yêu cầu hoàn thiện điều kiện theo TB02/TB04."
+      }
+    ]
+  },
+  {
+    "id": "US-40",
+    "uc": "UC-40",
+    "group": "08",
+    "title": "Ghi nhận kết quả lần chi",
+    "persona": "Kế toán",
+    "want": "ghi nhận kết quả lần chi theo chứng từ",
+    "value": "cập nhật thực tiền và P/H chính xác",
+    "criteria": [
+      {
+        "id": "AC-40.01",
+        "fr": [
+          "FR-41",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Chi đúng và lặp",
+        "given": "NVH-01 N=300.000,P=0,H=200.000, LC-01 prepared; bằng chứng đúng 200.000.",
+        "when": "Xác minh LC-01; gửi lại chứng từ cùng tham chiếu.",
+        "then": "P=200.000,H=0; một sự kiện thực chi/hợp lệ, audit; không cộng lần hai."
+      },
+      {
+        "id": "AC-40.02",
+        "fr": [
+          "FR-41"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chắc chắn chưa chi",
+        "given": "N=300.000,P=200.000,H=100.000 LC-02; có căn cứ chưa chi.",
+        "when": "Ghi thất bại chắc chắn; mở lại cùng tham chiếu, rồi chuẩn bị ID mới.",
+        "then": "LC-02 thất bại,H=0,P giữ 200.000; không tái dùng ID; cho lần mới hợp lệ."
+      },
+      {
+        "id": "AC-40.03",
+        "fr": [
+          "FR-41",
+          "FR-44"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Kết quả chưa rõ",
+        "given": "N=300.000,P=0,H=200.000, chứng từ chưa rõ.",
+        "when": "Ghi chưa rõ; thử chi khác và đóng nghĩa vụ.",
+        "then": "P=0,H=200.000, chờ đối soát; không tạo chi mới/đóng dù còn số chưa giữ."
+      },
+      {
+        "id": "AC-40.04",
+        "fr": [
+          "FR-44"
+        ],
+        "kind": "Biên",
+        "title": "P thiếu một đồng hoặc còn sai lệch",
+        "given": "Ba fixture N=300.000: A P=299.999,H=0; B P=300.000,H=0 có sai lệch mở; C P=300.000,H=0 sạch, bàn giao đủ.",
+        "when": "Kiểm tra đóng nghĩa vụ và nguồn từng fixture.",
+        "then": "A/B không đóng; C hoàn tất nghĩa vụ và nguồn đúng một lần; không tạo lần chi bổ sung khi đủ."
+      }
+    ]
+  },
+  {
+    "id": "US-41",
+    "uc": "UC-41",
+    "group": "08",
+    "title": "Đối soát lần chi chưa rõ",
+    "persona": "Kế toán",
+    "want": "đối soát lần chi chưa rõ",
+    "value": "không lặp chi khi chưa biết kết quả",
+    "criteria": [
+      {
+        "id": "AC-41.01",
+        "fr": [
+          "FR-42",
+          "FR-41",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Bổ sung chứng từ đúng",
+        "given": "LC-01 chưa rõ H=200.000,P=0, N=300.000.",
+        "when": "KT-A bổ sung chứng từ đã chi đúng 200.000; nộp lại cùng tham chiếu.",
+        "then": "P=200.000,H=0; lần chi thành công và có audit; không cộng trùng."
+      },
+      {
+        "id": "AC-41.02",
+        "fr": [
+          "FR-42"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chưa đủ hoặc xác minh chưa chi",
+        "given": "LC-01 chưa rõ; lần đầu chỉ có ảnh chưa xác minh, lần sau căn cứ chắc chắn chưa chi.",
+        "when": "Đối soát lần đầu; thử tạo chi mới; bổ sung căn cứ chắc chắn chưa chi.",
+        "then": "Lần đầu giữ H, chặn chi; sau căn cứ chắc chắn H=0,P=0, có thể khởi tạo ID mới."
+      }
+    ]
+  },
+  {
+    "id": "US-42",
+    "uc": "UC-42",
+    "group": "08",
+    "title": "Xử lý sai lệch hoàn",
+    "persona": "Kế toán",
+    "want": "xử lý sai lệch với quản lý",
+    "value": "phản ánh thực chi và nghĩa vụ riêng",
+    "criteria": [
+      {
+        "id": "AC-42.01",
+        "fr": [
+          "FR-43",
+          "FR-46",
+          "FR-04"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chi sai số thực tế",
+        "given": "NVH-01 N=300.000,P=0,H=200.000; chứng từ thực chi 210.000 sai số.",
+        "when": "KT-A xác minh và mở sự việc; QL-A xem dòng tiền kỳ.",
+        "then": "Ghi thực chi 210.000 với bằng chứng, P=0 chưa đối chiếu hợp lệ,H giữ; sự việc có nguồn/người; báo cáo chi 210.000 riêng."
+      },
+      {
+        "id": "AC-42.02",
+        "fr": [
+          "FR-43",
+          "FR-44"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chặn chi/đóng khi sai lệch",
+        "given": "NVH-01 có sai lệch mở, hoặc fixture P=N nhưng vẫn có lệch.",
+        "when": "Thử tạo chi mới, thử đóng; ghi hướng xử lý ngoài MVP không có bằng chứng hợp lệ.",
+        "then": "Chặn chi và đóng; không tự tăng P hoặc thu hồi tiền; chỉ mở lại khi có căn cứ giải quyết và đối soát hợp lệ."
+      },
+      {
+        "id": "AC-42.03",
+        "fr": [
+          "FR-43",
+          "FR-44",
+          "FR-46"
+        ],
+        "kind": "Chính",
+        "title": "Giải quyết có căn cứ",
+        "given": "NVH-01 N=300.000,H=200.000; sự việc sai số đã được xử lý ngoài MVP có bằng chứng xác nhận 200.000 là khoản đối chiếu hợp lệ của NVH-01 và phần sai lệch còn lại đã được giải quyết có căn cứ.",
+        "when": "KT-A ghi đối chiếu hợp lệ 200.000; QL-A rà sự việc; xem nghĩa vụ.",
+        "then": "P=200.000,H=0, còn 100.000 nếu không còn chặn; thực chi lịch sử không bị chỉnh sửa; lưu căn cứ, trạng thái và người."
+      }
+    ]
+  },
+  {
+    "id": "US-43",
+    "uc": "UC-43",
+    "group": "09",
+    "title": "Xem báo cáo doanh số và giá trị trả",
+    "persona": "Quản lý hoặc kế toán",
+    "want": "xem doanh số và giá trị trả theo kỳ",
+    "value": "đánh giá doanh thu nghiệp vụ đúng thời điểm",
+    "criteria": [
+      {
+        "id": "AC-43.01",
+        "fr": [
+          "FR-45"
+        ],
+        "kind": "Chính",
+        "title": "Báo cáo khác ngày E-06",
+        "given": "Ngày 01/12 bán 300.000; 03/12 chấp nhận C=100.000; 05/12 chi F=100.000; không giao dịch khác.",
+        "when": "Lọc từng ngày và 01–05/12/2026.",
+        "then": "Ngày 01 thuần 300.000; 03 thuần -100.000; 05 thuần 0; toàn kỳ doanh số 300.000,C=100.000,thuần 200.000."
+      },
+      {
+        "id": "AC-43.02",
+        "fr": [
+          "FR-45"
+        ],
+        "kind": "Biên",
+        "title": "Hóa đơn đổi và hủy",
+        "given": "Trong cùng kỳ: bán 100.000, đổi rẻ S=80.000,C=100.000, hủy chưa hoàn tất có thực thu 550.000.",
+        "when": "Xem báo cáo doanh số và mở nguồn.",
+        "then": "Doanh số 180.000,C=100.000,thuần 80.000; hủy không cộng; hoàn F không trừ lần hai."
+      }
+    ]
+  },
+  {
+    "id": "US-44",
+    "uc": "UC-44",
+    "group": "09",
+    "title": "Xem dòng tiền và nghĩa vụ",
+    "persona": "Kế toán hoặc quản lý",
+    "want": "xem dòng tiền và nghĩa vụ theo mốc",
+    "value": "đối chiếu tiền thật và số còn phải trả",
+    "criteria": [
+      {
+        "id": "AC-44.01",
+        "fr": [
+          "FR-46",
+          "FR-44"
+        ],
+        "kind": "Chính",
+        "title": "Hủy có tiền E-05",
+        "given": "Thu thực 550.000 ngày 01, duyệt N=550.000 ngày 01, chi và đối chiếu P=550.000 ngày 03.",
+        "when": "Xem kỳ 01 và 01–03/12, nghĩa vụ tại cuối từng mốc.",
+        "then": "Ngày 01 dòng +550.000,N−P=550.000; đến 03 toàn kỳ dòng 0, nghĩa vụ 0; không cộng các số dư cuối ngày."
+      },
+      {
+        "id": "AC-44.02",
+        "fr": [
+          "FR-46"
+        ],
+        "kind": "Biên",
+        "title": "Chứng từ đến muộn",
+        "given": "Chi thực 100.000 ngày 05/12, xác minh ngày 07/12; trước ngày 07 chưa có mốc đáng tin.",
+        "when": "Lập báo cáo ngày 05 trước/sau xác minh; xem lịch sử.",
+        "then": "Trước xác minh hiển thị đối soát riêng; sau xác minh chi 100.000 thuộc ngày 05, lưu giờ lập và giờ xác minh, không dời sang 07."
+      },
+      {
+        "id": "AC-44.03",
+        "fr": [
+          "FR-46",
+          "FR-43"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "K và chi lệch",
+        "given": "Đổi S=120.000,K=100.000,T thực 20.000; nghĩa vụ khác chi lệch thực 210.000, P chưa tăng.",
+        "when": "Xem dòng tiền và nghĩa vụ theo kỳ.",
+        "then": "Thu mới 20.000 (không K), chi thật 210.000 riêng và lệch mở; không trừ 210.000 vào P tự động."
+      }
+    ]
+  },
+  {
+    "id": "US-45",
+    "uc": "UC-45",
+    "group": "09",
+    "title": "Xem báo cáo tồn và yêu cầu mở",
+    "persona": "Quản lý và nhân viên theo phạm vi",
+    "want": "xem tồn và hồ sơ mở",
+    "value": "ưu tiên công việc còn tồn đọng",
+    "criteria": [
+      {
+        "id": "AC-45.01",
+        "fr": [
+          "FR-47",
+          "FR-08",
+          "FR-37"
+        ],
+        "kind": "Chính",
+        "title": "Nhóm tồn và tuổi",
+        "given": "B=5,R=2,U=1,Q=2; YC-R01 gửi 08:00, 11:30 còn mở chờ bàn giao.",
+        "when": "QL-A lọc ca/ngày, tồn và việc mở; mở nguồn.",
+        "then": "Khả dụng 3, Q riêng; tuổi 3,5 giờ, trạng thái bàn giao/duyệt/đối soát đúng; truy nguồn được."
+      },
+      {
+        "id": "AC-45.02",
+        "fr": [
+          "FR-47"
+        ],
+        "kind": "Quyền",
+        "title": "Báo cáo theo phần việc",
+        "given": "KHO-A phụ trách SKU, DT-A phụ trách yêu cầu; có chứng từ chi không thuộc họ.",
+        "when": "Mỗi người mở báo cáo; thử lọc chi tiết tiền ngoài quyền.",
+        "then": "Chỉ phần báo cáo được giao, không lộ dữ liệu chi; không tự đóng hồ sơ từ báo cáo."
+      }
+    ]
+  },
+  {
+    "id": "US-46",
+    "uc": "UC-46",
+    "group": "09",
+    "title": "Đối soát cuối ca và bàn giao sự việc",
+    "persona": "Nhân viên cuối ca theo vai trò",
+    "want": "đối soát và bàn giao sự việc còn mở",
+    "value": "giữ trách nhiệm xử lý sang ca sau",
+    "criteria": [
+      {
+        "id": "AC-46.01",
+        "fr": [
+          "FR-48",
+          "FR-17",
+          "FR-04"
+        ],
+        "kind": "Chính",
+        "title": "Thu chưa rõ còn giữ kho",
+        "given": "Ca C01 có HD-C02 chưa rõ thu R=2, người tiếp nhận C02 xác định.",
+        "when": "Rà cuối ca; ghi sự việc ID nguồn, căn cứ, người phụ trách và hướng đối soát.",
+        "then": "R=2 vẫn giữ; sự việc mở giao đúng người, ghi audit; không tự chốt/hủy."
+      },
+      {
+        "id": "AC-46.02",
+        "fr": [
+          "FR-48",
+          "FR-42",
+          "FR-43"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chi chưa rõ và sai lệch",
+        "given": "Ca C01 có LC-01 H=200.000 chưa rõ; LC khác sai nguồn có thực chi.",
+        "when": "Lập danh sách việc mở giao KT ca sau; kiểm tra báo cáo.",
+        "then": "H giữ, tách sự việc chưa rõ/sai lệch, nguồn và căn cứ; không chi mới hay tự đóng."
+      },
+      {
+        "id": "AC-46.03",
+        "fr": [
+          "FR-48",
+          "FR-10",
+          "FR-11"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Sai lệch tồn cuối ca",
+        "given": "ST-A B=5,R=4, kiểm kê đề nghị giảm B=2; không có duyệt.",
+        "when": "KHO-A ghi sự việc; thử điều chỉnh trực tiếp khi đóng ca; tạo phiếu đề nghị.",
+        "then": "Không thay B/R; phiếu đi luồng duyệt và kiểm tra số dư; báo cáo việc mở có phụ trách."
+      }
+    ]
+  }
+]

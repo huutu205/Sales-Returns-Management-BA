@@ -1,6 +1,6 @@
 # Hệ thống quản lý bán hàng và đổi trả
 
-**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.6
+**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.7
 
 Dự án mô phỏng bài toán quản lý bán hàng tại cửa hàng bán lẻ, từ lập hóa đơn, ghi nhận thanh toán và xuất kho đến tiếp nhận đổi/trả hàng, phê duyệt ngoại lệ, hoàn tiền và đối soát doanh thu.
 
@@ -92,6 +92,20 @@ Kiểm tra cấu trúc: `python tools/validate_use_cases.py`. SVG được dựn
 
 Kiểm tra: `python tools/validate_system_models.py`. Đây là mô hình thiết kế logic, chưa phải ứng dụng/DDL đã triển khai hoặc kết quả UAT.
 
+## Tài liệu Phase 07 — User Story, Acceptance Criteria, Test Case, UAT và RTM
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Tổng quan Phase 07](docs/07-tieu-chi-va-nghiem-thu/01-tong-quan.md) | Phạm vi, quy ước ID, cách tái tạo |
+| [User Story & Acceptance Criteria](docs/07-tieu-chi-va-nghiem-thu/02-user-story.md) | 46 US, 124 AC Given–When–Then theo 10 nhóm |
+| [Test Case](docs/07-tieu-chi-va-nghiem-thu/03-test-case.md) | 124 TC chức năng và 15 NT, dữ liệu/bước/expected/bằng chứng |
+| [Kế hoạch UAT](docs/07-tieu-chi-va-nghiem-thu/04-uat.md) · [Kịch bản](docs/07-tieu-chi-va-nghiem-thu/06-kich-ban-uat.md) | Phạm vi, 15 hành trình và 45 bước, điều kiện vào/ra, phân loại lỗi |
+| [RTM](docs/07-tieu-chi-va-nghiem-thu/05-rtm.md) · [CSV](docs/07-tieu-chi-va-nghiem-thu/rtm.csv) | 63 yêu cầu; truy vết nguồn → UC/US/AC → TC/NT/UAT |
+| [Dữ liệu thử](docs/07-tieu-chi-va-nghiem-thu/07-du-lieu-kiem-thu.md) · [Biểu mẫu](docs/07-tieu-chi-va-nghiem-thu/templates/) | Fixture, quy ước reset, kết quả thực thi, lỗi và ký nghiệm thu |
+| [Soát xét](docs/07-tieu-chi-va-nghiem-thu/08-kiem-tra-phase-07.md) | Truy vết 20 rủi ro Phase 06 và checklist |
+
+Kiểm tra: `python tools/validate_acceptance.py`. **Tất cả 139 case và 15 UAT chưa chạy**; đây là bộ thiết kế nghiệm thu, không phải bằng chứng đã triển khai hoặc nghiệm thu MVP.
+
 ## Lộ trình BA Portfolio
 
 | Phase | Đầu ra | Trạng thái nội dung |
@@ -102,7 +116,7 @@ Kiểm tra: `python tools/validate_system_models.py`. Đây là mô hình thiế
 | 04 | SRS, FR, NFR | Hoàn thành 7 tài liệu, đã soát xét baseline |
 | 05 | Use Case Diagram, Use Case Specification | Hoàn thành 46 UC, 11 sơ đồ và đặc tả; đã soát xét tài liệu |
 | 06 | Activity, Sequence, State, ERD, Data Dictionary | Hoàn thành 29 sơ đồ, 38 thực thể, 322 trường và truy vết 46 UC |
-| 07 | User Story, Acceptance Criteria, UAT, RTM | Chưa thực hiện |
+| 07 | User Story, Acceptance Criteria, Test Case, UAT, RTM | Hoàn thành 46 US, 124 AC, 139 case, 15 UAT và RTM 63 yêu cầu; chưa thực thi |
 | 08 | Wireframe, Prototype tiếng Việt | Chưa thực hiện |
 | 09 | Rà soát và hoàn thiện Portfolio | Chưa thực hiện |
 

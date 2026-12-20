@@ -1,0 +1,1 @@
+﻿defect_id,title,source_test_or_uat,requirement_ids,severity,priority,environment,build_or_commit,steps_to_reproduce,expected,actual,evidence_ref,assignee,status,retest_ref,waiver_ref

@@ -1,0 +1,227 @@
+[
+  {
+    "id": "NT-01",
+    "requirement": "NFR-01",
+    "title": "Độ trễ theo nhóm",
+    "level": "Hiệu năng",
+    "setup": "Bộ dữ liệu 5.000 SKU, 20.000 hóa đơn, 3.000 YC; 10 phiên nhân viên; cấu hình, cache và mạng ghi rõ.",
+    "steps": [
+      "Khởi tạo tải 10 phiên và dữ liệu theo mẫu chuẩn; đo cả lỗi.",
+      "Chạy ít nhất 100 yêu cầu cho từng nhóm tra cứu danh mục/hóa đơn/YC/nghĩa vụ, ghi thông thường và báo cáo 31 ngày.",
+      "Tính p95 riêng từng nhóm từ gửi đến phản hồi hệ thống; ghi số mẫu, số lỗi, p95 và điều kiện."
+    ],
+    "expected": "Tra cứu p95 ≤ 2 s; ghi p95 ≤ 3 s; báo cáo p95 ≤ 5 s; không lỗi làm sai số liệu. Không tính thời gian con người/đối soát ngoài hệ thống; không bỏ mẫu lỗi khỏi báo cáo.",
+    "evidence": "Log lần đo, bảng n/p95/lỗi từng nhóm, mô tả máy chủ/DB/mạng/cache.",
+    "environment": "MVP có backend và công cụ tải"
+  },
+  {
+    "id": "NT-02",
+    "requirement": "NFR-02",
+    "title": "10 phiên và tranh chấp",
+    "level": "Đồng thời",
+    "setup": "Dữ liệu chuẩn; 10 phiên; fixture B=5 R=0, HD mua 1 vị trí, N=300.000 P=0 H=0.",
+    "steps": [
+      "Chạy 10 phiên thao tác hỗn hợp trong 30 phút.",
+      "Dùng barrier đồng thời: 2 chốt mỗi chốt 3; 2 gửi tranh cùng vị trí; 2 chuẩn bị lần chi khác ID cùng N.",
+      "Kiểm tra sau từng lần và cuối 30 phút bằng truy vấn sổ/giữ/chi."
+    ],
+    "expected": "Không tồn âm, không vượt B/R, không tiêu thụ vị trí hay chi trùng; mỗi tài nguyên chỉ nhận kết quả hợp lệ, bên thua có thông báo cập nhật; không giao dịch mồ côi.",
+    "evidence": "Log phiên, request ID, thời điểm, trước–sau B/R/P/H, quyền trả.",
+    "environment": "MVP có backend và dữ liệu đồng thời"
+  },
+  {
+    "id": "NT-03",
+    "requirement": "NFR-03",
+    "title": "Rollback tại từng điểm ghi",
+    "level": "Tính nguyên tử",
+    "setup": "Fixture bán HD-01 thu xác minh, đổi C=100.000 S=80.000 F=20.000, dữ liệu sổ/giữ trước xử lý.",
+    "steps": [
+      "Chèn lỗi có kiểm soát giữa lưu hóa đơn, xuất/giải phóng giữ và ghi doanh số; chạy lại trên fixture sạch.",
+      "Chèn lỗi giữa ghi C, tiêu thụ quyền, chuyển Q, xuất hàng thay thế, tạo hóa đơn đổi và N; kiểm tra mỗi điểm.",
+      "Giả lập lỗi sau khi đã có bằng chứng tiền ngoài hệ thống nhưng chưa rõ ghi nhận; khôi phục và đối soát."
+    ],
+    "expected": "Không lưu phần giao dịch dở dang; tất cả đối tượng trong TX hoặc cùng ghi hoặc không ghi; sự kiện tiền bên ngoài không bị giả định rollback, phải vào đối soát.",
+    "evidence": "Log tiêm lỗi, ảnh/truy vấn snapshot trước–sau, sổ kho và tiền/audit.",
+    "environment": "MVP, môi trường thử lỗi có kiểm soát"
+  },
+  {
+    "id": "NT-04",
+    "requirement": "NFR-04",
+    "title": "Gửi lặp và mất phản hồi",
+    "level": "Idempotency",
+    "setup": "HD-01, YC-R01, LC-01 có khóa yêu cầu ổn định và tham chiếu; có chứng từ thử.",
+    "steps": [
+      "Gửi thao tác ghi/chấp nhận/thu/chi cùng khóa và cùng payload 10 lần; so sổ.",
+      "Ngắt kết nối sau commit nhưng trước phản hồi, tải lại và gửi cùng khóa; thử cùng khóa khác payload.",
+      "Với tiền chưa rõ, thử lần thu/chi mới bằng ID khác trước xác minh."
+    ],
+    "expected": "Chỉ một hiệu lực tiền/kho/giá trị trả theo khóa; cùng khóa khác payload bị từ chối; chưa rõ khóa thao tác mới và hiện bước xác minh.",
+    "evidence": "Request/response log 10 lần, mã nguồn, count bản ghi, audit.",
+    "environment": "MVP có backend hỗ trợ idempotency"
+  },
+  {
+    "id": "NT-05",
+    "requirement": "NFR-05",
+    "title": "Truy cập trái quyền",
+    "level": "Bảo mật",
+    "setup": "Các tài khoản demo TN, DT, KHO, QL, KT, QT; đối tượng ngoài ca; DT kiêm QL.",
+    "steps": [
+      "TN truy cập trực tiếp chi tiết/lệnh xác minh chi; KHO thử mở liên hệ khách; QT thử duyệt.",
+      "DT kiêm QL thử duyệt hồ sơ chính mình gửi; truy cập ID ngoài phạm vi.",
+      "Thu hồi quyền đang dùng và gửi lại yêu cầu bằng phiên cũ."
+    ],
+    "expected": "Mặc định từ chối mọi truy vấn/lệnh ngoài quyền; không xuất dữ liệu hoặc thay đổi sổ; quyền thu hồi hiệu lực tại yêu cầu tiếp theo.",
+    "evidence": "Ma trận request/role/response, log quyền, so trạng thái trước–sau; chỉ dữ liệu giả.",
+    "environment": "MVP; prototype chỉ review hiển thị menu và hành vi demo"
+  },
+  {
+    "id": "NT-06",
+    "requirement": "NFR-06",
+    "title": "Phiên, mật khẩu, giới hạn sai",
+    "level": "Bảo mật",
+    "setup": "Tài khoản giả TN-A; đồng hồ thử, quyền xem cấu hình/log bảo mật trong môi trường test.",
+    "steps": [
+      "Kiểm tra dữ liệu lưu mật khẩu/token và log; đăng nhập rồi đăng xuất/khóa tài khoản, dùng lại phiên cũ.",
+      "Để phiên không hoạt động 30 phút, thử thao tác bảo vệ; kiểm tra trước mốc 30 phút với phiên riêng.",
+      "Gửi 5 lần sai trong 15 phút trên cùng tài khoản; thử lần vượt giới hạn; xem thông báo."
+    ],
+    "expected": "Không lưu mật khẩu rõ hoặc lộ bí mật; phiên cũ bị thu hồi, hết hạn sau 30 phút không hoạt động; lần thử vượt giới hạn 5/15 phút bị hạn chế, hướng dẫn tiếng Việt.",
+    "evidence": "Cấu hình đã che bí mật, dấu thời gian, log phiên, kết quả kiểm tra giới hạn.",
+    "environment": "MVP có xác thực thực sự"
+  },
+  {
+    "id": "NT-07",
+    "requirement": "NFR-07",
+    "title": "Tối thiểu hóa dữ liệu khách",
+    "level": "Riêng tư",
+    "setup": "Khách lẻ và KH-GIA01 dùng tên giả, chuỗi liên hệ demo; TN/DT/KHO/KT/QL.",
+    "steps": [
+      "Lập khách lẻ không nhập PII; lưu hồ sơ khách đồng ý với trường tối thiểu.",
+      "So màn hình và dữ liệu xuất/log của KHO/KT và vai trò được phép; thử mở liên hệ không cần thiết.",
+      "Rà repo, fixture và log, che token/mật khẩu; rà luồng ẩn liên hệ không mất khóa."
+    ],
+    "expected": "Chỉ lưu dữ liệu cần thiết có đồng ý; không có dữ liệu thật, bí mật hoặc liên hệ đầy đủ trong log/báo cáo không cần; KHO/KT không xem liên hệ không phục vụ nhiệm vụ.",
+    "evidence": "Checklist trường, ảnh che thông tin demo, mẫu log/xuất đã làm sạch.",
+    "environment": "MVP; review dữ liệu và UI prototype được một phần"
+  },
+  {
+    "id": "NT-08",
+    "requirement": "NFR-08",
+    "title": "Truy xuất 20 sự kiện nhạy cảm",
+    "level": "Kiểm toán",
+    "setup": "Tạo ít nhất 20 sự kiện thực thi thử, gồm giá, kho, duyệt, thu, chi, quyền; có ID nguồn.",
+    "steps": [
+      "Lập bảng mẫu tối thiểu 20 sự kiện, phân bố mọi nhóm trên.",
+      "Từ từng chứng từ truy log người/thời điểm/nguồn/hành động/trước–sau/lý do/tham chiếu khi cần.",
+      "Dùng quyền vận hành thử sửa/xóa nhật ký; so dữ liệu trước–sau."
+    ],
+    "expected": "20/20 mẫu trở lên đủ trường theo nghiệp vụ; không sửa/xóa thành công; không lộ bí mật và lịch sử theo đúng quyền.",
+    "evidence": "Bảng 20+ ID, trường bắt buộc, bằng chứng read-only, log kiểm thử sửa/xóa.",
+    "environment": "MVP có ghi audit"
+  },
+  {
+    "id": "NT-09",
+    "requirement": "NFR-09",
+    "title": "Tải lại và gián đoạn",
+    "level": "Khôi phục phiên",
+    "setup": "HD nháp đã lưu, HD đang giữ, YC/thu chưa rõ và LC chưa rõ H>0.",
+    "steps": [
+      "Lưu nháp, tải lại và tra ID; ngắt/kết nối lại trong lúc đã giữ tồn.",
+      "Gián đoạn ngắn trước/sau trạng thái ghi thu và chi chưa rõ; khởi động lại, tra hồ sơ.",
+      "Thử chốt/thu/chi lại khi chưa xác minh; kiểm tra sổ/giữ."
+    ],
+    "expected": "Mọi hồ sơ đã ghi đọc lại được; R/H vẫn đúng, không tự ghi tiền/chuyển trạng thái/xóa giữ; chưa rõ tiếp tục bị chặn và có hướng xử lý.",
+    "evidence": "Ảnh/ID trước–sau, log gián đoạn, sổ và thông báo.",
+    "environment": "MVP có lưu bền; demo không chứng minh độ bền"
+  },
+  {
+    "id": "NT-10",
+    "requirement": "NFR-10",
+    "title": "Diễn tập sao lưu và phục hồi",
+    "level": "Khôi phục thảm họa",
+    "setup": "Bản sao dữ liệu tổng hợp, mốc sao lưu kiểm soát, giao dịch tiền đang dở; môi trường cô lập.",
+    "steps": [
+      "Ghi mốc sao lưu và mốc sự cố giả lập; phục hồi bản gần nhất.",
+      "Đo RPO từ mốc dữ liệu phục hồi tới sự cố, RTO từ bắt đầu sự cố tới dịch vụ khôi phục được dùng có kiểm soát.",
+      "Kiểm tra tính toàn vẹn; thử giao dịch tiền liên quan chưa đối soát với chứng từ ngoài snapshot."
+    ],
+    "expected": "Có bản sao hằng ngày; RPO ≤ 24 giờ, RTO ≤ 4 giờ; tiền chưa đối soát bị khóa, không chi/thu lặp.",
+    "evidence": "Nhật ký backup/restore, mốc thời gian và phép tính RPO/RTO, bảng đối soát sau phục hồi.",
+    "environment": "MVP/hạ tầng thử; không áp dụng nghiệm thu production bằng prototype"
+  },
+  {
+    "id": "NT-11",
+    "requirement": "NFR-11",
+    "title": "Tiếng Việt, tiền và ngày",
+    "level": "UI & định dạng",
+    "setup": "Tên Sổ tay, số 1.250.000 ₫ và 289.999 ₫, mốc bán 13/12/2026; đổi múi giờ máy test.",
+    "steps": [
+      "Review nhãn, trạng thái, lỗi, hướng dẫn các màn hình; tìm tên có dấu.",
+      "Nhập/hiển thị 1.250.000 và E-01 số lẻ 289.999; kiểm tra ngày dd/MM/yyyy.",
+      "Kiểm tra tiếp nhận 20/12 23:59 vs 21/12 00:00 và báo cáo kỳ khi múi giờ thiết bị khác."
+    ],
+    "expected": "Tiếng Việt có dấu; định dạng nguyên đồng VND, không làm tròn; ngày dd/MM/yyyy; thời gian nghiệp vụ Asia/Ho_Chi_Minh không lệch mốc.",
+    "evidence": "Ảnh màn hình, bảng giá trị kỳ vọng/thực tế, timezone thiết bị và kết quả biên.",
+    "environment": "Prototype: nhãn/định dạng; MVP: thời gian và tính toán"
+  },
+  {
+    "id": "NT-12",
+    "requirement": "NFR-12",
+    "title": "5 nhiệm vụ sử dụng",
+    "level": "Usability",
+    "setup": "Người review được hướng dẫn ngắn; màn hình desktop; fixture bán, HD, YC, chờ duyệt, nghĩa vụ; không dữ liệu thật.",
+    "steps": [
+      "Lần lượt: lập/chốt bán mẫu, tìm HD-E01, gửi trả ST-A, tìm YC chờ duyệt, xem nghĩa vụ NVH-01; dùng đồng hồ cho từng tác vụ.",
+      "Ghi thành công, thời gian, lỗi nghiêm trọng, khó hiểu/nhầm trạng thái; không hướng dẫn từng click.",
+      "Rà nút chính, nguồn/trạng thái/số tiền/bước tiếp, xác nhận thao tác không thể đảo ngược và màu sắc."
+    ],
+    "expected": "Ít nhất 4/5 nhiệm vụ thành công ≤ 2 phút/nhiệm vụ, không lỗi nghiệp vụ nghiêm trọng; hành động rõ, xác nhận phù hợp, UI sáng trung tính.",
+    "evidence": "Phiếu 5 nhiệm vụ có giờ bắt đầu/kết thúc, thành công, lỗi và ghi chú; ghi reviewer.",
+    "environment": "Prototype hoặc MVP, kết quả chỉ cho môi trường đã thử"
+  },
+  {
+    "id": "NT-13",
+    "requirement": "NFR-13",
+    "title": "Tương phản, bàn phím và zoom",
+    "level": "Tiếp cận",
+    "setup": "Màn bán, tiếp nhận, phê duyệt, hoàn, báo cáo; trình duyệt desktop và công cụ đo tương phản.",
+    "steps": [
+      "Đo cặp màu chữ thường/nền ở các màn trọng yếu, ghi tỷ lệ.",
+      "Dùng Tab/Shift+Tab/Enter, kiểm tra thứ tự và focus, xác nhận tác vụ chính không phụ thuộc chuột.",
+      "Zoom 200%, kiểm tra bảng cuộn và trạng thái có nhãn văn bản ngoài màu."
+    ],
+    "expected": "Chữ thường ≥ 4,5:1; thao tác cơ bản bằng bàn phím, focus rõ; trạng thái không chỉ bằng màu; zoom 200% vẫn đọc/thao tác được, bảng cuộn phù hợp.",
+    "evidence": "Bảng đo tỷ lệ, ảnh focus/zoom, checklist phím và lỗi.",
+    "environment": "Prototype/MVP, không phải chứng nhận tiếp cận"
+  },
+  {
+    "id": "NT-14",
+    "requirement": "NFR-14",
+    "title": "Chrome/Edge và viewport",
+    "level": "Tương thích",
+    "setup": "Chrome và Edge stable tại ngày chạy; viewport 1280×720 trở lên; dữ liệu mẫu.",
+    "steps": [
+      "Ghi phiên bản 2 trình duyệt/kích thước; chạy luồng bán, đổi và hoàn trên mỗi trình duyệt.",
+      "Ở 1280×720 và một kích thước lớn hơn, kiểm tra form, nhãn, lỗi, bảng cuộn, báo cáo.",
+      "So khả năng hoàn thành và kiểm tra vùng bị che/cắt."
+    ],
+    "expected": "Luồng cơ bản dùng được trên cả hai trình duyệt/kích thước; không che nút chính, label không cắt mất; bảng chi tiết cuộn.",
+    "evidence": "Ma trận browser/version/viewport/luồng, ảnh lỗi và kết quả.",
+    "environment": "Prototype/MVP"
+  },
+  {
+    "id": "NT-15",
+    "requirement": "NFR-15",
+    "title": "Tái tạo và an toàn demo",
+    "level": "Bảo trì",
+    "setup": "Repo phiên bản cố định; môi trường sạch; fixture và hướng dẫn demo.",
+    "steps": [
+      "Kiểm tra ID, truy vết, version, dữ liệu mẫu và hướng dẫn; chạy lại validator.",
+      "Khi có prototype, dựng từ repo/môi trường sạch và reset dữ liệu; thử thao tác thu/chi/thông báo demo.",
+      "Rà toàn bộ Git và file cấu hình/log để phát hiện token, bí mật và dữ liệu thật; ghi cách rà soát không lộ bí mật."
+    ],
+    "expected": "Tài liệu/dữ liệu mẫu tái tạo được; demo tách dữ liệu thật, không thực chi/thu/gửi thông báo thật; không chứa bí mật, truy vết đầy đủ.",
+    "evidence": "Commit, log dựng/validate/reset, kết quả rà repo đã che; không đưa bí mật vào bằng chứng.",
+    "environment": "Tài liệu + prototype khi có; kiểm tra full khi có ứng dụng"
+  }
+]
