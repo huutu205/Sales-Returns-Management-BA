@@ -1,6 +1,6 @@
 # Hệ thống quản lý bán hàng và đổi trả
 
-**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.5
+**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.6
 
 Dự án mô phỏng bài toán quản lý bán hàng tại cửa hàng bán lẻ, từ lập hóa đơn, ghi nhận thanh toán và xuất kho đến tiếp nhận đổi/trả hàng, phê duyệt ngoại lệ, hoàn tiền và đối soát doanh thu.
 
@@ -76,6 +76,22 @@ Kiểm tra cấu trúc tài liệu: `python tools/validate_srs.py`. Các yêu c�
 
 Kiểm tra cấu trúc: `python tools/validate_use_cases.py`. SVG được dựng bằng Graphviz từ mô hình chung; nguồn PlantUML chỉnh sửa được, chưa render bằng PlantUML tại môi trường hiện có.
 
+## Tài liệu Phase 06 — Mô hình hóa hệ thống và dữ liệu
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Tổng quan Phase 06](docs/06-mo-hinh-he-thong/01-tong-quan.md) | Phạm vi, cách đọc, hướng dẫn tái tạo |
+| [Activity & Sequence](docs/06-mo-hinh-he-thong/02-luong-he-thong.md) | 8 Activity, 8 Sequence; bàn giao và kiểm soát ngoại lệ |
+| [State Diagram](docs/06-mo-hinh-he-thong/03-mo-hinh-trang-thai.md) | 8 vòng đời độc lập và bảng chuyển trạng thái |
+| [ERD & thiết kế dữ liệu](docs/06-mo-hinh-he-thong/04-thiet-ke-du-lieu.md) | 5 ERD, 16 ràng buộc toàn vẹn, quy ước kiểu dữ liệu |
+| [Data Dictionary](docs/06-mo-hinh-he-thong/dictionary/) | 4 nhóm, 38 thực thể, 322 trường |
+| [Ma trận UC → mô hình → dữ liệu](docs/06-mo-hinh-he-thong/05-truy-vet.md) | Truy vết 46 UC và 48 FR |
+| [Soát xét Phase 06](docs/06-mo-hinh-he-thong/06-kiem-tra-phase-06.md) | 20 kịch bản review, checklist và giới hạn |
+
+[SVG xem trước](docs/06-mo-hinh-he-thong/preview/) · [Nguồn Activity](docs/06-mo-hinh-he-thong/activity/) · [Sequence](docs/06-mo-hinh-he-thong/sequence/) · [State](docs/06-mo-hinh-he-thong/state/) · [ERD](docs/06-mo-hinh-he-thong/erd/).
+
+Kiểm tra: `python tools/validate_system_models.py`. Đây là mô hình thiết kế logic, chưa phải ứng dụng/DDL đã triển khai hoặc kết quả UAT.
+
 ## Lộ trình BA Portfolio
 
 | Phase | Đầu ra | Trạng thái nội dung |
@@ -85,7 +101,7 @@ Kiểm tra cấu trúc: `python tools/validate_use_cases.py`. SVG được dựn
 | 03 | AS-IS, TO-BE, BPMN | Hoàn thành 9 mô hình, đã soát xét tài liệu |
 | 04 | SRS, FR, NFR | Hoàn thành 7 tài liệu, đã soát xét baseline |
 | 05 | Use Case Diagram, Use Case Specification | Hoàn thành 46 UC, 11 sơ đồ và đặc tả; đã soát xét tài liệu |
-| 06 | Activity, Sequence, State, ERD, Data Dictionary | Chưa thực hiện |
+| 06 | Activity, Sequence, State, ERD, Data Dictionary | Hoàn thành 29 sơ đồ, 38 thực thể, 322 trường và truy vết 46 UC |
 | 07 | User Story, Acceptance Criteria, UAT, RTM | Chưa thực hiện |
 | 08 | Wireframe, Prototype tiếng Việt | Chưa thực hiện |
 | 09 | Rà soát và hoàn thiện Portfolio | Chưa thực hiện |

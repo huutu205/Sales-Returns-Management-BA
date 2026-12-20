@@ -1,0 +1,2404 @@
+{
+  "tables": [
+    {
+      "name": "NHAN_VIEN",
+      "group": "01",
+      "title": "Nhân viên",
+      "purpose": "Danh tính nội bộ, không xóa khi còn lịch sử.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa danh tính bất biến.",
+          "pk": true
+        },
+        {
+          "name": "ten_dang_nhap",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Tên đăng nhập duy nhất.",
+          "uk": true
+        },
+        {
+          "name": "ten_hien_thi",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Tên hiển thị."
+        },
+        {
+          "name": "mat_khau_bam",
+          "type": "HASH",
+          "nullable": false,
+          "description": "Chỉ lưu băm mật khẩu, không lưu rõ."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "HOAT_DONG / NGUNG_HOAT_DONG."
+        },
+        {
+          "name": "tao_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Thời điểm tạo danh tính."
+        }
+      ]
+    },
+    {
+      "name": "VAI_TRO",
+      "group": "01",
+      "title": "Vai trò",
+      "purpose": "Tập sáu mã role nghiệp vụ cố định (không thêm NV trừu tượng).",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa vai trò.",
+          "pk": true
+        },
+        {
+          "name": "ma",
+          "type": "CODE",
+          "nullable": false,
+          "description": "TN, DT, KHO, QL, KT, QT.",
+          "uk": true
+        },
+        {
+          "name": "ten",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Tên tiếng Việt."
+        }
+      ]
+    },
+    {
+      "name": "QUYEN_VAI_TRO",
+      "group": "01",
+      "title": "Quyền vai trò",
+      "purpose": "Ma trận quyền đích theo FR-03; không mở quyền ghi ngoài baseline.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa quyền theo vai trò.",
+          "pk": true
+        },
+        {
+          "name": "vai_tro_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Vai trò được cấu hình.",
+          "fk": "VAI_TRO.id"
+        },
+        {
+          "name": "ma_hanh_dong",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Mã thao tác/đọc/duyệt."
+        },
+        {
+          "name": "pham_vi",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Phạm vi đối tượng: ca, phần việc hoặc quyền toàn cửa hàng."
+        }
+      ]
+    },
+    {
+      "name": "CAP_QUYEN",
+      "group": "01",
+      "title": "Cấp quyền",
+      "purpose": "Yêu cầu có căn cứ QL và thực hiện QT; giữ hiệu lực lịch sử.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Mã yêu cầu cấp/thu hồi.",
+          "pk": true
+        },
+        {
+          "name": "nhan_vien_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người được cấp/thu hồi.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "vai_tro_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Vai trò tương ứng.",
+          "fk": "VAI_TRO.id"
+        },
+        {
+          "name": "ql_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "QL xác nhận có quyền.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "qt_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "QT thực hiện sau xác nhận.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "hanh_dong",
+          "type": "CODE",
+          "nullable": false,
+          "description": "CAP / THU_HOI."
+        },
+        {
+          "name": "can_cu",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Căn cứ và phạm vi."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "CHO_THUC_HIEN / DA_THUC_HIEN / TU_CHOI."
+        },
+        {
+          "name": "xac_nhan_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Thời điểm QL xác nhận."
+        },
+        {
+          "name": "hieu_luc_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Thời điểm áp quyền nếu thực hiện."
+        }
+      ]
+    },
+    {
+      "name": "PHIEN_DANG_NHAP",
+      "group": "01",
+      "title": "Phiên đăng nhập",
+      "purpose": "Phiên có thể thu hồi, kiểm quyền lại ở từng yêu cầu.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "ID phiên, không phải token rõ.",
+          "pk": true
+        },
+        {
+          "name": "nhan_vien_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Chủ phiên.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "token_bam",
+          "type": "HASH",
+          "nullable": false,
+          "description": "Băm token hoặc định danh bảo vệ.",
+          "uk": true
+        },
+        {
+          "name": "tao_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Thời điểm cấp."
+        },
+        {
+          "name": "hoat_dong_cuoi",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Dùng kiểm timeout NFR-06."
+        },
+        {
+          "name": "het_han_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Hạn phiên."
+        },
+        {
+          "name": "thu_hoi_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Không còn hợp lệ sau mốc này."
+        }
+      ]
+    },
+    {
+      "name": "CA_LAM",
+      "group": "01",
+      "title": "Ca làm việc",
+      "purpose": "Mã ca tham chiếu hồ sơ/việc mở; không phải phân hệ chấm công.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Mã ca.",
+          "pk": true
+        },
+        {
+          "name": "ma",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Mã tra cứu ca.",
+          "uk": true
+        },
+        {
+          "name": "bat_dau",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc bắt đầu."
+        },
+        {
+          "name": "ket_thuc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc thực kết thúc nếu có, không tự đóng hồ sơ."
+        }
+      ]
+    },
+    {
+      "name": "PHAN_CONG_CA",
+      "group": "01",
+      "title": "Phân công ca",
+      "purpose": "Phạm vi hồ sơ/quầy theo nhân viên, không cấp quyền role mới.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa phân công.",
+          "pk": true
+        },
+        {
+          "name": "ca_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Ca được giao.",
+          "fk": "CA_LAM.id"
+        },
+        {
+          "name": "nhan_vien_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người được giao.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "phan_viec",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Phạm vi xử lý theo trách nhiệm."
+        }
+      ]
+    },
+    {
+      "name": "NHOM_HANG",
+      "group": "01",
+      "title": "Nhóm hàng",
+      "purpose": "Nhóm chính sách sản phẩm.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa nhóm.",
+          "pk": true
+        },
+        {
+          "name": "ma",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Mã nhóm.",
+          "uk": true
+        },
+        {
+          "name": "ten",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Tên nhóm."
+        }
+      ]
+    },
+    {
+      "name": "SAN_PHAM",
+      "group": "01",
+      "title": "Sản phẩm / SKU",
+      "purpose": "Danh mục SKU và trạng thái, không xóa chứng từ lịch sử.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa SKU.",
+          "pk": true
+        },
+        {
+          "name": "nhom_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nhóm hiện tại.",
+          "fk": "NHOM_HANG.id"
+        },
+        {
+          "name": "sku",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Mã định danh duy nhất.",
+          "uk": true
+        },
+        {
+          "name": "ten",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Tên sản phẩm."
+        },
+        {
+          "name": "don_vi",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Đơn vị tính nguyên."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "DANG_BAN / NGUNG_BAN."
+        }
+      ]
+    },
+    {
+      "name": "GIA_PHIEN_BAN",
+      "group": "01",
+      "title": "Phiên bản giá",
+      "purpose": "Giá theo SKU và thời điểm, bất biến khi dùng.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa phiên bản.",
+          "pk": true
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "SKU áp dụng.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "gia",
+          "type": "VND",
+          "nullable": false,
+          "description": "Giá không âm."
+        },
+        {
+          "name": "hieu_luc_tu",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Bắt đầu hiệu lực."
+        },
+        {
+          "name": "hieu_luc_den",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Kết thúc (exclusive)."
+        },
+        {
+          "name": "ql_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người cấu hình.",
+          "fk": "NHAN_VIEN.id"
+        }
+      ]
+    },
+    {
+      "name": "CHINH_SACH_PB",
+      "group": "01",
+      "title": "Phiên bản chính sách nhóm",
+      "purpose": "Điều kiện thông thường/ngoại lệ theo nhóm; D+7 và ngưỡng thuộc baseline.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa phiên bản hiệu lực.",
+          "pk": true
+        },
+        {
+          "name": "nhom_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nhóm áp dụng ở thời điểm đánh giá.",
+          "fk": "NHOM_HANG.id"
+        },
+        {
+          "name": "dieu_kien",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Điều kiện tình trạng/bao bì/nhóm."
+        },
+        {
+          "name": "hieu_luc_tu",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Bắt đầu hiệu lực."
+        },
+        {
+          "name": "hieu_luc_den",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Kết thúc (exclusive)."
+        },
+        {
+          "name": "ql_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người cấu hình.",
+          "fk": "NHAN_VIEN.id"
+        }
+      ]
+    },
+    {
+      "name": "GIAM_GIA_PB",
+      "group": "01",
+      "title": "Phiên bản giảm giá",
+      "purpose": "Điều kiện giảm cấp dòng hoặc hóa đơn; lưu phiên bản được phép.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa phiên bản cấu hình.",
+          "pk": true
+        },
+        {
+          "name": "cap_ap_dung",
+          "type": "CODE",
+          "nullable": false,
+          "description": "DONG / HOA_DON."
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Giới hạn SKU nếu áp dụng.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "nhom_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Giới hạn nhóm nếu áp dụng.",
+          "fk": "NHOM_HANG.id"
+        },
+        {
+          "name": "muc_giam",
+          "type": "VND",
+          "nullable": false,
+          "description": "Mức tiền tối đa/được phép theo điều kiện."
+        },
+        {
+          "name": "dieu_kien",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Điều kiện và quy tắc áp dụng."
+        },
+        {
+          "name": "hieu_luc_tu",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Bắt đầu hiệu lực."
+        },
+        {
+          "name": "hieu_luc_den",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Kết thúc (exclusive)."
+        },
+        {
+          "name": "ql_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người cấu hình.",
+          "fk": "NHAN_VIEN.id"
+        }
+      ]
+    },
+    {
+      "name": "KHACH_HANG",
+      "group": "01",
+      "title": "Hồ sơ khách tùy chọn",
+      "purpose": "Không có tài khoản khách; dữ liệu tối thiểu, ID giữ khi ẩn liên hệ.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa khách tùy chọn.",
+          "pk": true
+        },
+        {
+          "name": "ten_hien_thi",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Tên hiển thị."
+        },
+        {
+          "name": "lien_he",
+          "type": "TEXT",
+          "nullable": true,
+          "description": "Chỉ nếu có đồng ý và cần thiết; dữ liệu mẫu giả."
+        },
+        {
+          "name": "dong_y_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Căn cứ ghi liên hệ."
+        },
+        {
+          "name": "an_lien_he_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc ẩn/ẩn danh có căn cứ."
+        }
+      ]
+    },
+    {
+      "name": "HO_SO",
+      "group": "02",
+      "title": "Hồ sơ nghiệp vụ",
+      "purpose": "Registry nguồn định kiểu, PK dùng chung cho hóa đơn, yêu cầu, phiếu kho.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "ID nguồn duy nhất.",
+          "pk": true
+        },
+        {
+          "name": "loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "BAN, DOI, YEU_CAU, NHAP_KHO, DIEU_CHINH."
+        },
+        {
+          "name": "nguoi_tao_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Tác nhân tạo.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "ca_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Ca liên quan nếu có.",
+          "fk": "CA_LAM.id"
+        },
+        {
+          "name": "tao_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Thời điểm tạo."
+        },
+        {
+          "name": "revision",
+          "type": "INT",
+          "nullable": false,
+          "description": "Phiên bản khóa lạc quan tăng khi nội dung đổi."
+        }
+      ]
+    },
+    {
+      "name": "HOA_DON",
+      "group": "02",
+      "title": "Hóa đơn",
+      "purpose": "Nguồn bán hoặc hóa đơn đổi hoàn tất; không sửa trực tiếp hóa đơn hoàn tất.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Cùng khóa nguồn; loai BAN hoặc DOI.",
+          "pk": true,
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "khach_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Bỏ trống cho khách lẻ.",
+          "fk": "KHACH_HANG.id"
+        },
+        {
+          "name": "pb_doi_nguon_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Phiên bản đổi đã chấp nhận; duy nhất nếu là DOI.",
+          "fk": "PHIEN_BAN_YC.id",
+          "uk": true
+        },
+        {
+          "name": "phuong_thuc",
+          "type": "CODE",
+          "nullable": false,
+          "description": "TIEN_MAT / CHUYEN_KHOAN; kế thừa chuỗi đổi."
+        },
+        {
+          "name": "giam_pb_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Phiên bản giảm cấp hóa đơn.",
+          "fk": "GIAM_GIA_PB.id"
+        },
+        {
+          "name": "giam_hoa_don",
+          "type": "VND",
+          "nullable": false,
+          "description": "D cấp hóa đơn."
+        },
+        {
+          "name": "tong_g",
+          "type": "VND",
+          "nullable": false,
+          "description": "G sau giảm dòng."
+        },
+        {
+          "name": "tong_a",
+          "type": "VND",
+          "nullable": false,
+          "description": "A = G−D; với đổi là S."
+        },
+        {
+          "name": "tin_dung_k",
+          "type": "VND",
+          "nullable": false,
+          "description": "K = 0 nếu bán thông thường."
+        },
+        {
+          "name": "can_thu",
+          "type": "VND",
+          "nullable": false,
+          "description": "A nếu bán; T nếu đổi."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo ST-01; hóa đơn đổi được tạo hoàn tất nguyên tử."
+        },
+        {
+          "name": "chot_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Khóa giá."
+        },
+        {
+          "name": "hoan_tat_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc doanh số."
+        },
+        {
+          "name": "huy_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc đóng hủy."
+        }
+      ]
+    },
+    {
+      "name": "DONG_HOA_DON",
+      "group": "02",
+      "title": "Dòng hóa đơn",
+      "purpose": "Ảnh chụp giá, giảm và phân bổ E-01.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa dòng ổn định, dùng tie-break phân bổ.",
+          "pk": true
+        },
+        {
+          "name": "hoa_don_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Hóa đơn chủ.",
+          "fk": "HOA_DON.id"
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "SKU đã mua.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "gia_pb_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Phiên bản giá.",
+          "fk": "GIA_PHIEN_BAN.id"
+        },
+        {
+          "name": "giam_pb_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Phiên bản giảm dòng nếu có.",
+          "fk": "GIAM_GIA_PB.id"
+        },
+        {
+          "name": "dong_thay_the_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Liên kết dòng đổi khi có.",
+          "fk": "DONG_THAY_THE.id",
+          "uk": true
+        },
+        {
+          "name": "so_luong",
+          "type": "QTY",
+          "nullable": false,
+          "description": "q > 0."
+        },
+        {
+          "name": "don_gia",
+          "type": "VND",
+          "nullable": false,
+          "description": "u giá chốt."
+        },
+        {
+          "name": "giam_dong",
+          "type": "VND",
+          "nullable": false,
+          "description": "L."
+        },
+        {
+          "name": "gia_tri_g",
+          "type": "VND",
+          "nullable": false,
+          "description": "G[i] = q×u−L."
+        },
+        {
+          "name": "phan_bo_d",
+          "type": "VND",
+          "nullable": false,
+          "description": "D[i] phần giảm hóa đơn."
+        },
+        {
+          "name": "gia_tri_a",
+          "type": "VND",
+          "nullable": false,
+          "description": "A[i] = G[i]−D[i]."
+        },
+        {
+          "name": "revision_nguon",
+          "type": "INT",
+          "nullable": false,
+          "description": "Phiên bản nội dung chốt; dòng cũ giữ lịch sử nếu đã có liên kết."
+        },
+        {
+          "name": "hieu_luc",
+          "type": "BOOL",
+          "nullable": false,
+          "description": "Dòng thuộc tập hiện hành của hóa đơn; dòng đã bị thay không tham gia tổng/giữ/hoàn tất."
+        }
+      ]
+    },
+    {
+      "name": "DON_VI_PHAN_BO",
+      "group": "02",
+      "title": "Đơn vị phân bổ ảo",
+      "purpose": "Mỗi vị trí ảo có giá trị cố định, không phải serial vật lý.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa vị trí.",
+          "pk": true
+        },
+        {
+          "name": "dong_hoa_don_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Dòng gốc.",
+          "fk": "DONG_HOA_DON.id"
+        },
+        {
+          "name": "vi_tri",
+          "type": "INT",
+          "nullable": false,
+          "description": "1..q, duy nhất trong dòng."
+        },
+        {
+          "name": "gia_tri",
+          "type": "VND",
+          "nullable": false,
+          "description": "b+1 nếu vị trí ≤ r; còn lại b."
+        }
+      ]
+    },
+    {
+      "name": "YEU_CAU",
+      "group": "02",
+      "title": "Yêu cầu đổi/trả",
+      "purpose": "Một hóa đơn nguồn duy nhất, nhiều phiên bản; trạng thái và mốc riêng.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa nguồn loại YEU_CAU.",
+          "pk": true,
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "hoa_don_goc_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Chỉ hóa đơn đã hoàn tất được làm nguồn.",
+          "fk": "HOA_DON.id"
+        },
+        {
+          "name": "pb_hien_tai_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Phiên bản hiện tại, phải thuộc yêu cầu này.",
+          "fk": "PHIEN_BAN_YC.id"
+        },
+        {
+          "name": "tiep_nhan_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc khách giao hàng kiểm tra, đánh giá D+7."
+        },
+        {
+          "name": "gui_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc gửi đầu dùng tính tuổi hồ sơ."
+        },
+        {
+          "name": "chap_nhan_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc giá trị hàng trả C."
+        },
+        {
+          "name": "dong_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc kết thúc nguồn khi đủ tiền/hàng."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo ST-02."
+        }
+      ]
+    },
+    {
+      "name": "PHIEN_BAN_YC",
+      "group": "02",
+      "title": "Phiên bản yêu cầu",
+      "purpose": "Khóa lựa chọn và số tiền khi gửi, không sửa phiên bản đã thu/chấp nhận.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa phiên bản.",
+          "pk": true
+        },
+        {
+          "name": "yeu_cau_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Yêu cầu chủ.",
+          "fk": "YEU_CAU.id"
+        },
+        {
+          "name": "so_phien_ban",
+          "type": "INT",
+          "nullable": false,
+          "description": "Tăng dần, duy nhất trong yêu cầu."
+        },
+        {
+          "name": "loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "TRA / DOI; không suy từ S."
+        },
+        {
+          "name": "ly_do",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Lý do và căn cứ."
+        },
+        {
+          "name": "chung_tu_thay_the",
+          "type": "TEXT",
+          "nullable": true,
+          "description": "Tham chiếu bằng chứng giả khi mất giấy."
+        },
+        {
+          "name": "giam_pb_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Giảm cấp hóa đơn thay thế nếu có.",
+          "fk": "GIAM_GIA_PB.id"
+        },
+        {
+          "name": "giam_hoa_don",
+          "type": "VND",
+          "nullable": false,
+          "description": "D của hàng thay thế."
+        },
+        {
+          "name": "c",
+          "type": "VND",
+          "nullable": false,
+          "description": "C từ vị trí ảo được giữ."
+        },
+        {
+          "name": "s",
+          "type": "VND",
+          "nullable": false,
+          "description": "S tổng ròng thay thế, 0 nếu TRA."
+        },
+        {
+          "name": "k",
+          "type": "VND",
+          "nullable": false,
+          "description": "min(C,S)."
+        },
+        {
+          "name": "t",
+          "type": "VND",
+          "nullable": false,
+          "description": "max(S−C,0)."
+        },
+        {
+          "name": "f",
+          "type": "VND",
+          "nullable": false,
+          "description": "max(C−S,0)."
+        },
+        {
+          "name": "x_luc_danh_gia",
+          "type": "VND",
+          "nullable": false,
+          "description": "Ảnh chụp X; không dùng thay tính lại."
+        },
+        {
+          "name": "ngoai_le",
+          "type": "BOOL",
+          "nullable": false,
+          "description": "Cần xem xét chính sách ngoài ngưỡng."
+        },
+        {
+          "name": "tao_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Thời điểm tạo phiên bản."
+        },
+        {
+          "name": "gui_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Thời điểm gửi phiên bản."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "NHAP / HIEU_LUC / HET_HIEU_LUC / CHAP_NHAN / GIAI_PHONG."
+        }
+      ]
+    },
+    {
+      "name": "DONG_TRA",
+      "group": "02",
+      "title": "Dòng hàng trả",
+      "purpose": "Mỗi dòng yêu cầu thuộc phiên bản và dòng mua đúng nguồn.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "ID dòng trả.",
+          "pk": true
+        },
+        {
+          "name": "pb_yeu_cau_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Phiên bản.",
+          "fk": "PHIEN_BAN_YC.id"
+        },
+        {
+          "name": "dong_hoa_don_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Dòng mua thuộc hóa đơn nguồn.",
+          "fk": "DONG_HOA_DON.id"
+        },
+        {
+          "name": "chinh_sach_pb_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Chính sách được đánh giá và lưu phiên bản.",
+          "fk": "CHINH_SACH_PB.id"
+        },
+        {
+          "name": "so_luong",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Lượng đề nghị nguyên dương."
+        },
+        {
+          "name": "gia_tri_c",
+          "type": "VND",
+          "nullable": false,
+          "description": "Tổng vị trí được chọn, không nhập tùy ý."
+        }
+      ]
+    },
+    {
+      "name": "GIU_QUYEN_TRA",
+      "group": "02",
+      "title": "Giữ quyền trả",
+      "purpose": "Lịch sử giữ/tiêu thụ/giải phóng đúng vị trí, chống trùng.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "ID lần giữ.",
+          "pk": true
+        },
+        {
+          "name": "don_vi_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Vị trí gốc.",
+          "fk": "DON_VI_PHAN_BO.id"
+        },
+        {
+          "name": "dong_tra_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Dòng trả của phiên bản.",
+          "fk": "DONG_TRA.id"
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "GIU / TIEU_THU / GIAI_PHONG."
+        },
+        {
+          "name": "giu_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Thời điểm giữ hợp lệ."
+        },
+        {
+          "name": "ket_thuc_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Tiêu thụ hoặc giải phóng."
+        }
+      ]
+    },
+    {
+      "name": "DONG_THAY_THE",
+      "group": "02",
+      "title": "Dòng thay thế",
+      "purpose": "Chốt SKU thay thế, giá và phân bổ cùng phiên bản.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa dòng thay thế.",
+          "pk": true
+        },
+        {
+          "name": "pb_yeu_cau_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Phiên bản đổi.",
+          "fk": "PHIEN_BAN_YC.id"
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "SKU đang bán tại chốt.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "gia_pb_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Phiên bản giá.",
+          "fk": "GIA_PHIEN_BAN.id"
+        },
+        {
+          "name": "giam_pb_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Phiên bản giảm dòng.",
+          "fk": "GIAM_GIA_PB.id"
+        },
+        {
+          "name": "so_luong",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Lượng > 0."
+        },
+        {
+          "name": "don_gia",
+          "type": "VND",
+          "nullable": false,
+          "description": "Giá chốt."
+        },
+        {
+          "name": "giam_dong",
+          "type": "VND",
+          "nullable": false,
+          "description": "L."
+        },
+        {
+          "name": "phan_bo_d",
+          "type": "VND",
+          "nullable": false,
+          "description": "D[i] của hàng thay thế."
+        },
+        {
+          "name": "gia_tri_a",
+          "type": "VND",
+          "nullable": false,
+          "description": "q×u−L−D[i]; tổng là S."
+        }
+      ]
+    },
+    {
+      "name": "TON_KHO",
+      "group": "03",
+      "title": "Tồn kho hiện tại",
+      "purpose": "Projection số dư theo SKU; không chứa Q.",
+      "fields": [
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Một hàng số dư mỗi SKU.",
+          "pk": true,
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "b",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Tồn bán được."
+        },
+        {
+          "name": "r",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Tồn bán được đang giữ."
+        },
+        {
+          "name": "u",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Tồn không bán được."
+        },
+        {
+          "name": "revision",
+          "type": "INT",
+          "nullable": false,
+          "description": "Khóa lạc quan, đồng bộ sổ."
+        }
+      ]
+    },
+    {
+      "name": "GIU_TON",
+      "group": "03",
+      "title": "Giữ tồn",
+      "purpose": "Giữ bán hoặc thay thế từ cùng quỹ khả dụng.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa giữ.",
+          "pk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn bán/yêu cầu đổi.",
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "SKU giữ.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "dong_hd_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Dòng bán nếu giữ bán.",
+          "fk": "DONG_HOA_DON.id"
+        },
+        {
+          "name": "dong_thay_the_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Dòng thay thế nếu đổi.",
+          "fk": "DONG_THAY_THE.id"
+        },
+        {
+          "name": "so_luong",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Lượng giữ > 0."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "GIU / XUAT / GIAI_PHONG."
+        },
+        {
+          "name": "giu_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc giữ."
+        },
+        {
+          "name": "ket_thuc_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc xuất hoặc giải phóng."
+        }
+      ]
+    },
+    {
+      "name": "NHAP_KHO",
+      "group": "03",
+      "title": "Phiếu nhập tồn",
+      "purpose": "Nhập đơn giản theo SKU, không phát sinh công nợ.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn NHAP_KHO.",
+          "pk": true,
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "SKU.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "so_luong",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Lượng > 0."
+        },
+        {
+          "name": "nhom_ton",
+          "type": "CODE",
+          "nullable": false,
+          "description": "B hoặc U."
+        },
+        {
+          "name": "ly_do",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Lý do."
+        },
+        {
+          "name": "chung_tu_ref",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Tham chiếu nội bộ giả lập."
+        },
+        {
+          "name": "ghi_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc ghi sổ một lần."
+        }
+      ]
+    },
+    {
+      "name": "DIEU_CHINH_KHO",
+      "group": "03",
+      "title": "Phiếu điều chỉnh tồn",
+      "purpose": "Một SKU, thay đổi B/U có duyệt độc lập theo phiên bản.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn DIEU_CHINH.",
+          "pk": true,
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "SKU điều chỉnh.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "delta_b",
+          "type": "INT",
+          "nullable": false,
+          "description": "Lượng B tăng/giảm."
+        },
+        {
+          "name": "delta_u",
+          "type": "INT",
+          "nullable": false,
+          "description": "Lượng U tăng/giảm."
+        },
+        {
+          "name": "ly_do",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Căn cứ điều chỉnh."
+        },
+        {
+          "name": "chung_tu_ref",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Bằng chứng nội bộ."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo ST-08."
+        },
+        {
+          "name": "thuc_hien_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Thời điểm thực hiện đã duyệt."
+        }
+      ]
+    },
+    {
+      "name": "KIEM_TRA_HANG",
+      "group": "03",
+      "title": "Kiểm tra hàng khách",
+      "purpose": "Kiểm tình trạng/hàng thực tế; kết quả có thể dùng qua phiên bản nếu còn hợp lệ.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa lần kiểm/phần hàng.",
+          "pk": true
+        },
+        {
+          "name": "yeu_cau_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn yêu cầu.",
+          "fk": "YEU_CAU.id"
+        },
+        {
+          "name": "dong_hoa_don_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Dòng mua; sai SKU không được chấp nhận.",
+          "fk": "DONG_HOA_DON.id"
+        },
+        {
+          "name": "nguoi_kiem_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nhân viên kho.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "so_luong",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Lượng kiểm, >0."
+        },
+        {
+          "name": "tinh_trang",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Bao bì, phụ kiện, lỗi, căn cứ."
+        },
+        {
+          "name": "phan_loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "B / U dự kiến, hoặc KHONG_KHOP."
+        },
+        {
+          "name": "kiem_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc kiểm hàng."
+        }
+      ]
+    },
+    {
+      "name": "GIAO_NHAN",
+      "group": "03",
+      "title": "Phần việc bàn giao",
+      "purpose": "Theo dõi bàn giao độc lập với bút toán; Q nguồn khách từ sự kiện thực tế.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa phần việc.",
+          "pk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn bán hoặc yêu cầu.",
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "SKU giao nhận đúng phần việc.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "kiem_tra_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Gắn phần hàng khách khi nhận/trả Q.",
+          "fk": "KIEM_TRA_HANG.id"
+        },
+        {
+          "name": "loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "NHAN_Q / TRA_Q / GIAO_BAN / GIAO_DOI."
+        },
+        {
+          "name": "du_kien",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Lượng phải giao nhận > 0."
+        },
+        {
+          "name": "thuc_te",
+          "type": "QTY",
+          "nullable": false,
+          "description": "Lượng đã xác nhận (có thể một phần)."
+        },
+        {
+          "name": "nguoi_xac_nhan_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Người xác nhận gần nhất trong phạm vi.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo ST-07."
+        },
+        {
+          "name": "xac_nhan_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc xác nhận thực tế gần nhất."
+        }
+      ]
+    },
+    {
+      "name": "BIEN_DONG_KHO",
+      "group": "03",
+      "title": "Sổ biến động kho",
+      "purpose": "Sự kiện bất biến, số dư sau và delta; không ghi Q vào B/U trước chấp nhận.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa dòng sổ.",
+          "pk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn phát sinh.",
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "SKU.",
+          "fk": "SAN_PHAM.id"
+        },
+        {
+          "name": "giu_ton_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Giữ được dùng/giải phóng nếu có.",
+          "fk": "GIU_TON.id"
+        },
+        {
+          "name": "kiem_tra_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Phần nhận chính thức từ Q nếu có.",
+          "fk": "KIEM_TRA_HANG.id"
+        },
+        {
+          "name": "nguoi_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người kích hoạt sự kiện.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "NHAP / GIU / GIAI_PHONG / XUAT / NHAN_TRA / DIEU_CHINH."
+        },
+        {
+          "name": "delta_b",
+          "type": "INT",
+          "nullable": false,
+          "description": "Thay đổi B."
+        },
+        {
+          "name": "delta_r",
+          "type": "INT",
+          "nullable": false,
+          "description": "Thay đổi R."
+        },
+        {
+          "name": "delta_u",
+          "type": "INT",
+          "nullable": false,
+          "description": "Thay đổi U."
+        },
+        {
+          "name": "b_sau",
+          "type": "QTY",
+          "nullable": false,
+          "description": "B sau ghi."
+        },
+        {
+          "name": "r_sau",
+          "type": "QTY",
+          "nullable": false,
+          "description": "R sau ghi."
+        },
+        {
+          "name": "u_sau",
+          "type": "QTY",
+          "nullable": false,
+          "description": "U sau ghi."
+        },
+        {
+          "name": "su_kien_key",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Khóa nghiệp vụ duy nhất cho dòng sổ.",
+          "uk": true
+        },
+        {
+          "name": "phat_sinh_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc ghi sổ."
+        },
+        {
+          "name": "ly_do",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Căn cứ thay đổi."
+        }
+      ]
+    },
+    {
+      "name": "PHE_DUYET",
+      "group": "04",
+      "title": "Quyết định phê duyệt",
+      "purpose": "Căn cứ, phiên bản, người gửi và duyệt độc lập; lưu lần đánh giá.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa lần đánh giá/quyết định.",
+          "pk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn cần duyệt.",
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "pb_yeu_cau_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Nếu duyệt phiên bản đổi/trả.",
+          "fk": "PHIEN_BAN_YC.id"
+        },
+        {
+          "name": "revision_nguon",
+          "type": "INT",
+          "nullable": false,
+          "description": "Phiên bản nguồn được xét (hủy/kho)."
+        },
+        {
+          "name": "loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "DOI_TRA / HUY_CO_THU / DIEU_CHINH."
+        },
+        {
+          "name": "nguoi_gui_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người gửi.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "nguoi_duyet_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "QL độc lập nếu đã quyết định.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "can_cu",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Ngoại lệ, X, phiên bản hoặc thực thu/phiếu."
+        },
+        {
+          "name": "ly_do_quyet_dinh",
+          "type": "TEXT",
+          "nullable": true,
+          "description": "Lý do bắt buộc khi quyết định."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo ST-03; quyết định hết hiệu lực không xóa."
+        },
+        {
+          "name": "gui_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc gửi."
+        },
+        {
+          "name": "quyet_dinh_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc ghi quyết định."
+        }
+      ]
+    },
+    {
+      "name": "THU_TIEN",
+      "group": "04",
+      "title": "Lần ghi nhận thu",
+      "purpose": "Thu bán hoặc T; theo dõi chưa rõ, thu đúng, chưa thu hoặc sai lệch.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa lần thu.",
+          "pk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn hóa đơn bán hoặc yêu cầu đổi.",
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "pb_yeu_cau_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Phiên bản đổi khi thu T.",
+          "fk": "PHIEN_BAN_YC.id"
+        },
+        {
+          "name": "tham_chieu",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Tham chiếu lần ghi nhận duy nhất.",
+          "uk": true
+        },
+        {
+          "name": "du_kien",
+          "type": "VND",
+          "nullable": false,
+          "description": "Số phải thu; 0 không có giao dịch tiền thực."
+        },
+        {
+          "name": "tien_nhan",
+          "type": "VND",
+          "nullable": true,
+          "description": "Tiền mặt nhận, nếu áp dụng."
+        },
+        {
+          "name": "tien_thoi",
+          "type": "VND",
+          "nullable": true,
+          "description": "Tiền thối, nếu áp dụng."
+        },
+        {
+          "name": "phuong_thuc",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Phương thức gốc."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo ST-04."
+        },
+        {
+          "name": "nguoi_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người ghi/xác minh theo quyền.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "tao_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc bắt đầu ghi."
+        },
+        {
+          "name": "xac_minh_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc xác minh căn cứ."
+        }
+      ]
+    },
+    {
+      "name": "NGHIA_VU_HOAN",
+      "group": "04",
+      "title": "Nghĩa vụ hoàn",
+      "purpose": "Nguồn duy nhất, N dương bất biến; P/H projection của các sự kiện chi.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa nghĩa vụ.",
+          "pk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nguồn chấp nhận hoặc hủy có thu, duy nhất.",
+          "fk": "HO_SO.id",
+          "uk": true
+        },
+        {
+          "name": "pb_yeu_cau_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Phiên bản nếu thuộc yêu cầu.",
+          "fk": "PHIEN_BAN_YC.id"
+        },
+        {
+          "name": "phe_duyet_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Bắt buộc cho hủy có thu, khi duyệt liên quan.",
+          "fk": "PHE_DUYET.id"
+        },
+        {
+          "name": "loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "HOAN_F / HOAN_HUY_THUC_THU."
+        },
+        {
+          "name": "phuong_thuc",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo nguồn gốc."
+        },
+        {
+          "name": "n",
+          "type": "VND",
+          "nullable": false,
+          "description": "Khoản phải hoàn > 0."
+        },
+        {
+          "name": "p",
+          "type": "VND",
+          "nullable": false,
+          "description": "Tổng đối chiếu hợp lệ, projection."
+        },
+        {
+          "name": "h",
+          "type": "VND",
+          "nullable": false,
+          "description": "Khoản giữ của lần chi mở, projection."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo ST-05."
+        },
+        {
+          "name": "phat_sinh_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc chấp nhận hoặc duyệt hủy."
+        },
+        {
+          "name": "dong_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc nghĩa vụ đủ sạch."
+        }
+      ]
+    },
+    {
+      "name": "LAN_CHI",
+      "group": "04",
+      "title": "Lần chi hoàn",
+      "purpose": "Giữ H trước chi ngoài hệ thống, không retry khi chưa rõ.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa lần chi.",
+          "pk": true
+        },
+        {
+          "name": "nghia_vu_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nghĩa vụ.",
+          "fk": "NGHIA_VU_HOAN.id"
+        },
+        {
+          "name": "tham_chieu",
+          "type": "CODE",
+          "nullable": false,
+          "description": "ID riêng mỗi lần thử.",
+          "uk": true
+        },
+        {
+          "name": "so_tien_du_kien",
+          "type": "VND",
+          "nullable": false,
+          "description": "Số giữ, > 0."
+        },
+        {
+          "name": "h_dang_giu",
+          "type": "VND",
+          "nullable": false,
+          "description": "H còn giữ của lần này."
+        },
+        {
+          "name": "phuong_thuc",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Kế thừa gốc, không tự đổi."
+        },
+        {
+          "name": "kt_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Kế toán chuẩn bị/ghi lần chi.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Theo ST-06."
+        },
+        {
+          "name": "chuan_bi_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc giữ H."
+        },
+        {
+          "name": "ket_qua_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc kết quả/đối soát có căn cứ."
+        }
+      ]
+    },
+    {
+      "name": "SU_KIEN_TIEN",
+      "group": "04",
+      "title": "Sự kiện tiền thực tế",
+      "purpose": "Sự kiện thu/chi đã xác minh thực xảy ra; cả sai lệch thực tế, không có K.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa sự kiện thực chuyển.",
+          "pk": true
+        },
+        {
+          "name": "thu_tien_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Có nếu THU; loại trừ lan_chi_id.",
+          "fk": "THU_TIEN.id"
+        },
+        {
+          "name": "lan_chi_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Có nếu CHI; loại trừ thu_tien_id.",
+          "fk": "LAN_CHI.id"
+        },
+        {
+          "name": "loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "THU / CHI."
+        },
+        {
+          "name": "tham_chieu_chung_tu",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Tham chiếu sự kiện/đối chiếu duy nhất, giả lập.",
+          "uk": true
+        },
+        {
+          "name": "so_tien_thuc",
+          "type": "VND",
+          "nullable": false,
+          "description": "Khoản thực tế đã xác minh, > 0."
+        },
+        {
+          "name": "phuong_thuc",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Phương thức thực tế."
+        },
+        {
+          "name": "phu_hop_nguon",
+          "type": "BOOL",
+          "nullable": false,
+          "description": "Kết quả đối chiếu tài khoản/nguồn."
+        },
+        {
+          "name": "thuc_chuyen_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc thực tế, có thể chưa xác định; không tự gán ngày."
+        },
+        {
+          "name": "xac_minh_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc có bằng chứng xác minh."
+        },
+        {
+          "name": "nguoi_xac_minh_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Người xác minh.",
+          "fk": "NHAN_VIEN.id"
+        }
+      ]
+    },
+    {
+      "name": "DOI_CHIEU_HOAN",
+      "group": "04",
+      "title": "Đối chiếu hợp lệ vào nghĩa vụ",
+      "purpose": "Phần thực chi có căn cứ được tính P, tách khỏi dòng tiền thực tế.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa đối chiếu.",
+          "pk": true
+        },
+        {
+          "name": "su_kien_tien_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Sự kiện chi hợp lệ, một lần.",
+          "fk": "SU_KIEN_TIEN.id",
+          "uk": true
+        },
+        {
+          "name": "nghia_vu_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Nghĩa vụ của lần chi.",
+          "fk": "NGHIA_VU_HOAN.id"
+        },
+        {
+          "name": "so_tien_hop_le",
+          "type": "VND",
+          "nullable": false,
+          "description": "Khoản đối chiếu >0, không vượt thực chi/số được phép."
+        },
+        {
+          "name": "can_cu",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Căn cứ đúng số/nguồn hoặc xử lý sai lệch đã xác nhận."
+        },
+        {
+          "name": "kt_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Kế toán xác minh.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "co_hieu_luc_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc đối chiếu được công nhận."
+        },
+        {
+          "name": "ghi_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc ghi nhận, dùng truy vết muộn."
+        }
+      ]
+    },
+    {
+      "name": "SU_VIEC",
+      "group": "04",
+      "title": "Sự việc đối soát",
+      "purpose": "Việc mở thu, chi, kho, bàn giao và cuối ca; không chỉnh trực tiếp số dư.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "ID sự việc.",
+          "pk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Nguồn nếu đã xác định; việc cuối ca chưa có nguồn phải có ca và đối tượng cụ thể.",
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "thu_tien_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Tham chiếu thu nếu phù hợp.",
+          "fk": "THU_TIEN.id"
+        },
+        {
+          "name": "lan_chi_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Tham chiếu chi nếu phù hợp.",
+          "fk": "LAN_CHI.id"
+        },
+        {
+          "name": "giao_nhan_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Tham chiếu bàn giao nếu phù hợp.",
+          "fk": "GIAO_NHAN.id"
+        },
+        {
+          "name": "ca_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Ca bàn giao.",
+          "fk": "CA_LAM.id"
+        },
+        {
+          "name": "phu_trach_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Người theo dõi.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "THU / CHI / KHO / BAN_GIAO / CUOI_CA."
+        },
+        {
+          "name": "can_cu",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "Bằng chứng, lý do và sai lệch."
+        },
+        {
+          "name": "huong_xu_ly",
+          "type": "TEXT",
+          "nullable": true,
+          "description": "Quyết định có căn cứ; không giả định thu hồi thật."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "MO / DOI_SOAT / DA_XU_LY."
+        },
+        {
+          "name": "mo_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc phát hiện."
+        },
+        {
+          "name": "dong_luc",
+          "type": "TIME",
+          "nullable": true,
+          "description": "Mốc xử lý có căn cứ."
+        },
+        {
+          "name": "san_pham_id",
+          "type": "ID",
+          "nullable": true,
+          "fk": "SAN_PHAM.id",
+          "description": "SKU nếu sự việc kho chưa có phiếu nguồn."
+        }
+      ]
+    },
+    {
+      "name": "THAO_TAC",
+      "group": "04",
+      "title": "Khóa chống lặp",
+      "purpose": "Chặn cùng thao tác ghi nhiều lần; không tái chi theo retry mạng.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "ID thao tác.",
+          "pk": true
+        },
+        {
+          "name": "request_key",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Khóa idempotency ổn định.",
+          "uk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Nguồn nếu có.",
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "nguoi_id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Tác nhân.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "ma_hanh_dong",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Loại thao tác."
+        },
+        {
+          "name": "payload_bam",
+          "type": "HASH",
+          "nullable": false,
+          "description": "So khớp nội dung cùng khóa."
+        },
+        {
+          "name": "ket_qua_ref",
+          "type": "TEXT",
+          "nullable": true,
+          "description": "Tham chiếu kết quả đã ghi (không phải bí mật)."
+        },
+        {
+          "name": "trang_thai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "DANG_XU_LY / DA_GHI / KHONG_GHI."
+        },
+        {
+          "name": "tao_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc nhận thao tác."
+        }
+      ]
+    },
+    {
+      "name": "NHAT_KY",
+      "group": "04",
+      "title": "Nhật ký kiểm toán",
+      "purpose": "Append-only; hỗ trợ truy vết trạng thái, quyền và bằng chứng muộn.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "ID",
+          "nullable": false,
+          "description": "Khóa sự kiện.",
+          "pk": true
+        },
+        {
+          "name": "ho_so_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Nguồn nếu thuộc nghiệp vụ.",
+          "fk": "HO_SO.id"
+        },
+        {
+          "name": "nguoi_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Tác nhân nếu xác định, không dùng tài khoản chung.",
+          "fk": "NHAN_VIEN.id"
+        },
+        {
+          "name": "thao_tac_id",
+          "type": "ID",
+          "nullable": true,
+          "description": "Tham chiếu hành động chống lặp nếu có.",
+          "fk": "THAO_TAC.id"
+        },
+        {
+          "name": "doi_tuong_loai",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Loại đối tượng audit."
+        },
+        {
+          "name": "doi_tuong_ref",
+          "type": "TEXT",
+          "nullable": false,
+          "description": "ID để truy lịch sử; không là FK nghiệp vụ đa hình."
+        },
+        {
+          "name": "hanh_dong",
+          "type": "CODE",
+          "nullable": false,
+          "description": "Loại sự kiện."
+        },
+        {
+          "name": "truoc",
+          "type": "JSON",
+          "nullable": true,
+          "description": "Giá trị/trạng thái trước, tối thiểu, không bí mật."
+        },
+        {
+          "name": "sau",
+          "type": "JSON",
+          "nullable": true,
+          "description": "Giá trị/trạng thái sau, tối thiểu."
+        },
+        {
+          "name": "ly_do",
+          "type": "TEXT",
+          "nullable": true,
+          "description": "Lý do, tham chiếu chứng từ giả."
+        },
+        {
+          "name": "phat_sinh_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc sự kiện."
+        },
+        {
+          "name": "ghi_luc",
+          "type": "TIME",
+          "nullable": false,
+          "description": "Mốc ghi nhật ký."
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "01",
+      "title": "Tài khoản, quyền và danh mục"
+    },
+    {
+      "id": "02",
+      "title": "Hóa đơn và đổi/trả"
+    },
+    {
+      "id": "03",
+      "title": "Kho, kiểm tra, bàn giao"
+    },
+    {
+      "id": "04",
+      "title": "Duyệt, tiền, đối soát và kiểm toán"
+    }
+  ]
+}

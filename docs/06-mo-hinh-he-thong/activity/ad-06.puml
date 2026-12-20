@@ -1,0 +1,61 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+AD-06 — Hoàn từng phần và đối soát lần chi
+end title
+skinparam activity {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+|Kế toán|
+start
+|Kế toán|
+:Tra nghĩa vụ N/P/H, chứng từ và nguồn;
+if (Đủ bàn giao, không lần chưa rõ/sai lệch, số chi hợp lệ?) then (Có)
+|Hệ thống|
+:Tạo ID lần chi, giữ H nguyên tử, chưa tăng P;
+|Kế toán|
+:Thực chi ngoài hệ thống, cập nhật bằng chứng;
+if (Chi đúng được xác minh?) then (Có)
+|Hệ thống|
+:Ghi thực chi, tăng P đúng một lần, giải H;
+if (P = N, H = 0 và hết sai lệch?) then (Có)
+|Hệ thống|
+:Đóng nghĩa vụ, nguồn chỉ đóng nếu bàn giao đủ;
+|Hệ thống|
+:Mốc: Nghĩa vụ hoàn tất;
+stop
+else (Không)
+|Hệ thống|
+:Mốc: Hoàn một phần, lần mới chỉ khi đủ điều kiện;
+stop
+endif
+else (Không)
+if (Chắc chắn chưa chi?) then (Có)
+|Hệ thống|
+:Ghi thất bại, giải H;
+|Hệ thống|
+:Mốc: Có thể thử mới bằng ID khác;
+stop
+else (Không)
+|Kế toán|
+:Đối soát, nếu chi lệch ghi riêng thực tế và chuyển QL;
+|Hệ thống|
+:Giữ khóa đến căn cứ xử lý, không cộng P tùy ý;
+|Hệ thống|
+:Mốc: Chờ đối soát/sai lệch;
+stop
+endif
+endif
+else (Không)
+|Hệ thống|
+:Chặn tạo lần mới, hiển thị lý do;
+|Hệ thống|
+:Mốc: Nghĩa vụ còn mở;
+stop
+endif
+@enduml

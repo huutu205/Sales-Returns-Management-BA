@@ -1,0 +1,61 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+AD-02 — Chốt, thu và hoàn tất bán
+end title
+skinparam activity {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+|Thu ngân|
+start
+|Thu ngân|
+:Lập nháp, chọn SKU, lượng, phương thức;
+|Hệ thống|
+:Tính giá và phân bổ, kiểm tồn khả dụng;
+if (Chốt và giữ đủ tồn?) then (Có)
+|Hệ thống|
+:Khóa giá, giữ R nguyên tử;
+|Thu ngân|
+:Ghi thực thu ròng và chứng từ, nếu 0 thì không thu;
+if (Thu đúng đã xác minh hoặc 0?) then (Có)
+|Thu ngân|
+:Xác nhận hoàn tất;
+|Hệ thống|
+:Tái kiểm quyền, giá, giữ R và khoản thu;
+if (Đủ điều kiện ghi?) then (Có)
+|Hệ thống|
+:Nguyên tử: xuất B, bỏ R, hóa đơn hoàn tất, doanh số một lần;
+|Kho|
+:Xác nhận giao hàng thực tế;
+|Thu ngân|
+:Thông báo trạng thái tại quầy;
+|Hệ thống|
+:Mốc: Hóa đơn hoàn tất, bàn giao theo thực tế;
+stop
+else (Không)
+|Hệ thống|
+:Không ghi một phần, chuyển xử lý;
+|Hệ thống|
+:Mốc: Hồ sơ còn mở;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Ghi chờ đối soát thu hoặc chưa thu, không thu lại mù;
+|Hệ thống|
+:Mốc: Chuyển AD-05;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Không giữ dở dang, yêu cầu sửa hoặc dừng;
+|Hệ thống|
+:Mốc: Chưa chốt;
+stop
+endif
+@enduml

@@ -1,0 +1,40 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+ST-01 — Vòng đời hóa đơn bán
+end title
+skinparam state {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+state "Nháp" as draft
+state "Chờ thanh toán" as wait
+state "Chờ đối soát thu" as recon
+state "Đã xác minh thu" as paid
+state "Hoàn tất" as done
+state "Chờ duyệt hủy" as cancel_approval
+state "Chờ hoàn do hủy" as cancel_refund
+state "Đã hủy" as cancelled
+[*] --> draft
+draft --> wait : Chốt [giữ đủ] / khóa giá
+wait --> paid : Thu đúng hoặc 0
+wait --> recon : Thu chưa rõ / lệch
+recon --> wait : Xác minh chưa thu [tiếp tục]
+recon --> paid : Xác minh đúng [tiếp tục]
+paid --> done : Hoàn tất [đủ điều kiện] / TX xuất kho
+draft --> cancelled : Hủy [không thu, bàn giao đủ]
+wait --> cancelled : Hủy [chắc chắn chưa thu, bàn giao đủ]
+recon --> cancelled : Hủy [xác minh chưa thu, bàn giao đủ]
+paid --> cancel_approval : Không tiếp tục / giải giữ
+recon --> cancel_approval : Thực thu xác minh [không tiếp tục]
+cancel_approval --> cancel_refund : QL độc lập duyệt / tạo N
+cancel_refund --> cancelled : N sạch, bàn giao đủ
+cancel_approval --> cancel_approval : Thiếu duyệt / căn cứ
+paid --> cancelled : Hủy [0 đồng, bàn giao đủ]
+done --> [*]
+cancelled --> [*]
+@enduml

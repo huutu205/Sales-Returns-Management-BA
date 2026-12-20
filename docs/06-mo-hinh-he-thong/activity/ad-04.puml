@@ -1,0 +1,72 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+AD-04 — Chấp nhận trả hoặc đổi và bàn giao
+end title
+skinparam activity {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+|Đổi trả|
+start
+|Đổi trả|
+:Mở phiên bản đủ điều kiện, xác nhận phương án;
+|Hệ thống|
+:Tái kiểm cứng, duyệt/X, Q và giữ chỗ;
+if (Còn hợp lệ?) then (Có)
+if (Đổi và T > 0?) then (Có)
+|Thu ngân|
+:Ghi khoản thu thêm theo phương thức gốc;
+if (T đúng đã xác minh?) then (Có)
+|Hệ thống|
+:Khóa nội dung đã thu;
+else (Không)
+|Hệ thống|
+:Chưa chấp nhận, chờ đối soát;
+|Hệ thống|
+:Mốc: Chuyển AD-05;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Không thu thêm;
+endif
+|Đổi trả|
+:Xác nhận thực hiện đúng phiên bản;
+|Hệ thống|
+:Tái kiểm đúng phiên bản, quyền, T và các giữ chỗ tại lúc ghi;
+if (Điều kiện lúc ghi còn hợp lệ?) then (Có)
+|Hệ thống|
+:Tái kiểm lúc ghi, tiêu thụ vị trí, Q sang B/U, ghi C, nếu đổi xuất SKU và hóa đơn mới, nếu F > 0 tạo N cùng giao dịch;
+|Kho|
+:Xác nhận giao/nhận vật lý cần thiết;
+|Hệ thống|
+:Đánh giá điều kiện đóng nguồn theo tiền và hàng;
+if (F > 0?) then (Có)
+|Hệ thống|
+:Mốc: Đã chấp nhận, chuyển AD-06 khi đủ bàn giao;
+stop
+else (Không)
+|Hệ thống|
+:Mốc: Hoàn tất khi bàn giao đủ, nếu chưa vẫn chờ;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Không ghi phần nào, giữ hồ sơ đúng và chuyển đánh giá lại/đối soát;
+|Hệ thống|
+:Mốc: Chưa chấp nhận;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Không ghi, yêu cầu đánh giá lại hoặc xử lý hủy;
+|Hệ thống|
+:Mốc: Chưa chấp nhận;
+stop
+endif
+@enduml

@@ -1,0 +1,42 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+SD-04 — Chấp nhận trả/đổi nguyên tử, bàn giao
+end title
+actor "Đổi trả" as DT
+actor "Thu ngân" as TN
+boundary "Giao diện" as UI
+control "Đổi/trả" as HT
+database "Dữ liệu logic" as DB
+actor "Kho" as KHO
+DT -> UI : Mở phiên bản đủ điều kiện
+UI -> HT : Tái kiểm X, duyệt, Q, giữ
+alt Đổi T > 0
+TN -> UI : Ghi thu theo phương thức gốc
+UI -> HT : Kiểm T, khóa nếu đã thu
+HT -> DB : Ghi kết quả thu đúng/chưa rõ
+else T = 0
+HT --> UI : Không cần thu
+end
+DT -> UI : Xác nhận chấp nhận
+UI -> HT : Ghi nhận cùng ID
+HT -> DB : Khóa và kiểm toàn bộ điều kiện lúc ghi
+alt Tất cả hợp lệ
+HT -> DB : TX: tiêu thụ vị trí, Q sang B/U, ghi C
+HT -> DB : Nếu đổi: xuất SKU, hóa đơn mới S=K+T
+HT -> DB : Nếu F > 0: tạo N duy nhất
+HT -> DB : Commit toàn bộ hoặc rollback
+HT --> UI : Đã chấp nhận, trạng thái chờ
+KHO -> UI : Xác nhận bàn giao thực tế
+UI -> HT : Lưu bàn giao, đánh giá đóng
+HT -> DB : Ghi bàn giao/đóng nếu đủ
+else Thiếu duyệt / T sai / tranh chấp
+HT -> DB : Rollback ghi nhận, giữ hồ sơ đúng
+HT --> UI : Chưa chấp nhận, lý do
+end
+note over DT, KHO : K không phải tiền thu mới. Tiền hoàn thất bại không đảo kho.
+@enduml

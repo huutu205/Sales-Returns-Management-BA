@@ -1,0 +1,36 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+SD-05 — Đối soát thu và hủy có kiểm soát
+end title
+actor "TN / Đổi trả" as NV
+actor "Kế toán" as KT
+actor "Quản lý" as QL
+boundary "Giao diện" as UI
+control "Đối soát nguồn" as HT
+database "Dữ liệu logic" as DB
+NV -> UI : Ghi nguồn và ý định xử lý
+KT -> UI : Bổ sung chứng từ xác minh
+UI -> HT : Đối soát số thực thu
+HT -> DB : Lưu kết quả và căn cứ
+alt Thu chưa rõ
+HT --> UI : Giữ khóa, chờ đối soát
+else Đã rõ, tiếp tục hợp lệ
+HT --> UI : Quay cùng nguồn, không thu trùng
+else Không tiếp tục
+HT -> DB : Giải giữ tồn / quyền trả đúng nguồn
+HT --> UI : Yêu cầu trả Q nếu có
+alt Không thực thu
+HT -> DB : Đóng hủy khi bàn giao đủ
+else Có thực thu
+QL -> UI : Duyệt hoàn toàn bộ thực thu
+UI -> HT : Kiểm độc lập, căn cứ, phiên bản
+HT -> DB : Nếu duyệt: tạo N duy nhất, chờ hoàn
+HT --> UI : Chờ hoàn hoặc chờ duyệt
+end
+end
+@enduml

@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+SD-03 — Gửi hoặc sửa yêu cầu, đánh giá phê duyệt
+end title
+actor "Đổi trả" as DT
+actor "Kho" as KHO
+boundary "Giao diện" as UI
+control "Đổi/trả" as HT
+database "Dữ liệu logic" as DB
+actor "Quản lý" as QL
+DT -> UI : Tra hóa đơn, lập nháp
+UI -> HT : Kiểm nguồn
+HT -> DB : Đọc hóa đơn & vị trí gốc
+KHO -> UI : Kiểm hàng, nhận Q
+UI -> HT : Ghi kiểm tra / bàn giao
+HT -> DB : Lưu Q riêng
+DT -> UI : Gửi / sửa, xác nhận phương án
+UI -> HT : Tính C/S/K/T/F, kiểm chính sách
+HT -> DB : Khóa nguồn, vị trí và SKU, kiểm X
+alt Không đủ điều kiện cứng / giữ
+HT --> UI : Không ghi một phần, bổ sung
+else Đủ điều kiện
+HT -> DB : TX: giữ/thay phiên bản, vô hiệu duyệt cũ
+HT --> UI : Trạng thái và F/X
+alt Ngoại lệ hoặc F > 0, X > 2 triệu
+QL -> UI : Duyệt/từ chối kèm lý do
+UI -> HT : Kiểm độc lập và phiên bản
+HT -> DB : Lưu quyết định nếu hợp lệ
+HT --> UI : Duyệt, từ chối hoặc chờ
+else Thông thường
+HT --> UI : Đủ điều kiện thực hiện
+end
+end
+@enduml

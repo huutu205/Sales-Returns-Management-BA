@@ -1,0 +1,59 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+AD-03 — Tiếp nhận, gửi, sửa và duyệt đổi/trả
+end title
+skinparam activity {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+|Đổi trả|
+start
+|Đổi trả|
+:Tra hóa đơn hoàn tất, dòng SKU, lý do và thời điểm giao hàng;
+|Kho|
+:Kiểm SKU, tình trạng, lượng, ghi Q và phân loại dự kiến;
+|Đổi trả|
+:Chọn trả hoặc đổi, nếu đổi chọn SKU thay thế;
+|Hệ thống|
+:Nếu sửa: chưa thu T và không thu chưa rõ, kiểm cứng, D+7, C/S/K/T/F và X;
+if (Nguồn, lượng, điều kiện cứng và giữ chỗ hợp lệ?) then (Có)
+|Hệ thống|
+:Giữ hoặc thay đồng bộ vị trí quyền trả, F và SKU, lưu phiên bản, vô hiệu duyệt cũ nếu sửa;
+if (Ngoại lệ hoặc F > 0 và X > 2 triệu?) then (Có)
+|Hệ thống|
+:Chuyển chờ duyệt, đánh giá lại các hồ sơ F > 0 mở;
+|Quản lý|
+:Xem căn cứ, phiên bản, duyệt độc lập hoặc từ chối;
+if (Duyệt hợp lệ?) then (Có)
+|Hệ thống|
+:Ghi quyết định đúng phiên bản, đủ điều kiện;
+|Hệ thống|
+:Mốc: Đủ điều kiện, tái kiểm khi thực hiện;
+stop
+else (Không)
+|Hệ thống|
+:Thiếu duyệt thì chờ, nếu từ chối ghi lý do;
+|Hệ thống|
+:Mốc: Chờ duyệt hoặc AD-05 từ chối;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Đủ điều kiện xử lý thông thường;
+|Hệ thống|
+:Mốc: Sẵn sàng AD-04;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Chặn gửi, không giữ dở dang, bổ sung/từ chối;
+|Hệ thống|
+:Mốc: Chưa gửi hoặc xử lý trả Q;
+stop
+endif
+@enduml

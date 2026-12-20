@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+ST-05 — Vòng đời nghĩa vụ hoàn
+end title
+skinparam state {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+state "Mở" as open
+state "Đã hoàn một phần" as partial
+state "Chờ đối soát" as waiting
+state "Đã hoàn tất" as complete
+[*] --> open
+open --> waiting : Giữ H / mở lần chi
+partial --> waiting : Giữ H / mở lần chi
+waiting --> partial : Xác minh đúng [0<P<N] / giải H
+waiting --> open : Chắc chắn chưa chi [P=0, hết khóa]
+waiting --> partial : Chắc chắn chưa chi [P>0, hết khóa]
+waiting --> waiting : Chưa rõ hoặc sai lệch / giữ khóa
+waiting --> complete : P=N, H=0, hết sai lệch
+waiting --> open : Sai lệch xử lý hợp lệ [P=0, hết khóa]
+waiting --> partial : Sai lệch xử lý hợp lệ [0<P<N, hết khóa]
+complete --> [*]
+@enduml

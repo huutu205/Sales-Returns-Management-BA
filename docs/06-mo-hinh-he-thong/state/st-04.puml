@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+ST-04 — Vòng đời khoản thu
+end title
+skinparam state {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+state "Chưa thu" as no
+state "Chờ xác minh" as pending
+state "Đúng đã xác minh" as correct
+state "Không thu đã xác minh" as not_paid
+state "Sai lệch" as wrong
+state "Không cần thu (0)" as zero
+[*] --> no
+no --> pending : Ghi lần thu hoặc chứng từ chưa rõ
+no --> not_paid : Bằng chứng chắc chắn chưa thu
+pending --> correct : Xác minh đúng số/nguồn
+pending --> not_paid : Chắc chắn chưa thu
+pending --> wrong : Xác minh sai số/nguồn
+pending --> pending : Chưa đủ chứng từ
+not_paid --> pending : Lần mới [cần thu, nguồn hợp lệ]
+wrong --> wrong : Giữ sự việc đến quyết định hủy/đối soát
+no --> zero : Số phải thu = 0
+correct --> [*]
+zero --> [*]
+@enduml

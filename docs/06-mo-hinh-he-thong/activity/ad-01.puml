@@ -1,0 +1,51 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+AD-01 — Xác thực và kiểm quyền phiên
+end title
+skinparam activity {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+|Nhân viên|
+start
+|Nhân viên|
+:Nhập thông tin đăng nhập;
+|Hệ thống|
+:Kiểm tra tài khoản hoạt động, mật khẩu, giới hạn thử sai;
+if (Xác thực hợp lệ?) then (Có)
+|Hệ thống|
+:Cấp phiên theo danh tính và quyền;
+|Nhân viên|
+:Gửi thao tác trong phạm vi được giao;
+|Hệ thống|
+:Kiểm phiên, quyền và phạm vi đối tượng;
+if (Được phép?) then (Có)
+|Hệ thống|
+:Xử lý thao tác và ghi nhật ký nhạy cảm;
+|Nhân viên|
+:Đăng xuất khi kết thúc;
+|Hệ thống|
+:Thu hồi phiên;
+|Hệ thống|
+:Mốc: Kết thúc phiên minh họa;
+stop
+else (Không)
+|Hệ thống|
+:Chặn, không lộ dữ liệu ngoài quyền;
+|Hệ thống|
+:Mốc: Tiếp tục phiên hợp lệ hoặc đăng nhập lại;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Từ chối, hạn chế thử sai khi cần;
+|Hệ thống|
+:Mốc: Không có phiên;
+stop
+endif
+@enduml

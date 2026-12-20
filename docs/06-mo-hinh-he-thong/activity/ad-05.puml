@@ -1,0 +1,61 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+AD-05 — Đối soát thu và hủy trước thực hiện
+end title
+skinparam activity {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+|Thu ngân / Đổi trả|
+start
+|Thu ngân / Đổi trả|
+:Mở nguồn chưa hoàn tất/chấp nhận, ghi ý định xử lý;
+|Kế toán|
+:Đối chiếu chứng từ và thực thu;
+if (Đã xác minh khoản thu?) then (Có)
+if (Tiếp tục hợp lệ và khách đồng ý?) then (Có)
+|Hệ thống|
+:Thu đúng dùng chứng từ cũ, chưa thu mới cho thu;
+|Hệ thống|
+:Mốc: Quay AD-02 hoặc AD-04 cùng nguồn;
+stop
+else (Không)
+|Hệ thống|
+:Ghi không tiếp tục, giải phóng giữ chỗ/quyền trả;
+|Kho|
+:Trả Q nếu có, ghi bàn giao thực tế;
+if (Có thực thu?) then (Có)
+|Quản lý|
+:Duyệt độc lập hoàn toàn bộ thực thu, lưu căn cứ;
+if (Duyệt hợp lệ?) then (Có)
+|Hệ thống|
+:Tạo nghĩa vụ N một lần, không ghi doanh số/C;
+|Hệ thống|
+:Mốc: Chờ hoàn do hủy, AD-06;
+stop
+else (Không)
+|Hệ thống|
+:Mốc: Chờ duyệt/đối soát, không bán lại từ giữ cũ;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Đóng hủy/từ chối khi bàn giao đủ, không tạo N;
+|Hệ thống|
+:Mốc: Đã hủy/từ chối hoặc chờ bàn giao;
+stop
+endif
+endif
+else (Không)
+|Hệ thống|
+:Khóa thu lại, giữ hồ sơ và tài nguyên;
+|Hệ thống|
+:Mốc: Chờ đối soát;
+stop
+endif
+@enduml

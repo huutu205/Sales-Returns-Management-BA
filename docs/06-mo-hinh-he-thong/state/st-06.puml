@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+ST-06 — Vòng đời một lần chi
+end title
+skinparam state {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+state "Đã chuẩn bị" as prepared
+state "Chưa rõ" as unknown
+state "Sai lệch" as wrong
+state "Thất bại chắc chắn" as failed
+state "Thành công đúng" as success
+state "Sai lệch đã xử lý có căn cứ" as resolved
+[*] --> prepared
+prepared --> success : Chứng từ đúng / P tăng, H giảm
+prepared --> failed : Chắc chắn chưa chi / giải H
+prepared --> unknown : Kết quả chưa rõ / giữ H
+prepared --> wrong : Thực chi lệch / ghi riêng, khóa
+unknown --> success : Xác minh đúng một lần
+unknown --> failed : Xác minh chắc chắn chưa chi
+unknown --> wrong : Có bằng chứng lệch
+unknown --> unknown : Thiếu bằng chứng
+wrong --> resolved : Có căn cứ giải khóa / đối chiếu hợp lệ nếu có
+wrong --> wrong : Chưa giải quyết / tiếp tục khóa
+success --> [*]
+failed --> [*]
+resolved --> [*]
+@enduml

@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+ST-03 — Vòng đời quyết định phê duyệt
+end title
+skinparam state {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+state classify <<choice>>
+state "Không cần" as none
+state "Chờ duyệt" as pending
+state "Đã duyệt" as approved
+state "Từ chối" as denied
+state "Hết hiệu lực" as expired
+[*] --> classify
+classify --> none : [Không cần]
+classify --> pending : [Cần duyệt]
+none --> pending : X hoặc ngoại lệ thay đổi
+pending --> approved : Duyệt độc lập [đúng phiên bản]
+pending --> denied : Từ chối có lý do
+pending --> pending : Thiếu người duyệt/căn cứ
+approved --> expired : Phiên bản/căn cứ thay đổi
+pending --> expired : Phiên bản bị thay
+expired --> pending : Phiên bản/căn cứ mới cần duyệt
+expired --> none : Đánh giá mới không cần
+denied --> [*]
+@enduml

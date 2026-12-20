@@ -1,0 +1,29 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+SD-08 — Báo cáo và bàn giao việc mở cuối ca
+end title
+actor "Nhân viên" as NV
+boundary "Giao diện" as UI
+control "Báo cáo" as HT
+database "Dữ liệu logic" as DB
+NV -> UI : Chọn kỳ, vai trò/ca
+UI -> HT : Lọc theo quyền và thời điểm
+HT -> DB : Đọc hóa đơn hoàn tất / C chấp nhận
+HT -> DB : Đọc thực thu/chi, N và P hợp lệ theo mốc
+HT -> DB : Đọc tồn B/R/U, Q riêng, các việc mở
+DB --> HT : Sự kiện và nguồn chi tiết
+HT --> UI : Báo cáo theo phạm vi, thời điểm lập
+alt Có việc mở
+NV -> UI : Bàn giao sự việc và căn cứ
+UI -> HT : Ghi người theo dõi / hướng xử lý
+HT -> DB : Ghi sự việc, không sửa tồn/tiền trực tiếp
+HT --> UI : Danh sách chưa giải quyết
+else Không có việc mở
+NV -> UI : Kết thúc rà soát
+end
+@enduml

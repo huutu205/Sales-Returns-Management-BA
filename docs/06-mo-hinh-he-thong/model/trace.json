@@ -1,0 +1,954 @@
+[
+  {
+    "uc": "UC-01",
+    "fr": [
+      "FR-01",
+      "FR-03"
+    ],
+    "diagrams": [
+      "AD-01",
+      "SD-01"
+    ],
+    "entities": [
+      "NHAN_VIEN",
+      "PHIEN_DANG_NHAP",
+      "VAI_TRO",
+      "CAP_QUYEN",
+      "QUYEN_VAI_TRO",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-02",
+    "fr": [
+      "FR-01",
+      "FR-03"
+    ],
+    "diagrams": [
+      "AD-01",
+      "SD-01"
+    ],
+    "entities": [
+      "PHIEN_DANG_NHAP",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-03",
+    "fr": [
+      "FR-02",
+      "FR-03",
+      "FR-04"
+    ],
+    "diagrams": [
+      "ST-03"
+    ],
+    "entities": [
+      "CAP_QUYEN",
+      "NHAN_VIEN",
+      "VAI_TRO",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-04",
+    "fr": [
+      "FR-02",
+      "FR-03",
+      "FR-04"
+    ],
+    "diagrams": [],
+    "entities": [
+      "NHAN_VIEN",
+      "VAI_TRO",
+      "QUYEN_VAI_TRO",
+      "CAP_QUYEN",
+      "PHIEN_DANG_NHAP",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-05",
+    "fr": [
+      "FR-04",
+      "FR-03"
+    ],
+    "diagrams": [
+      "AD-08",
+      "SD-08"
+    ],
+    "entities": [
+      "NHAT_KY",
+      "NHAN_VIEN",
+      "HO_SO"
+    ]
+  },
+  {
+    "uc": "UC-06",
+    "fr": [
+      "FR-05",
+      "FR-04"
+    ],
+    "diagrams": [],
+    "entities": [
+      "NHOM_HANG",
+      "SAN_PHAM",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-07",
+    "fr": [
+      "FR-06",
+      "FR-04"
+    ],
+    "diagrams": [],
+    "entities": [
+      "GIA_PHIEN_BAN",
+      "CHINH_SACH_PB",
+      "GIAM_GIA_PB",
+      "NHAN_VIEN",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-08",
+    "fr": [
+      "FR-07",
+      "FR-08"
+    ],
+    "diagrams": [],
+    "entities": [
+      "NHOM_HANG",
+      "SAN_PHAM",
+      "GIA_PHIEN_BAN",
+      "CHINH_SACH_PB",
+      "TON_KHO"
+    ]
+  },
+  {
+    "uc": "UC-09",
+    "fr": [
+      "FR-08",
+      "FR-07"
+    ],
+    "diagrams": [
+      "AD-07"
+    ],
+    "entities": [
+      "TON_KHO",
+      "BIEN_DONG_KHO",
+      "GIU_TON",
+      "SAN_PHAM"
+    ]
+  },
+  {
+    "uc": "UC-10",
+    "fr": [
+      "FR-09",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-07"
+    ],
+    "entities": [
+      "HO_SO",
+      "NHAP_KHO",
+      "TON_KHO",
+      "BIEN_DONG_KHO",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-11",
+    "fr": [
+      "FR-10",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-07",
+      "SD-07",
+      "ST-03",
+      "ST-08"
+    ],
+    "entities": [
+      "HO_SO",
+      "DIEU_CHINH_KHO",
+      "PHE_DUYET",
+      "TON_KHO",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-12",
+    "fr": [
+      "FR-10",
+      "FR-03",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-07",
+      "SD-07",
+      "ST-03",
+      "ST-08"
+    ],
+    "entities": [
+      "DIEU_CHINH_KHO",
+      "PHE_DUYET",
+      "NHAN_VIEN",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-13",
+    "fr": [
+      "FR-11",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-07",
+      "SD-07",
+      "ST-08"
+    ],
+    "entities": [
+      "DIEU_CHINH_KHO",
+      "PHE_DUYET",
+      "TON_KHO",
+      "BIEN_DONG_KHO",
+      "THAO_TAC",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-14",
+    "fr": [
+      "FR-12",
+      "FR-03",
+      "FR-04"
+    ],
+    "diagrams": [],
+    "entities": [
+      "KHACH_HANG",
+      "NHAT_KY",
+      "HOA_DON"
+    ]
+  },
+  {
+    "uc": "UC-15",
+    "fr": [
+      "FR-12",
+      "FR-04"
+    ],
+    "diagrams": [],
+    "entities": [
+      "KHACH_HANG",
+      "HOA_DON",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-16",
+    "fr": [
+      "FR-13",
+      "FR-14",
+      "FR-12"
+    ],
+    "diagrams": [
+      "AD-02",
+      "SD-02",
+      "ST-01"
+    ],
+    "entities": [
+      "HO_SO",
+      "HOA_DON",
+      "DONG_HOA_DON",
+      "KHACH_HANG",
+      "GIA_PHIEN_BAN",
+      "GIAM_GIA_PB"
+    ]
+  },
+  {
+    "uc": "UC-17",
+    "fr": [
+      "FR-14",
+      "FR-15"
+    ],
+    "diagrams": [
+      "AD-02",
+      "SD-02",
+      "ST-01"
+    ],
+    "entities": [
+      "HOA_DON",
+      "DONG_HOA_DON",
+      "DON_VI_PHAN_BO",
+      "GIU_TON",
+      "TON_KHO",
+      "BIEN_DONG_KHO"
+    ]
+  },
+  {
+    "uc": "UC-18",
+    "fr": [
+      "FR-16",
+      "FR-17"
+    ],
+    "diagrams": [
+      "AD-02",
+      "SD-02",
+      "ST-01",
+      "ST-04"
+    ],
+    "entities": [
+      "HOA_DON",
+      "THU_TIEN",
+      "SU_KIEN_TIEN",
+      "SU_VIEC",
+      "THAO_TAC"
+    ]
+  },
+  {
+    "uc": "UC-19",
+    "fr": [
+      "FR-18",
+      "FR-14",
+      "FR-15",
+      "FR-16"
+    ],
+    "diagrams": [
+      "AD-02",
+      "SD-02",
+      "ST-01",
+      "ST-07"
+    ],
+    "entities": [
+      "HOA_DON",
+      "DONG_HOA_DON",
+      "GIU_TON",
+      "BIEN_DONG_KHO",
+      "GIAO_NHAN",
+      "THU_TIEN",
+      "THAO_TAC"
+    ]
+  },
+  {
+    "uc": "UC-20",
+    "fr": [
+      "FR-19",
+      "FR-24"
+    ],
+    "diagrams": [
+      "AD-02",
+      "SD-02"
+    ],
+    "entities": [
+      "HOA_DON",
+      "DONG_HOA_DON",
+      "DON_VI_PHAN_BO",
+      "THU_TIEN",
+      "SU_KIEN_TIEN"
+    ]
+  },
+  {
+    "uc": "UC-21",
+    "fr": [
+      "FR-20",
+      "FR-17",
+      "FR-38",
+      "FR-44"
+    ],
+    "diagrams": [
+      "AD-05",
+      "SD-05",
+      "ST-01",
+      "ST-04"
+    ],
+    "entities": [
+      "HOA_DON",
+      "GIU_TON",
+      "PHE_DUYET",
+      "NGHIA_VU_HOAN",
+      "THU_TIEN",
+      "GIAO_NHAN"
+    ]
+  },
+  {
+    "uc": "UC-22",
+    "fr": [
+      "FR-17",
+      "FR-16",
+      "FR-32",
+      "FR-20",
+      "FR-33",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-05",
+      "SD-05",
+      "ST-01",
+      "ST-04"
+    ],
+    "entities": [
+      "THU_TIEN",
+      "SU_KIEN_TIEN",
+      "SU_VIEC",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-23",
+    "fr": [
+      "FR-21",
+      "FR-23",
+      "FR-24",
+      "FR-12"
+    ],
+    "diagrams": [
+      "AD-03",
+      "SD-03",
+      "ST-02"
+    ],
+    "entities": [
+      "HO_SO",
+      "YEU_CAU",
+      "PHIEN_BAN_YC",
+      "HOA_DON",
+      "DONG_HOA_DON",
+      "DONG_TRA",
+      "KHACH_HANG"
+    ]
+  },
+  {
+    "uc": "UC-24",
+    "fr": [
+      "FR-22",
+      "FR-23",
+      "FR-36"
+    ],
+    "diagrams": [
+      "AD-03",
+      "SD-03",
+      "ST-02",
+      "ST-07"
+    ],
+    "entities": [
+      "KIEM_TRA_HANG",
+      "GIAO_NHAN",
+      "DONG_TRA",
+      "YEU_CAU"
+    ]
+  },
+  {
+    "uc": "UC-25",
+    "fr": [
+      "FR-25",
+      "FR-26"
+    ],
+    "diagrams": [
+      "AD-03",
+      "SD-03",
+      "ST-02"
+    ],
+    "entities": [
+      "DONG_THAY_THE",
+      "SAN_PHAM",
+      "TON_KHO",
+      "PHIEN_BAN_YC",
+      "GIA_PHIEN_BAN",
+      "GIAM_GIA_PB"
+    ]
+  },
+  {
+    "uc": "UC-26",
+    "fr": [
+      "FR-23",
+      "FR-24",
+      "FR-25",
+      "FR-26",
+      "FR-27",
+      "FR-29"
+    ],
+    "diagrams": [
+      "AD-03",
+      "SD-03",
+      "ST-02",
+      "ST-03"
+    ],
+    "entities": [
+      "YEU_CAU",
+      "PHIEN_BAN_YC",
+      "DONG_TRA",
+      "GIU_QUYEN_TRA",
+      "DONG_THAY_THE",
+      "GIU_TON",
+      "PHE_DUYET"
+    ]
+  },
+  {
+    "uc": "UC-27",
+    "fr": [
+      "FR-28",
+      "FR-23",
+      "FR-24",
+      "FR-25",
+      "FR-26",
+      "FR-27",
+      "FR-29",
+      "FR-30"
+    ],
+    "diagrams": [
+      "AD-03",
+      "SD-03",
+      "ST-02",
+      "ST-03"
+    ],
+    "entities": [
+      "YEU_CAU",
+      "PHIEN_BAN_YC",
+      "DONG_TRA",
+      "GIU_QUYEN_TRA",
+      "DONG_THAY_THE",
+      "GIU_TON",
+      "PHE_DUYET",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-28",
+    "fr": [
+      "FR-23",
+      "FR-24",
+      "FR-25",
+      "FR-26",
+      "FR-27",
+      "FR-28",
+      "FR-29"
+    ],
+    "diagrams": [
+      "AD-03",
+      "SD-03",
+      "ST-02",
+      "ST-03"
+    ],
+    "entities": [
+      "DONG_TRA",
+      "DON_VI_PHAN_BO",
+      "GIU_QUYEN_TRA",
+      "PHIEN_BAN_YC",
+      "DONG_THAY_THE"
+    ]
+  },
+  {
+    "uc": "UC-29",
+    "fr": [
+      "FR-31",
+      "FR-33",
+      "FR-17",
+      "FR-28",
+      "FR-38",
+      "FR-44"
+    ],
+    "diagrams": [
+      "AD-05",
+      "SD-05",
+      "ST-02",
+      "ST-04",
+      "ST-07"
+    ],
+    "entities": [
+      "YEU_CAU",
+      "PHIEN_BAN_YC",
+      "GIU_QUYEN_TRA",
+      "GIU_TON",
+      "THU_TIEN",
+      "PHE_DUYET",
+      "NGHIA_VU_HOAN",
+      "GIAO_NHAN"
+    ]
+  },
+  {
+    "uc": "UC-30",
+    "fr": [
+      "FR-32",
+      "FR-16",
+      "FR-17"
+    ],
+    "diagrams": [
+      "AD-04",
+      "SD-04",
+      "ST-02",
+      "ST-04"
+    ],
+    "entities": [
+      "PHIEN_BAN_YC",
+      "THU_TIEN",
+      "SU_KIEN_TIEN",
+      "SU_VIEC"
+    ]
+  },
+  {
+    "uc": "UC-31",
+    "fr": [
+      "FR-34",
+      "FR-38",
+      "FR-36",
+      "FR-44",
+      "FR-30"
+    ],
+    "diagrams": [
+      "AD-04",
+      "SD-04",
+      "ST-02",
+      "ST-05",
+      "ST-07"
+    ],
+    "entities": [
+      "YEU_CAU",
+      "PHIEN_BAN_YC",
+      "GIU_QUYEN_TRA",
+      "BIEN_DONG_KHO",
+      "NGHIA_VU_HOAN",
+      "GIAO_NHAN",
+      "THAO_TAC"
+    ]
+  },
+  {
+    "uc": "UC-32",
+    "fr": [
+      "FR-35",
+      "FR-34",
+      "FR-32",
+      "FR-38",
+      "FR-36",
+      "FR-44",
+      "FR-30"
+    ],
+    "diagrams": [
+      "AD-04",
+      "SD-04",
+      "ST-02",
+      "ST-05",
+      "ST-07"
+    ],
+    "entities": [
+      "YEU_CAU",
+      "PHIEN_BAN_YC",
+      "HOA_DON",
+      "DONG_HOA_DON",
+      "DON_VI_PHAN_BO",
+      "GIU_QUYEN_TRA",
+      "GIU_TON",
+      "BIEN_DONG_KHO",
+      "NGHIA_VU_HOAN",
+      "THAO_TAC"
+    ]
+  },
+  {
+    "uc": "UC-33",
+    "fr": [
+      "FR-34",
+      "FR-24",
+      "FR-22"
+    ],
+    "diagrams": [
+      "AD-04",
+      "SD-04"
+    ],
+    "entities": [
+      "KIEM_TRA_HANG",
+      "GIU_QUYEN_TRA",
+      "DONG_TRA",
+      "BIEN_DONG_KHO",
+      "TON_KHO"
+    ]
+  },
+  {
+    "uc": "UC-34",
+    "fr": [
+      "FR-36",
+      "FR-22",
+      "FR-31",
+      "FR-33",
+      "FR-44"
+    ],
+    "diagrams": [
+      "AD-02",
+      "AD-04",
+      "AD-05",
+      "AD-06",
+      "SD-02",
+      "SD-04",
+      "SD-05",
+      "SD-06",
+      "ST-01",
+      "ST-02",
+      "ST-05",
+      "ST-07"
+    ],
+    "entities": [
+      "GIAO_NHAN",
+      "SU_VIEC",
+      "NHAT_KY",
+      "HO_SO"
+    ]
+  },
+  {
+    "uc": "UC-35",
+    "fr": [
+      "FR-37",
+      "FR-36",
+      "FR-39"
+    ],
+    "diagrams": [
+      "AD-04",
+      "AD-06",
+      "AD-08",
+      "SD-04",
+      "SD-08",
+      "ST-07"
+    ],
+    "entities": [
+      "YEU_CAU",
+      "PHIEN_BAN_YC",
+      "GIAO_NHAN",
+      "NGHIA_VU_HOAN",
+      "SU_VIEC"
+    ]
+  },
+  {
+    "uc": "UC-36",
+    "fr": [
+      "FR-29",
+      "FR-30",
+      "FR-03",
+      "FR-04",
+      "FR-31"
+    ],
+    "diagrams": [
+      "AD-03",
+      "SD-03",
+      "ST-02",
+      "ST-03"
+    ],
+    "entities": [
+      "PHE_DUYET",
+      "PHIEN_BAN_YC",
+      "YEU_CAU",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-37",
+    "fr": [
+      "FR-20",
+      "FR-33",
+      "FR-38",
+      "FR-03",
+      "FR-04",
+      "FR-44"
+    ],
+    "diagrams": [
+      "AD-05",
+      "SD-05",
+      "ST-01",
+      "ST-02",
+      "ST-03",
+      "ST-05"
+    ],
+    "entities": [
+      "PHE_DUYET",
+      "HOA_DON",
+      "YEU_CAU",
+      "THU_TIEN",
+      "NGHIA_VU_HOAN",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-38",
+    "fr": [
+      "FR-39",
+      "FR-38",
+      "FR-44"
+    ],
+    "diagrams": [
+      "AD-06",
+      "SD-06",
+      "ST-05"
+    ],
+    "entities": [
+      "NGHIA_VU_HOAN",
+      "LAN_CHI",
+      "DOI_CHIEU_HOAN",
+      "SU_VIEC"
+    ]
+  },
+  {
+    "uc": "UC-39",
+    "fr": [
+      "FR-40",
+      "FR-38",
+      "FR-39"
+    ],
+    "diagrams": [
+      "AD-06",
+      "SD-06",
+      "ST-05",
+      "ST-06"
+    ],
+    "entities": [
+      "NGHIA_VU_HOAN",
+      "LAN_CHI",
+      "THAO_TAC",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-40",
+    "fr": [
+      "FR-41",
+      "FR-44",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-06",
+      "SD-06",
+      "ST-05",
+      "ST-06"
+    ],
+    "entities": [
+      "LAN_CHI",
+      "SU_KIEN_TIEN",
+      "DOI_CHIEU_HOAN",
+      "NGHIA_VU_HOAN",
+      "SU_VIEC"
+    ]
+  },
+  {
+    "uc": "UC-41",
+    "fr": [
+      "FR-42",
+      "FR-41",
+      "FR-44",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-06",
+      "SD-06",
+      "ST-05",
+      "ST-06"
+    ],
+    "entities": [
+      "LAN_CHI",
+      "SU_KIEN_TIEN",
+      "DOI_CHIEU_HOAN",
+      "NGHIA_VU_HOAN",
+      "SU_VIEC"
+    ]
+  },
+  {
+    "uc": "UC-42",
+    "fr": [
+      "FR-43",
+      "FR-44",
+      "FR-46",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-06",
+      "SD-06",
+      "ST-05",
+      "ST-06"
+    ],
+    "entities": [
+      "NGHIA_VU_HOAN",
+      "SU_KIEN_TIEN",
+      "DOI_CHIEU_HOAN",
+      "LAN_CHI",
+      "SU_VIEC",
+      "NHAT_KY"
+    ]
+  },
+  {
+    "uc": "UC-43",
+    "fr": [
+      "FR-45"
+    ],
+    "diagrams": [
+      "AD-08",
+      "SD-08"
+    ],
+    "entities": [
+      "HOA_DON",
+      "YEU_CAU",
+      "PHIEN_BAN_YC"
+    ]
+  },
+  {
+    "uc": "UC-44",
+    "fr": [
+      "FR-46",
+      "FR-43",
+      "FR-44"
+    ],
+    "diagrams": [
+      "AD-08",
+      "SD-08",
+      "ST-05"
+    ],
+    "entities": [
+      "SU_KIEN_TIEN",
+      "NGHIA_VU_HOAN",
+      "DOI_CHIEU_HOAN",
+      "LAN_CHI",
+      "THU_TIEN"
+    ]
+  },
+  {
+    "uc": "UC-45",
+    "fr": [
+      "FR-47",
+      "FR-08",
+      "FR-37"
+    ],
+    "diagrams": [
+      "AD-08",
+      "SD-08"
+    ],
+    "entities": [
+      "TON_KHO",
+      "BIEN_DONG_KHO",
+      "GIU_TON",
+      "YEU_CAU",
+      "GIAO_NHAN",
+      "SU_VIEC"
+    ]
+  },
+  {
+    "uc": "UC-46",
+    "fr": [
+      "FR-48",
+      "FR-17",
+      "FR-42",
+      "FR-43",
+      "FR-10",
+      "FR-11",
+      "FR-04"
+    ],
+    "diagrams": [
+      "AD-08",
+      "SD-08",
+      "ST-08"
+    ],
+    "entities": [
+      "CA_LAM",
+      "PHAN_CONG_CA",
+      "SU_VIEC",
+      "NHAT_KY",
+      "THU_TIEN",
+      "LAN_CHI",
+      "GIAO_NHAN",
+      "DIEU_CHINH_KHO"
+    ]
+  }
+]

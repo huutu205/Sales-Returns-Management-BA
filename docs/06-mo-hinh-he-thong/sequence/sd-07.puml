@@ -1,0 +1,34 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+SD-07 — Đề nghị, duyệt và thực hiện điều chỉnh tồn
+end title
+actor "Kho" as KHO
+boundary "Giao diện" as UI
+control "Kho & duyệt" as HT
+database "Dữ liệu logic" as DB
+actor "Quản lý" as QL
+KHO -> UI : Lập phiếu điều chỉnh, lý do
+UI -> HT : Kiểm dữ liệu và gửi
+HT -> DB : Lưu phiên bản chờ duyệt
+QL -> UI : Duyệt / từ chối
+UI -> HT : Kiểm người duyệt độc lập
+HT -> DB : Lưu quyết định
+alt Duyệt hợp lệ
+KHO -> UI : Xác nhận thực hiện
+UI -> HT : Kiểm phiên bản và số dư
+HT -> DB : Khóa SKU, kiểm B−R và U
+alt Số dư hợp lệ
+HT -> DB : TX: ghi sổ, cập nhật tồn, audit
+HT --> UI : Đã thực hiện
+else Không đủ
+HT --> UI : Chặn, rà soát/duyệt lại
+end
+else Từ chối / thiếu căn cứ
+HT --> UI : Không đổi số dư
+end
+@enduml

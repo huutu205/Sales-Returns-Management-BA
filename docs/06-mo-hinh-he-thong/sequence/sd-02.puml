@@ -1,0 +1,39 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+SD-02 — Chốt hóa đơn, xác minh thu và hoàn tất
+end title
+actor "Thu ngân" as TN
+boundary "Giao diện" as UI
+control "Bán hàng" as HT
+database "Dữ liệu logic" as DB
+actor "Kho" as KHO
+TN -> UI : Nhập nháp và phương thức
+UI -> HT : Tính giá / chốt
+HT -> DB : Khóa nguồn và SKU, kiểm khả dụng
+alt Thiếu tồn / xung đột
+HT --> UI : Chưa chốt, không ghi giữ
+else Đủ tồn
+HT -> DB : TX: giữ R, khóa phân bổ
+HT --> UI : Chờ thanh toán
+TN -> UI : Ghi thực thu hoặc 0
+UI -> HT : Kiểm chứng từ và số tiền
+alt Thu đúng / 0
+HT -> DB : Ghi xác minh (nếu thực thu)
+TN -> UI : Xác nhận hoàn tất
+UI -> HT : Hoàn tất cùng ID
+HT -> DB : TX: kiểm lại, xuất B, bỏ R, ghi doanh số
+HT --> UI : Hóa đơn hoàn tất
+KHO -> UI : Xác nhận giao thực tế
+UI -> HT : Lưu bàn giao
+HT -> DB : Ghi sự kiện bàn giao
+else Chưa rõ / lệch
+HT -> DB : Lưu sự việc thu
+HT --> UI : Chờ đối soát SD-05
+end
+end
+@enduml

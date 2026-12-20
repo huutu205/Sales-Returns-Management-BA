@@ -1,0 +1,42 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+SD-06 — Chuẩn bị, xác minh và đối soát chi
+end title
+actor "Kế toán" as KT
+boundary "Giao diện" as UI
+control "Hoàn tiền" as HT
+database "Dữ liệu logic" as DB
+actor "Quản lý" as QL
+KT -> UI : Chọn nghĩa vụ và số chi
+UI -> HT : Kiểm nguồn/bàn giao/phương thức
+HT -> DB : Khóa nghĩa vụ, kiểm N−P−H và lần mở
+alt Không hợp lệ / đang khóa
+HT --> UI : Chặn tạo lần mới
+else Đủ điều kiện
+HT -> DB : TX: giữ H, tạo tham chiếu duy nhất
+HT --> UI : Tham chiếu lần chi
+note over KT, QL : KT chi ngoài hệ thống, không có kết nối ngân hàng.
+KT -> UI : Ghi thực chi và bằng chứng
+UI -> HT : Xác minh đúng lần chi
+alt Chi đúng
+HT -> DB : TX: ghi thực chi, P tăng một lần, H giảm
+HT -> DB : Đóng N nếu sạch, nguồn nếu đủ bàn giao
+HT --> UI : Kết quả hoàn
+else Chắc chắn chưa chi
+HT -> DB : Thất bại, giải H
+HT --> UI : Có thể tạo ID mới
+else Chưa rõ / lệch
+HT -> DB : Giữ H, mở sự việc, ghi thực chi lệch nếu có
+HT --> UI : Chờ đối soát, khóa lần mới
+KT -> UI : Bổ sung bằng chứng
+QL -> UI : Phối hợp ghi hướng xử lý lệch
+UI -> HT : Đối chiếu có căn cứ
+HT -> DB : Cập nhật kết quả hợp lệ hoặc giữ khóa
+end
+end
+@enduml

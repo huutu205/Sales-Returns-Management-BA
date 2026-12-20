@@ -1,0 +1,2948 @@
+{
+  "activities": [
+    {
+      "id": "AD-01",
+      "title": "Xác thực và kiểm quyền phiên",
+      "uc": [
+        "UC-01",
+        "UC-02"
+      ],
+      "flow": [
+        {
+          "action": "Nhập thông tin đăng nhập",
+          "role": "Nhân viên"
+        },
+        {
+          "action": "Kiểm tra tài khoản hoạt động, mật khẩu, giới hạn thử sai",
+          "role": "Hệ thống"
+        },
+        {
+          "decision": "Xác thực hợp lệ?",
+          "yes": [
+            {
+              "action": "Cấp phiên theo danh tính và quyền",
+              "role": "Hệ thống"
+            },
+            {
+              "action": "Gửi thao tác trong phạm vi được giao",
+              "role": "Nhân viên"
+            },
+            {
+              "action": "Kiểm phiên, quyền và phạm vi đối tượng",
+              "role": "Hệ thống"
+            },
+            {
+              "decision": "Được phép?",
+              "yes": [
+                {
+                  "action": "Xử lý thao tác và ghi nhật ký nhạy cảm",
+                  "role": "Hệ thống"
+                },
+                {
+                  "action": "Đăng xuất khi kết thúc",
+                  "role": "Nhân viên"
+                },
+                {
+                  "action": "Thu hồi phiên",
+                  "role": "Hệ thống"
+                },
+                {
+                  "end": "Kết thúc phiên minh họa"
+                }
+              ],
+              "no": [
+                {
+                  "action": "Chặn, không lộ dữ liệu ngoài quyền",
+                  "role": "Hệ thống"
+                },
+                {
+                  "end": "Tiếp tục phiên hợp lệ hoặc đăng nhập lại"
+                }
+              ]
+            }
+          ],
+          "no": [
+            {
+              "action": "Từ chối; hạn chế thử sai khi cần",
+              "role": "Hệ thống"
+            },
+            {
+              "end": "Không có phiên"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AD-02",
+      "title": "Chốt, thu và hoàn tất bán",
+      "uc": [
+        "UC-16",
+        "UC-17",
+        "UC-18",
+        "UC-19",
+        "UC-20",
+        "UC-34"
+      ],
+      "flow": [
+        {
+          "action": "Lập nháp; chọn SKU, lượng, phương thức",
+          "role": "Thu ngân"
+        },
+        {
+          "action": "Tính giá và phân bổ; kiểm tồn khả dụng",
+          "role": "Hệ thống"
+        },
+        {
+          "decision": "Chốt và giữ đủ tồn?",
+          "yes": [
+            {
+              "action": "Khóa giá, giữ R nguyên tử",
+              "role": "Hệ thống"
+            },
+            {
+              "action": "Ghi thực thu ròng và chứng từ; nếu 0 thì không thu",
+              "role": "Thu ngân"
+            },
+            {
+              "decision": "Thu đúng đã xác minh hoặc 0?",
+              "yes": [
+                {
+                  "action": "Xác nhận hoàn tất",
+                  "role": "Thu ngân"
+                },
+                {
+                  "action": "Tái kiểm quyền, giá, giữ R và khoản thu",
+                  "role": "Hệ thống"
+                },
+                {
+                  "decision": "Đủ điều kiện ghi?",
+                  "yes": [
+                    {
+                      "action": "Nguyên tử: xuất B, bỏ R, hóa đơn hoàn tất, doanh số một lần",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "action": "Xác nhận giao hàng thực tế",
+                      "role": "Kho"
+                    },
+                    {
+                      "action": "Thông báo trạng thái tại quầy",
+                      "role": "Thu ngân"
+                    },
+                    {
+                      "end": "Hóa đơn hoàn tất; bàn giao theo thực tế"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "action": "Không ghi một phần; chuyển xử lý",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Hồ sơ còn mở"
+                    }
+                  ]
+                }
+              ],
+              "no": [
+                {
+                  "action": "Ghi chờ đối soát thu hoặc chưa thu, không thu lại mù",
+                  "role": "Hệ thống"
+                },
+                {
+                  "end": "Chuyển AD-05"
+                }
+              ]
+            }
+          ],
+          "no": [
+            {
+              "action": "Không giữ dở dang; yêu cầu sửa hoặc dừng",
+              "role": "Hệ thống"
+            },
+            {
+              "end": "Chưa chốt"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AD-03",
+      "title": "Tiếp nhận, gửi, sửa và duyệt đổi/trả",
+      "uc": [
+        "UC-23",
+        "UC-24",
+        "UC-25",
+        "UC-26",
+        "UC-27",
+        "UC-28",
+        "UC-36"
+      ],
+      "flow": [
+        {
+          "action": "Tra hóa đơn hoàn tất, dòng SKU, lý do và thời điểm giao hàng",
+          "role": "Đổi trả"
+        },
+        {
+          "action": "Kiểm SKU, tình trạng, lượng; ghi Q và phân loại dự kiến",
+          "role": "Kho"
+        },
+        {
+          "action": "Chọn trả hoặc đổi; nếu đổi chọn SKU thay thế",
+          "role": "Đổi trả"
+        },
+        {
+          "action": "Nếu sửa: chưa thu T và không thu chưa rõ; kiểm cứng, D+7, C/S/K/T/F và X",
+          "role": "Hệ thống"
+        },
+        {
+          "decision": "Nguồn, lượng, điều kiện cứng và giữ chỗ hợp lệ?",
+          "yes": [
+            {
+              "action": "Giữ hoặc thay đồng bộ vị trí quyền trả, F và SKU; lưu phiên bản, vô hiệu duyệt cũ nếu sửa",
+              "role": "Hệ thống"
+            },
+            {
+              "decision": "Ngoại lệ hoặc F > 0 và X > 2 triệu?",
+              "yes": [
+                {
+                  "action": "Chuyển chờ duyệt, đánh giá lại các hồ sơ F > 0 mở",
+                  "role": "Hệ thống"
+                },
+                {
+                  "action": "Xem căn cứ, phiên bản; duyệt độc lập hoặc từ chối",
+                  "role": "Quản lý"
+                },
+                {
+                  "decision": "Duyệt hợp lệ?",
+                  "yes": [
+                    {
+                      "action": "Ghi quyết định đúng phiên bản; đủ điều kiện",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Đủ điều kiện; tái kiểm khi thực hiện"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "action": "Thiếu duyệt thì chờ; nếu từ chối ghi lý do",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Chờ duyệt hoặc AD-05 từ chối"
+                    }
+                  ]
+                }
+              ],
+              "no": [
+                {
+                  "action": "Đủ điều kiện xử lý thông thường",
+                  "role": "Hệ thống"
+                },
+                {
+                  "end": "Sẵn sàng AD-04"
+                }
+              ]
+            }
+          ],
+          "no": [
+            {
+              "action": "Chặn gửi; không giữ dở dang; bổ sung/từ chối",
+              "role": "Hệ thống"
+            },
+            {
+              "end": "Chưa gửi hoặc xử lý trả Q"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AD-04",
+      "title": "Chấp nhận trả hoặc đổi và bàn giao",
+      "uc": [
+        "UC-30",
+        "UC-31",
+        "UC-32",
+        "UC-33",
+        "UC-34",
+        "UC-35"
+      ],
+      "flow": [
+        {
+          "action": "Mở phiên bản đủ điều kiện, xác nhận phương án",
+          "role": "Đổi trả"
+        },
+        {
+          "action": "Tái kiểm cứng, duyệt/X, Q và giữ chỗ",
+          "role": "Hệ thống"
+        },
+        {
+          "decision": "Còn hợp lệ?",
+          "yes": [
+            {
+              "decision": "Đổi và T > 0?",
+              "yes": [
+                {
+                  "action": "Ghi khoản thu thêm theo phương thức gốc",
+                  "role": "Thu ngân"
+                },
+                {
+                  "decision": "T đúng đã xác minh?",
+                  "yes": [
+                    {
+                      "action": "Khóa nội dung đã thu",
+                      "role": "Hệ thống"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "action": "Chưa chấp nhận; chờ đối soát",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Chuyển AD-05"
+                    }
+                  ]
+                }
+              ],
+              "no": [
+                {
+                  "action": "Không thu thêm",
+                  "role": "Hệ thống"
+                }
+              ]
+            },
+            {
+              "action": "Xác nhận thực hiện đúng phiên bản",
+              "role": "Đổi trả"
+            },
+            {
+              "action": "Tái kiểm đúng phiên bản, quyền, T và các giữ chỗ tại lúc ghi",
+              "role": "Hệ thống"
+            },
+            {
+              "decision": "Điều kiện lúc ghi còn hợp lệ?",
+              "yes": [
+                {
+                  "action": "Tái kiểm lúc ghi; tiêu thụ vị trí, Q sang B/U, ghi C; nếu đổi xuất SKU và hóa đơn mới; nếu F > 0 tạo N cùng giao dịch",
+                  "role": "Hệ thống"
+                },
+                {
+                  "action": "Xác nhận giao/nhận vật lý cần thiết",
+                  "role": "Kho"
+                },
+                {
+                  "action": "Đánh giá điều kiện đóng nguồn theo tiền và hàng",
+                  "role": "Hệ thống"
+                },
+                {
+                  "decision": "F > 0?",
+                  "yes": [
+                    {
+                      "end": "Đã chấp nhận; chuyển AD-06 khi đủ bàn giao"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "end": "Hoàn tất khi bàn giao đủ; nếu chưa vẫn chờ"
+                    }
+                  ]
+                }
+              ],
+              "no": [
+                {
+                  "action": "Không ghi phần nào; giữ hồ sơ đúng và chuyển đánh giá lại/đối soát",
+                  "role": "Hệ thống"
+                },
+                {
+                  "end": "Chưa chấp nhận"
+                }
+              ]
+            }
+          ],
+          "no": [
+            {
+              "action": "Không ghi; yêu cầu đánh giá lại hoặc xử lý hủy",
+              "role": "Hệ thống"
+            },
+            {
+              "end": "Chưa chấp nhận"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AD-05",
+      "title": "Đối soát thu và hủy trước thực hiện",
+      "uc": [
+        "UC-21",
+        "UC-22",
+        "UC-29",
+        "UC-34",
+        "UC-37"
+      ],
+      "flow": [
+        {
+          "action": "Mở nguồn chưa hoàn tất/chấp nhận, ghi ý định xử lý",
+          "role": "Thu ngân / Đổi trả"
+        },
+        {
+          "action": "Đối chiếu chứng từ và thực thu",
+          "role": "Kế toán"
+        },
+        {
+          "decision": "Đã xác minh khoản thu?",
+          "yes": [
+            {
+              "decision": "Tiếp tục hợp lệ và khách đồng ý?",
+              "yes": [
+                {
+                  "action": "Thu đúng dùng chứng từ cũ; chưa thu mới cho thu",
+                  "role": "Hệ thống"
+                },
+                {
+                  "end": "Quay AD-02 hoặc AD-04 cùng nguồn"
+                }
+              ],
+              "no": [
+                {
+                  "action": "Ghi không tiếp tục, giải phóng giữ chỗ/quyền trả",
+                  "role": "Hệ thống"
+                },
+                {
+                  "action": "Trả Q nếu có; ghi bàn giao thực tế",
+                  "role": "Kho"
+                },
+                {
+                  "decision": "Có thực thu?",
+                  "yes": [
+                    {
+                      "action": "Duyệt độc lập hoàn toàn bộ thực thu; lưu căn cứ",
+                      "role": "Quản lý"
+                    },
+                    {
+                      "decision": "Duyệt hợp lệ?",
+                      "yes": [
+                        {
+                          "action": "Tạo nghĩa vụ N một lần; không ghi doanh số/C",
+                          "role": "Hệ thống"
+                        },
+                        {
+                          "end": "Chờ hoàn do hủy; AD-06"
+                        }
+                      ],
+                      "no": [
+                        {
+                          "end": "Chờ duyệt/đối soát; không bán lại từ giữ cũ"
+                        }
+                      ]
+                    }
+                  ],
+                  "no": [
+                    {
+                      "action": "Đóng hủy/từ chối khi bàn giao đủ; không tạo N",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Đã hủy/từ chối hoặc chờ bàn giao"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "no": [
+            {
+              "action": "Khóa thu lại, giữ hồ sơ và tài nguyên",
+              "role": "Hệ thống"
+            },
+            {
+              "end": "Chờ đối soát"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AD-06",
+      "title": "Hoàn từng phần và đối soát lần chi",
+      "uc": [
+        "UC-38",
+        "UC-39",
+        "UC-40",
+        "UC-41",
+        "UC-42",
+        "UC-34",
+        "UC-35"
+      ],
+      "flow": [
+        {
+          "action": "Tra nghĩa vụ N/P/H, chứng từ và nguồn",
+          "role": "Kế toán"
+        },
+        {
+          "decision": "Đủ bàn giao, không lần chưa rõ/sai lệch, số chi hợp lệ?",
+          "yes": [
+            {
+              "action": "Tạo ID lần chi, giữ H nguyên tử; chưa tăng P",
+              "role": "Hệ thống"
+            },
+            {
+              "action": "Thực chi ngoài hệ thống; cập nhật bằng chứng",
+              "role": "Kế toán"
+            },
+            {
+              "decision": "Chi đúng được xác minh?",
+              "yes": [
+                {
+                  "action": "Ghi thực chi, tăng P đúng một lần, giải H",
+                  "role": "Hệ thống"
+                },
+                {
+                  "decision": "P = N, H = 0 và hết sai lệch?",
+                  "yes": [
+                    {
+                      "action": "Đóng nghĩa vụ; nguồn chỉ đóng nếu bàn giao đủ",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Nghĩa vụ hoàn tất"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "end": "Hoàn một phần; lần mới chỉ khi đủ điều kiện"
+                    }
+                  ]
+                }
+              ],
+              "no": [
+                {
+                  "decision": "Chắc chắn chưa chi?",
+                  "yes": [
+                    {
+                      "action": "Ghi thất bại, giải H",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Có thể thử mới bằng ID khác"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "action": "Đối soát; nếu chi lệch ghi riêng thực tế và chuyển QL",
+                      "role": "Kế toán"
+                    },
+                    {
+                      "action": "Giữ khóa đến căn cứ xử lý; không cộng P tùy ý",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Chờ đối soát/sai lệch"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "no": [
+            {
+              "action": "Chặn tạo lần mới; hiển thị lý do",
+              "role": "Hệ thống"
+            },
+            {
+              "end": "Nghĩa vụ còn mở"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AD-07",
+      "title": "Nhập tồn và điều chỉnh có duyệt",
+      "uc": [
+        "UC-09",
+        "UC-10",
+        "UC-11",
+        "UC-12",
+        "UC-13"
+      ],
+      "flow": [
+        {
+          "action": "Tra tồn B/R/U, khả dụng; xác định nghiệp vụ",
+          "role": "Kho"
+        },
+        {
+          "decision": "Nhập tồn?",
+          "yes": [
+            {
+              "action": "Nhập SKU, lượng, nhóm, căn cứ",
+              "role": "Kho"
+            },
+            {
+              "action": "Kiểm dữ liệu; ghi nhập một lần nếu hợp lệ",
+              "role": "Hệ thống"
+            },
+            {
+              "end": "Tồn cập nhật hoặc báo lỗi"
+            }
+          ],
+          "no": [
+            {
+              "action": "Tạo phiếu điều chỉnh với lý do, phiên bản",
+              "role": "Kho"
+            },
+            {
+              "action": "Duyệt/từ chối độc lập",
+              "role": "Quản lý"
+            },
+            {
+              "decision": "Duyệt còn hiệu lực?",
+              "yes": [
+                {
+                  "action": "Xác nhận thực hiện đúng phiếu",
+                  "role": "Kho"
+                },
+                {
+                  "action": "Kiểm số dư lúc ghi: 0 ≤ R ≤ B, U ≥ 0",
+                  "role": "Hệ thống"
+                },
+                {
+                  "decision": "Số dư hợp lệ?",
+                  "yes": [
+                    {
+                      "action": "Ghi biến động và nhật ký một lần",
+                      "role": "Hệ thống"
+                    },
+                    {
+                      "end": "Đã thực hiện"
+                    }
+                  ],
+                  "no": [
+                    {
+                      "end": "Chờ rà soát/duyệt lại; không ghi"
+                    }
+                  ]
+                }
+              ],
+              "no": [
+                {
+                  "end": "Chờ hoặc từ chối; không đổi tồn"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "AD-08",
+      "title": "Báo cáo và đối soát cuối ca",
+      "uc": [
+        "UC-43",
+        "UC-44",
+        "UC-45",
+        "UC-46",
+        "UC-05",
+        "UC-35"
+      ],
+      "flow": [
+        {
+          "action": "Chọn kỳ/ca và phạm vi công việc",
+          "role": "Nhân viên"
+        },
+        {
+          "action": "Kiểm quyền; tổng doanh số hoàn tất, C chấp nhận, tiền thực đã xác minh, N/P, tồn và yêu cầu mở theo quyền",
+          "role": "Hệ thống"
+        },
+        {
+          "action": "Đối chiếu nguồn và trạng thái, rà soát chênh lệch",
+          "role": "Nhân viên"
+        },
+        {
+          "decision": "Còn sự việc mở?",
+          "yes": [
+            {
+              "action": "Ghi ID nguồn, căn cứ, người phụ trách và bàn giao",
+              "role": "Nhân viên"
+            },
+            {
+              "action": "Lưu sự việc; chuyển đúng luồng thu/chi/kho, không tự xóa giữ chỗ",
+              "role": "Hệ thống"
+            },
+            {
+              "end": "Bàn giao việc mở"
+            }
+          ],
+          "no": [
+            {
+              "end": "Kết thúc rà soát ca"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sequences": [
+    {
+      "id": "SD-01",
+      "title": "Đăng nhập, kiểm quyền và đăng xuất",
+      "uc": [
+        "UC-01",
+        "UC-02"
+      ],
+      "participants": [
+        {
+          "id": "NV",
+          "label": "Nhân viên",
+          "kind": "actor"
+        },
+        {
+          "id": "UI",
+          "label": "Giao diện",
+          "kind": "boundary"
+        },
+        {
+          "id": "HT",
+          "label": "Xác thực & quyền",
+          "kind": "control"
+        },
+        {
+          "id": "DB",
+          "label": "Dữ liệu logic",
+          "kind": "database"
+        }
+      ],
+      "items": [
+        {
+          "kind": "message",
+          "source": "NV",
+          "target": "UI",
+          "label": "Nhập thông tin",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Xác thực",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Đọc tài khoản, quyền và hạn chế",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "DB",
+          "target": "HT",
+          "label": "Trạng thái/tóm tắt quyền",
+          "style": "return"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Hợp lệ",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Tạo phiên, ghi audit",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Phiên và menu theo quyền",
+                  "style": "return"
+                },
+                {
+                  "kind": "message",
+                  "source": "NV",
+                  "target": "UI",
+                  "label": "Yêu cầu thao tác",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "UI",
+                  "target": "HT",
+                  "label": "Kiểm phiên, quyền, đối tượng",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Đọc quyền hiện hành",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Cho phép hoặc từ chối",
+                  "style": "return"
+                },
+                {
+                  "kind": "message",
+                  "source": "NV",
+                  "target": "UI",
+                  "label": "Đăng xuất",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "UI",
+                  "target": "HT",
+                  "label": "Thu hồi phiên",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Ghi thu hồi",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Về đăng nhập",
+                  "style": "return"
+                }
+              ]
+            },
+            {
+              "guard": "Sai / khóa",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Không cấp phiên; thông báo",
+                  "style": "return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SD-02",
+      "title": "Chốt hóa đơn, xác minh thu và hoàn tất",
+      "uc": [
+        "UC-16",
+        "UC-17",
+        "UC-18",
+        "UC-19",
+        "UC-20",
+        "UC-34"
+      ],
+      "participants": [
+        {
+          "id": "TN",
+          "label": "Thu ngân",
+          "kind": "actor"
+        },
+        {
+          "id": "UI",
+          "label": "Giao diện",
+          "kind": "boundary"
+        },
+        {
+          "id": "HT",
+          "label": "Bán hàng",
+          "kind": "control"
+        },
+        {
+          "id": "DB",
+          "label": "Dữ liệu logic",
+          "kind": "database"
+        },
+        {
+          "id": "KHO",
+          "label": "Kho",
+          "kind": "actor"
+        }
+      ],
+      "items": [
+        {
+          "kind": "message",
+          "source": "TN",
+          "target": "UI",
+          "label": "Nhập nháp và phương thức",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Tính giá / chốt",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Khóa nguồn và SKU; kiểm khả dụng",
+          "style": "call"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Thiếu tồn / xung đột",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Chưa chốt; không ghi giữ",
+                  "style": "return"
+                }
+              ]
+            },
+            {
+              "guard": "Đủ tồn",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "TX: giữ R, khóa phân bổ",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Chờ thanh toán",
+                  "style": "return"
+                },
+                {
+                  "kind": "message",
+                  "source": "TN",
+                  "target": "UI",
+                  "label": "Ghi thực thu hoặc 0",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "UI",
+                  "target": "HT",
+                  "label": "Kiểm chứng từ và số tiền",
+                  "style": "call"
+                },
+                {
+                  "kind": "alt",
+                  "branches": [
+                    {
+                      "guard": "Thu đúng / 0",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Ghi xác minh (nếu thực thu)",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "TN",
+                          "target": "UI",
+                          "label": "Xác nhận hoàn tất",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "UI",
+                          "target": "HT",
+                          "label": "Hoàn tất cùng ID",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "TX: kiểm lại; xuất B, bỏ R, ghi doanh số",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Hóa đơn hoàn tất",
+                          "style": "return"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "KHO",
+                          "target": "UI",
+                          "label": "Xác nhận giao thực tế",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "UI",
+                          "target": "HT",
+                          "label": "Lưu bàn giao",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Ghi sự kiện bàn giao",
+                          "style": "call"
+                        }
+                      ]
+                    },
+                    {
+                      "guard": "Chưa rõ / lệch",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Lưu sự việc thu",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Chờ đối soát SD-05",
+                          "style": "return"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SD-03",
+      "title": "Gửi hoặc sửa yêu cầu, đánh giá phê duyệt",
+      "uc": [
+        "UC-23",
+        "UC-24",
+        "UC-25",
+        "UC-26",
+        "UC-27",
+        "UC-28",
+        "UC-36"
+      ],
+      "participants": [
+        {
+          "id": "DT",
+          "label": "Đổi trả",
+          "kind": "actor"
+        },
+        {
+          "id": "KHO",
+          "label": "Kho",
+          "kind": "actor"
+        },
+        {
+          "id": "UI",
+          "label": "Giao diện",
+          "kind": "boundary"
+        },
+        {
+          "id": "HT",
+          "label": "Đổi/trả",
+          "kind": "control"
+        },
+        {
+          "id": "DB",
+          "label": "Dữ liệu logic",
+          "kind": "database"
+        },
+        {
+          "id": "QL",
+          "label": "Quản lý",
+          "kind": "actor"
+        }
+      ],
+      "items": [
+        {
+          "kind": "message",
+          "source": "DT",
+          "target": "UI",
+          "label": "Tra hóa đơn, lập nháp",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Kiểm nguồn",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Đọc hóa đơn & vị trí gốc",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "KHO",
+          "target": "UI",
+          "label": "Kiểm hàng, nhận Q",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Ghi kiểm tra / bàn giao",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Lưu Q riêng",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "DT",
+          "target": "UI",
+          "label": "Gửi / sửa, xác nhận phương án",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Tính C/S/K/T/F, kiểm chính sách",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Khóa nguồn, vị trí và SKU; kiểm X",
+          "style": "call"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Không đủ điều kiện cứng / giữ",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Không ghi một phần; bổ sung",
+                  "style": "return"
+                }
+              ]
+            },
+            {
+              "guard": "Đủ điều kiện",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "TX: giữ/thay phiên bản; vô hiệu duyệt cũ",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Trạng thái và F/X",
+                  "style": "return"
+                },
+                {
+                  "kind": "alt",
+                  "branches": [
+                    {
+                      "guard": "Ngoại lệ hoặc F > 0, X > 2 triệu",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "QL",
+                          "target": "UI",
+                          "label": "Duyệt/từ chối kèm lý do",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "UI",
+                          "target": "HT",
+                          "label": "Kiểm độc lập và phiên bản",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Lưu quyết định nếu hợp lệ",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Duyệt, từ chối hoặc chờ",
+                          "style": "return"
+                        }
+                      ]
+                    },
+                    {
+                      "guard": "Thông thường",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Đủ điều kiện thực hiện",
+                          "style": "return"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SD-04",
+      "title": "Chấp nhận trả/đổi nguyên tử, bàn giao",
+      "uc": [
+        "UC-30",
+        "UC-31",
+        "UC-32",
+        "UC-33",
+        "UC-34",
+        "UC-35"
+      ],
+      "participants": [
+        {
+          "id": "DT",
+          "label": "Đổi trả",
+          "kind": "actor"
+        },
+        {
+          "id": "TN",
+          "label": "Thu ngân",
+          "kind": "actor"
+        },
+        {
+          "id": "UI",
+          "label": "Giao diện",
+          "kind": "boundary"
+        },
+        {
+          "id": "HT",
+          "label": "Đổi/trả",
+          "kind": "control"
+        },
+        {
+          "id": "DB",
+          "label": "Dữ liệu logic",
+          "kind": "database"
+        },
+        {
+          "id": "KHO",
+          "label": "Kho",
+          "kind": "actor"
+        }
+      ],
+      "items": [
+        {
+          "kind": "message",
+          "source": "DT",
+          "target": "UI",
+          "label": "Mở phiên bản đủ điều kiện",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Tái kiểm X, duyệt, Q, giữ",
+          "style": "call"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Đổi T > 0",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "TN",
+                  "target": "UI",
+                  "label": "Ghi thu theo phương thức gốc",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "UI",
+                  "target": "HT",
+                  "label": "Kiểm T; khóa nếu đã thu",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Ghi kết quả thu đúng/chưa rõ",
+                  "style": "call"
+                }
+              ]
+            },
+            {
+              "guard": "T = 0",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Không cần thu",
+                  "style": "return"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "message",
+          "source": "DT",
+          "target": "UI",
+          "label": "Xác nhận chấp nhận",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Ghi nhận cùng ID",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Khóa và kiểm toàn bộ điều kiện lúc ghi",
+          "style": "call"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Tất cả hợp lệ",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "TX: tiêu thụ vị trí; Q sang B/U; ghi C",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Nếu đổi: xuất SKU, hóa đơn mới S=K+T",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Nếu F > 0: tạo N duy nhất",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Commit toàn bộ hoặc rollback",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Đã chấp nhận, trạng thái chờ",
+                  "style": "return"
+                },
+                {
+                  "kind": "message",
+                  "source": "KHO",
+                  "target": "UI",
+                  "label": "Xác nhận bàn giao thực tế",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "UI",
+                  "target": "HT",
+                  "label": "Lưu bàn giao, đánh giá đóng",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Ghi bàn giao/đóng nếu đủ",
+                  "style": "call"
+                }
+              ]
+            },
+            {
+              "guard": "Thiếu duyệt / T sai / tranh chấp",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Rollback ghi nhận; giữ hồ sơ đúng",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Chưa chấp nhận, lý do",
+                  "style": "return"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "note",
+          "text": "K không phải tiền thu mới. Tiền hoàn thất bại không đảo kho."
+        }
+      ]
+    },
+    {
+      "id": "SD-05",
+      "title": "Đối soát thu và hủy có kiểm soát",
+      "uc": [
+        "UC-21",
+        "UC-22",
+        "UC-29",
+        "UC-34",
+        "UC-37"
+      ],
+      "participants": [
+        {
+          "id": "NV",
+          "label": "TN / Đổi trả",
+          "kind": "actor"
+        },
+        {
+          "id": "KT",
+          "label": "Kế toán",
+          "kind": "actor"
+        },
+        {
+          "id": "QL",
+          "label": "Quản lý",
+          "kind": "actor"
+        },
+        {
+          "id": "UI",
+          "label": "Giao diện",
+          "kind": "boundary"
+        },
+        {
+          "id": "HT",
+          "label": "Đối soát nguồn",
+          "kind": "control"
+        },
+        {
+          "id": "DB",
+          "label": "Dữ liệu logic",
+          "kind": "database"
+        }
+      ],
+      "items": [
+        {
+          "kind": "message",
+          "source": "NV",
+          "target": "UI",
+          "label": "Ghi nguồn và ý định xử lý",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "KT",
+          "target": "UI",
+          "label": "Bổ sung chứng từ xác minh",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Đối soát số thực thu",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Lưu kết quả và căn cứ",
+          "style": "call"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Thu chưa rõ",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Giữ khóa; chờ đối soát",
+                  "style": "return"
+                }
+              ]
+            },
+            {
+              "guard": "Đã rõ, tiếp tục hợp lệ",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Quay cùng nguồn; không thu trùng",
+                  "style": "return"
+                }
+              ]
+            },
+            {
+              "guard": "Không tiếp tục",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Giải giữ tồn / quyền trả đúng nguồn",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Yêu cầu trả Q nếu có",
+                  "style": "return"
+                },
+                {
+                  "kind": "alt",
+                  "branches": [
+                    {
+                      "guard": "Không thực thu",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Đóng hủy khi bàn giao đủ",
+                          "style": "call"
+                        }
+                      ]
+                    },
+                    {
+                      "guard": "Có thực thu",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "QL",
+                          "target": "UI",
+                          "label": "Duyệt hoàn toàn bộ thực thu",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "UI",
+                          "target": "HT",
+                          "label": "Kiểm độc lập, căn cứ, phiên bản",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Nếu duyệt: tạo N duy nhất; chờ hoàn",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Chờ hoàn hoặc chờ duyệt",
+                          "style": "return"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SD-06",
+      "title": "Chuẩn bị, xác minh và đối soát chi",
+      "uc": [
+        "UC-38",
+        "UC-39",
+        "UC-40",
+        "UC-41",
+        "UC-42",
+        "UC-34"
+      ],
+      "participants": [
+        {
+          "id": "KT",
+          "label": "Kế toán",
+          "kind": "actor"
+        },
+        {
+          "id": "UI",
+          "label": "Giao diện",
+          "kind": "boundary"
+        },
+        {
+          "id": "HT",
+          "label": "Hoàn tiền",
+          "kind": "control"
+        },
+        {
+          "id": "DB",
+          "label": "Dữ liệu logic",
+          "kind": "database"
+        },
+        {
+          "id": "QL",
+          "label": "Quản lý",
+          "kind": "actor"
+        }
+      ],
+      "items": [
+        {
+          "kind": "message",
+          "source": "KT",
+          "target": "UI",
+          "label": "Chọn nghĩa vụ và số chi",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Kiểm nguồn/bàn giao/phương thức",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Khóa nghĩa vụ, kiểm N−P−H và lần mở",
+          "style": "call"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Không hợp lệ / đang khóa",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Chặn tạo lần mới",
+                  "style": "return"
+                }
+              ]
+            },
+            {
+              "guard": "Đủ điều kiện",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "TX: giữ H, tạo tham chiếu duy nhất",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Tham chiếu lần chi",
+                  "style": "return"
+                },
+                {
+                  "kind": "note",
+                  "text": "KT chi ngoài hệ thống; không có kết nối ngân hàng."
+                },
+                {
+                  "kind": "message",
+                  "source": "KT",
+                  "target": "UI",
+                  "label": "Ghi thực chi và bằng chứng",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "UI",
+                  "target": "HT",
+                  "label": "Xác minh đúng lần chi",
+                  "style": "call"
+                },
+                {
+                  "kind": "alt",
+                  "branches": [
+                    {
+                      "guard": "Chi đúng",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "TX: ghi thực chi, P tăng một lần, H giảm",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Đóng N nếu sạch; nguồn nếu đủ bàn giao",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Kết quả hoàn",
+                          "style": "return"
+                        }
+                      ]
+                    },
+                    {
+                      "guard": "Chắc chắn chưa chi",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Thất bại; giải H",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Có thể tạo ID mới",
+                          "style": "return"
+                        }
+                      ]
+                    },
+                    {
+                      "guard": "Chưa rõ / lệch",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Giữ H; mở sự việc; ghi thực chi lệch nếu có",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Chờ đối soát, khóa lần mới",
+                          "style": "return"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "KT",
+                          "target": "UI",
+                          "label": "Bổ sung bằng chứng",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "QL",
+                          "target": "UI",
+                          "label": "Phối hợp ghi hướng xử lý lệch",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "UI",
+                          "target": "HT",
+                          "label": "Đối chiếu có căn cứ",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "Cập nhật kết quả hợp lệ hoặc giữ khóa",
+                          "style": "call"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SD-07",
+      "title": "Đề nghị, duyệt và thực hiện điều chỉnh tồn",
+      "uc": [
+        "UC-11",
+        "UC-12",
+        "UC-13"
+      ],
+      "participants": [
+        {
+          "id": "KHO",
+          "label": "Kho",
+          "kind": "actor"
+        },
+        {
+          "id": "UI",
+          "label": "Giao diện",
+          "kind": "boundary"
+        },
+        {
+          "id": "HT",
+          "label": "Kho & duyệt",
+          "kind": "control"
+        },
+        {
+          "id": "DB",
+          "label": "Dữ liệu logic",
+          "kind": "database"
+        },
+        {
+          "id": "QL",
+          "label": "Quản lý",
+          "kind": "actor"
+        }
+      ],
+      "items": [
+        {
+          "kind": "message",
+          "source": "KHO",
+          "target": "UI",
+          "label": "Lập phiếu điều chỉnh, lý do",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Kiểm dữ liệu và gửi",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Lưu phiên bản chờ duyệt",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "QL",
+          "target": "UI",
+          "label": "Duyệt / từ chối",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Kiểm người duyệt độc lập",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Lưu quyết định",
+          "style": "call"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Duyệt hợp lệ",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "KHO",
+                  "target": "UI",
+                  "label": "Xác nhận thực hiện",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "UI",
+                  "target": "HT",
+                  "label": "Kiểm phiên bản và số dư",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Khóa SKU; kiểm B−R và U",
+                  "style": "call"
+                },
+                {
+                  "kind": "alt",
+                  "branches": [
+                    {
+                      "guard": "Số dư hợp lệ",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "DB",
+                          "label": "TX: ghi sổ, cập nhật tồn, audit",
+                          "style": "call"
+                        },
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Đã thực hiện",
+                          "style": "return"
+                        }
+                      ]
+                    },
+                    {
+                      "guard": "Không đủ",
+                      "items": [
+                        {
+                          "kind": "message",
+                          "source": "HT",
+                          "target": "UI",
+                          "label": "Chặn; rà soát/duyệt lại",
+                          "style": "return"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "guard": "Từ chối / thiếu căn cứ",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Không đổi số dư",
+                  "style": "return"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "SD-08",
+      "title": "Báo cáo và bàn giao việc mở cuối ca",
+      "uc": [
+        "UC-43",
+        "UC-44",
+        "UC-45",
+        "UC-46",
+        "UC-05",
+        "UC-35"
+      ],
+      "participants": [
+        {
+          "id": "NV",
+          "label": "Nhân viên",
+          "kind": "actor"
+        },
+        {
+          "id": "UI",
+          "label": "Giao diện",
+          "kind": "boundary"
+        },
+        {
+          "id": "HT",
+          "label": "Báo cáo",
+          "kind": "control"
+        },
+        {
+          "id": "DB",
+          "label": "Dữ liệu logic",
+          "kind": "database"
+        }
+      ],
+      "items": [
+        {
+          "kind": "message",
+          "source": "NV",
+          "target": "UI",
+          "label": "Chọn kỳ, vai trò/ca",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "UI",
+          "target": "HT",
+          "label": "Lọc theo quyền và thời điểm",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Đọc hóa đơn hoàn tất / C chấp nhận",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Đọc thực thu/chi, N và P hợp lệ theo mốc",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "DB",
+          "label": "Đọc tồn B/R/U, Q riêng, các việc mở",
+          "style": "call"
+        },
+        {
+          "kind": "message",
+          "source": "DB",
+          "target": "HT",
+          "label": "Sự kiện và nguồn chi tiết",
+          "style": "return"
+        },
+        {
+          "kind": "message",
+          "source": "HT",
+          "target": "UI",
+          "label": "Báo cáo theo phạm vi; thời điểm lập",
+          "style": "return"
+        },
+        {
+          "kind": "alt",
+          "branches": [
+            {
+              "guard": "Có việc mở",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "NV",
+                  "target": "UI",
+                  "label": "Bàn giao sự việc và căn cứ",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "UI",
+                  "target": "HT",
+                  "label": "Ghi người theo dõi / hướng xử lý",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "DB",
+                  "label": "Ghi sự việc, không sửa tồn/tiền trực tiếp",
+                  "style": "call"
+                },
+                {
+                  "kind": "message",
+                  "source": "HT",
+                  "target": "UI",
+                  "label": "Danh sách chưa giải quyết",
+                  "style": "return"
+                }
+              ]
+            },
+            {
+              "guard": "Không có việc mở",
+              "items": [
+                {
+                  "kind": "message",
+                  "source": "NV",
+                  "target": "UI",
+                  "label": "Kết thúc rà soát",
+                  "style": "call"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "states": [
+    {
+      "id": "ST-01",
+      "title": "Vòng đời hóa đơn bán",
+      "uc": [
+        "UC-16",
+        "UC-17",
+        "UC-18",
+        "UC-19",
+        "UC-21",
+        "UC-22",
+        "UC-37",
+        "UC-34"
+      ],
+      "states": [
+        {
+          "id": "draft",
+          "title": "Nháp"
+        },
+        {
+          "id": "wait",
+          "title": "Chờ thanh toán"
+        },
+        {
+          "id": "recon",
+          "title": "Chờ đối soát thu"
+        },
+        {
+          "id": "paid",
+          "title": "Đã xác minh thu"
+        },
+        {
+          "id": "done",
+          "title": "Hoàn tất"
+        },
+        {
+          "id": "cancel_approval",
+          "title": "Chờ duyệt hủy"
+        },
+        {
+          "id": "cancel_refund",
+          "title": "Chờ hoàn do hủy"
+        },
+        {
+          "id": "cancelled",
+          "title": "Đã hủy"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "start",
+          "target": "draft",
+          "label": ""
+        },
+        {
+          "source": "draft",
+          "target": "wait",
+          "label": "Chốt [giữ đủ] / khóa giá"
+        },
+        {
+          "source": "wait",
+          "target": "paid",
+          "label": "Thu đúng hoặc 0"
+        },
+        {
+          "source": "wait",
+          "target": "recon",
+          "label": "Thu chưa rõ / lệch"
+        },
+        {
+          "source": "recon",
+          "target": "wait",
+          "label": "Xác minh chưa thu [tiếp tục]"
+        },
+        {
+          "source": "recon",
+          "target": "paid",
+          "label": "Xác minh đúng [tiếp tục]"
+        },
+        {
+          "source": "paid",
+          "target": "done",
+          "label": "Hoàn tất [đủ điều kiện] / TX xuất kho"
+        },
+        {
+          "source": "draft",
+          "target": "cancelled",
+          "label": "Hủy [không thu, bàn giao đủ]"
+        },
+        {
+          "source": "wait",
+          "target": "cancelled",
+          "label": "Hủy [chắc chắn chưa thu, bàn giao đủ]"
+        },
+        {
+          "source": "recon",
+          "target": "cancelled",
+          "label": "Hủy [xác minh chưa thu, bàn giao đủ]"
+        },
+        {
+          "source": "paid",
+          "target": "cancel_approval",
+          "label": "Không tiếp tục / giải giữ"
+        },
+        {
+          "source": "recon",
+          "target": "cancel_approval",
+          "label": "Thực thu xác minh [không tiếp tục]"
+        },
+        {
+          "source": "cancel_approval",
+          "target": "cancel_refund",
+          "label": "QL độc lập duyệt / tạo N"
+        },
+        {
+          "source": "cancel_refund",
+          "target": "cancelled",
+          "label": "N sạch, bàn giao đủ"
+        },
+        {
+          "source": "cancel_approval",
+          "target": "cancel_approval",
+          "label": "Thiếu duyệt / căn cứ"
+        },
+        {
+          "source": "paid",
+          "target": "cancelled",
+          "label": "Hủy [0 đồng, bàn giao đủ]"
+        }
+      ],
+      "terminal": [
+        "done",
+        "cancelled"
+      ]
+    },
+    {
+      "id": "ST-02",
+      "title": "Vòng đời yêu cầu đổi/trả",
+      "uc": [
+        "UC-23",
+        "UC-24",
+        "UC-25",
+        "UC-26",
+        "UC-27",
+        "UC-28",
+        "UC-29",
+        "UC-30",
+        "UC-31",
+        "UC-32",
+        "UC-34",
+        "UC-36",
+        "UC-37"
+      ],
+      "states": [
+        {
+          "id": "draft",
+          "title": "Nháp / Đang kiểm tra"
+        },
+        {
+          "id": "approval",
+          "title": "Chờ duyệt"
+        },
+        {
+          "id": "ready",
+          "title": "Đủ điều kiện thực hiện"
+        },
+        {
+          "id": "recon",
+          "title": "Chờ đối soát thu T"
+        },
+        {
+          "id": "cancel",
+          "title": "Chờ xử lý hủy"
+        },
+        {
+          "id": "rejected",
+          "title": "Từ chối"
+        },
+        {
+          "id": "cancelled",
+          "title": "Đã hủy"
+        },
+        {
+          "id": "accepted",
+          "title": "Đã chấp nhận, chờ hoàn/bàn giao"
+        },
+        {
+          "id": "done",
+          "title": "Hoàn tất"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "start",
+          "target": "draft",
+          "label": ""
+        },
+        {
+          "source": "draft",
+          "target": "approval",
+          "label": "Gửi [cứng đạt, cần duyệt] / giữ"
+        },
+        {
+          "source": "draft",
+          "target": "ready",
+          "label": "Gửi [cứng đạt, không cần duyệt] / giữ"
+        },
+        {
+          "source": "approval",
+          "target": "ready",
+          "label": "Duyệt độc lập hợp lệ"
+        },
+        {
+          "source": "ready",
+          "target": "approval",
+          "label": "Đánh giá lại [cần duyệt]"
+        },
+        {
+          "source": "ready",
+          "target": "ready",
+          "label": "Sửa [chưa thu T, không thu chưa rõ] / thay giữ"
+        },
+        {
+          "source": "approval",
+          "target": "approval",
+          "label": "Sửa / đánh giá lại, chờ duyệt"
+        },
+        {
+          "source": "ready",
+          "target": "recon",
+          "label": "Thu T chưa rõ / lệch"
+        },
+        {
+          "source": "recon",
+          "target": "ready",
+          "label": "Thu đúng hoặc chưa thu [tiếp tục]"
+        },
+        {
+          "source": "recon",
+          "target": "cancel",
+          "label": "Xác minh [không tiếp tục]"
+        },
+        {
+          "source": "draft",
+          "target": "rejected",
+          "label": "Không đạt / từ chối [không thu] / giải giữ, trả Q nếu có"
+        },
+        {
+          "source": "approval",
+          "target": "rejected",
+          "label": "Từ chối [không thu] / giải giữ, trả Q nếu có"
+        },
+        {
+          "source": "ready",
+          "target": "rejected",
+          "label": "Từ chối [không thu] / giải giữ, trả Q nếu có"
+        },
+        {
+          "source": "draft",
+          "target": "cancel",
+          "label": "Hủy trước chấp nhận"
+        },
+        {
+          "source": "approval",
+          "target": "cancel",
+          "label": "Hủy trước chấp nhận"
+        },
+        {
+          "source": "ready",
+          "target": "cancel",
+          "label": "Hủy trước chấp nhận"
+        },
+        {
+          "source": "cancel",
+          "target": "cancelled",
+          "label": "Xác minh tiền, N nếu có sạch, bàn giao đủ"
+        },
+        {
+          "source": "ready",
+          "target": "accepted",
+          "label": "Chấp nhận [giữ + duyệt + T hợp lệ] / TX"
+        },
+        {
+          "source": "accepted",
+          "target": "done",
+          "label": "Bàn giao đủ và (F=0 hoặc N sạch)"
+        }
+      ],
+      "terminal": [
+        "done",
+        "cancelled"
+      ]
+    },
+    {
+      "id": "ST-03",
+      "title": "Vòng đời quyết định phê duyệt",
+      "uc": [
+        "UC-03",
+        "UC-11",
+        "UC-12",
+        "UC-26",
+        "UC-27",
+        "UC-28",
+        "UC-36",
+        "UC-37"
+      ],
+      "states": [
+        {
+          "id": "classify",
+          "title": "Phân loại",
+          "kind": "choice"
+        },
+        {
+          "id": "none",
+          "title": "Không cần"
+        },
+        {
+          "id": "pending",
+          "title": "Chờ duyệt"
+        },
+        {
+          "id": "approved",
+          "title": "Đã duyệt"
+        },
+        {
+          "id": "denied",
+          "title": "Từ chối"
+        },
+        {
+          "id": "expired",
+          "title": "Hết hiệu lực"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "start",
+          "target": "classify",
+          "label": ""
+        },
+        {
+          "source": "classify",
+          "target": "none",
+          "label": "[Không cần]"
+        },
+        {
+          "source": "classify",
+          "target": "pending",
+          "label": "[Cần duyệt]"
+        },
+        {
+          "source": "none",
+          "target": "pending",
+          "label": "X hoặc ngoại lệ thay đổi"
+        },
+        {
+          "source": "pending",
+          "target": "approved",
+          "label": "Duyệt độc lập [đúng phiên bản]"
+        },
+        {
+          "source": "pending",
+          "target": "denied",
+          "label": "Từ chối có lý do"
+        },
+        {
+          "source": "pending",
+          "target": "pending",
+          "label": "Thiếu người duyệt/căn cứ"
+        },
+        {
+          "source": "approved",
+          "target": "expired",
+          "label": "Phiên bản/căn cứ thay đổi"
+        },
+        {
+          "source": "pending",
+          "target": "expired",
+          "label": "Phiên bản bị thay"
+        },
+        {
+          "source": "expired",
+          "target": "pending",
+          "label": "Phiên bản/căn cứ mới cần duyệt"
+        },
+        {
+          "source": "expired",
+          "target": "none",
+          "label": "Đánh giá mới không cần"
+        }
+      ],
+      "terminal": [
+        "denied"
+      ]
+    },
+    {
+      "id": "ST-04",
+      "title": "Vòng đời khoản thu",
+      "uc": [
+        "UC-18",
+        "UC-22",
+        "UC-30",
+        "UC-21",
+        "UC-29"
+      ],
+      "states": [
+        {
+          "id": "no",
+          "title": "Chưa thu"
+        },
+        {
+          "id": "pending",
+          "title": "Chờ xác minh"
+        },
+        {
+          "id": "correct",
+          "title": "Đúng đã xác minh"
+        },
+        {
+          "id": "not_paid",
+          "title": "Không thu đã xác minh"
+        },
+        {
+          "id": "wrong",
+          "title": "Sai lệch"
+        },
+        {
+          "id": "zero",
+          "title": "Không cần thu (0)"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "start",
+          "target": "no",
+          "label": ""
+        },
+        {
+          "source": "no",
+          "target": "pending",
+          "label": "Ghi lần thu hoặc chứng từ chưa rõ"
+        },
+        {
+          "source": "no",
+          "target": "not_paid",
+          "label": "Bằng chứng chắc chắn chưa thu"
+        },
+        {
+          "source": "pending",
+          "target": "correct",
+          "label": "Xác minh đúng số/nguồn"
+        },
+        {
+          "source": "pending",
+          "target": "not_paid",
+          "label": "Chắc chắn chưa thu"
+        },
+        {
+          "source": "pending",
+          "target": "wrong",
+          "label": "Xác minh sai số/nguồn"
+        },
+        {
+          "source": "pending",
+          "target": "pending",
+          "label": "Chưa đủ chứng từ"
+        },
+        {
+          "source": "not_paid",
+          "target": "pending",
+          "label": "Lần mới [cần thu, nguồn hợp lệ]"
+        },
+        {
+          "source": "wrong",
+          "target": "wrong",
+          "label": "Giữ sự việc đến quyết định hủy/đối soát"
+        },
+        {
+          "source": "no",
+          "target": "zero",
+          "label": "Số phải thu = 0"
+        }
+      ],
+      "terminal": [
+        "correct",
+        "zero"
+      ]
+    },
+    {
+      "id": "ST-05",
+      "title": "Vòng đời nghĩa vụ hoàn",
+      "uc": [
+        "UC-31",
+        "UC-32",
+        "UC-37",
+        "UC-38",
+        "UC-39",
+        "UC-40",
+        "UC-41",
+        "UC-42",
+        "UC-34",
+        "UC-44"
+      ],
+      "states": [
+        {
+          "id": "open",
+          "title": "Mở"
+        },
+        {
+          "id": "partial",
+          "title": "Đã hoàn một phần"
+        },
+        {
+          "id": "waiting",
+          "title": "Chờ đối soát"
+        },
+        {
+          "id": "complete",
+          "title": "Đã hoàn tất"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "start",
+          "target": "open",
+          "label": ""
+        },
+        {
+          "source": "open",
+          "target": "waiting",
+          "label": "Giữ H / mở lần chi"
+        },
+        {
+          "source": "partial",
+          "target": "waiting",
+          "label": "Giữ H / mở lần chi"
+        },
+        {
+          "source": "waiting",
+          "target": "partial",
+          "label": "Xác minh đúng [0<P<N] / giải H"
+        },
+        {
+          "source": "waiting",
+          "target": "open",
+          "label": "Chắc chắn chưa chi [P=0, hết khóa]"
+        },
+        {
+          "source": "waiting",
+          "target": "partial",
+          "label": "Chắc chắn chưa chi [P>0, hết khóa]"
+        },
+        {
+          "source": "waiting",
+          "target": "waiting",
+          "label": "Chưa rõ hoặc sai lệch / giữ khóa"
+        },
+        {
+          "source": "waiting",
+          "target": "complete",
+          "label": "P=N, H=0, hết sai lệch"
+        },
+        {
+          "source": "waiting",
+          "target": "open",
+          "label": "Sai lệch xử lý hợp lệ [P=0, hết khóa]"
+        },
+        {
+          "source": "waiting",
+          "target": "partial",
+          "label": "Sai lệch xử lý hợp lệ [0<P<N, hết khóa]"
+        }
+      ],
+      "terminal": [
+        "complete"
+      ]
+    },
+    {
+      "id": "ST-06",
+      "title": "Vòng đời một lần chi",
+      "uc": [
+        "UC-39",
+        "UC-40",
+        "UC-41",
+        "UC-42"
+      ],
+      "states": [
+        {
+          "id": "prepared",
+          "title": "Đã chuẩn bị"
+        },
+        {
+          "id": "unknown",
+          "title": "Chưa rõ"
+        },
+        {
+          "id": "wrong",
+          "title": "Sai lệch"
+        },
+        {
+          "id": "failed",
+          "title": "Thất bại chắc chắn"
+        },
+        {
+          "id": "success",
+          "title": "Thành công đúng"
+        },
+        {
+          "id": "resolved",
+          "title": "Sai lệch đã xử lý có căn cứ"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "start",
+          "target": "prepared",
+          "label": ""
+        },
+        {
+          "source": "prepared",
+          "target": "success",
+          "label": "Chứng từ đúng / P tăng, H giảm"
+        },
+        {
+          "source": "prepared",
+          "target": "failed",
+          "label": "Chắc chắn chưa chi / giải H"
+        },
+        {
+          "source": "prepared",
+          "target": "unknown",
+          "label": "Kết quả chưa rõ / giữ H"
+        },
+        {
+          "source": "prepared",
+          "target": "wrong",
+          "label": "Thực chi lệch / ghi riêng, khóa"
+        },
+        {
+          "source": "unknown",
+          "target": "success",
+          "label": "Xác minh đúng một lần"
+        },
+        {
+          "source": "unknown",
+          "target": "failed",
+          "label": "Xác minh chắc chắn chưa chi"
+        },
+        {
+          "source": "unknown",
+          "target": "wrong",
+          "label": "Có bằng chứng lệch"
+        },
+        {
+          "source": "unknown",
+          "target": "unknown",
+          "label": "Thiếu bằng chứng"
+        },
+        {
+          "source": "wrong",
+          "target": "resolved",
+          "label": "Có căn cứ giải khóa / đối chiếu hợp lệ nếu có"
+        },
+        {
+          "source": "wrong",
+          "target": "wrong",
+          "label": "Chưa giải quyết / tiếp tục khóa"
+        }
+      ],
+      "terminal": [
+        "success",
+        "failed",
+        "resolved"
+      ]
+    },
+    {
+      "id": "ST-07",
+      "title": "Vòng đời bàn giao vật lý",
+      "uc": [
+        "UC-19",
+        "UC-24",
+        "UC-29",
+        "UC-31",
+        "UC-32",
+        "UC-34",
+        "UC-35"
+      ],
+      "states": [
+        {
+          "id": "pending",
+          "title": "Chưa bàn giao"
+        },
+        {
+          "id": "issue",
+          "title": "Sự việc bàn giao mở"
+        },
+        {
+          "id": "done",
+          "title": "Đã bàn giao"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "start",
+          "target": "pending",
+          "label": ""
+        },
+        {
+          "source": "pending",
+          "target": "done",
+          "label": "Xác nhận thực tế đủ lượng"
+        },
+        {
+          "source": "pending",
+          "target": "issue",
+          "label": "Lệch lượng / chưa nhận giao"
+        },
+        {
+          "source": "issue",
+          "target": "done",
+          "label": "Xử lý có bằng chứng và xác nhận đủ"
+        },
+        {
+          "source": "issue",
+          "target": "issue",
+          "label": "Chưa đủ căn cứ / giữ mở"
+        },
+        {
+          "source": "pending",
+          "target": "pending",
+          "label": "Chưa giao đủ, ghi lượng thực tế"
+        }
+      ],
+      "terminal": [
+        "done"
+      ]
+    },
+    {
+      "id": "ST-08",
+      "title": "Vòng đời phiếu điều chỉnh tồn",
+      "uc": [
+        "UC-11",
+        "UC-12",
+        "UC-13",
+        "UC-46"
+      ],
+      "states": [
+        {
+          "id": "draft",
+          "title": "Đề nghị"
+        },
+        {
+          "id": "pending",
+          "title": "Chờ duyệt"
+        },
+        {
+          "id": "approved",
+          "title": "Đã duyệt"
+        },
+        {
+          "id": "denied",
+          "title": "Từ chối"
+        },
+        {
+          "id": "review",
+          "title": "Cần rà soát"
+        },
+        {
+          "id": "done",
+          "title": "Đã thực hiện"
+        }
+      ],
+      "transitions": [
+        {
+          "source": "start",
+          "target": "draft",
+          "label": ""
+        },
+        {
+          "source": "draft",
+          "target": "pending",
+          "label": "Gửi [đủ lý do]"
+        },
+        {
+          "source": "pending",
+          "target": "approved",
+          "label": "QL độc lập duyệt"
+        },
+        {
+          "source": "pending",
+          "target": "denied",
+          "label": "Từ chối"
+        },
+        {
+          "source": "approved",
+          "target": "review",
+          "label": "Số dư/căn cứ đổi / chưa ghi"
+        },
+        {
+          "source": "approved",
+          "target": "done",
+          "label": "Thực hiện [đúng phiên bản và số dư]"
+        },
+        {
+          "source": "review",
+          "target": "pending",
+          "label": "Sửa và gửi lại"
+        },
+        {
+          "source": "pending",
+          "target": "review",
+          "label": "Cần bổ sung căn cứ"
+        }
+      ],
+      "terminal": [
+        "denied",
+        "done"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+AD-07 — Nhập tồn và điều chỉnh có duyệt
+end title
+skinparam activity {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+|Kho|
+start
+|Kho|
+:Tra tồn B/R/U, khả dụng, xác định nghiệp vụ;
+if (Nhập tồn?) then (Có)
+|Kho|
+:Nhập SKU, lượng, nhóm, căn cứ;
+|Hệ thống|
+:Kiểm dữ liệu, ghi nhập một lần nếu hợp lệ;
+|Hệ thống|
+:Mốc: Tồn cập nhật hoặc báo lỗi;
+stop
+else (Không)
+|Kho|
+:Tạo phiếu điều chỉnh với lý do, phiên bản;
+|Quản lý|
+:Duyệt/từ chối độc lập;
+if (Duyệt còn hiệu lực?) then (Có)
+|Kho|
+:Xác nhận thực hiện đúng phiếu;
+|Hệ thống|
+:Kiểm số dư lúc ghi: 0 ≤ R ≤ B, U ≥ 0;
+if (Số dư hợp lệ?) then (Có)
+|Hệ thống|
+:Ghi biến động và nhật ký một lần;
+|Hệ thống|
+:Mốc: Đã thực hiện;
+stop
+else (Không)
+|Hệ thống|
+:Mốc: Chờ rà soát/duyệt lại, không ghi;
+stop
+endif
+else (Không)
+|Hệ thống|
+:Mốc: Chờ hoặc từ chối, không đổi tồn;
+stop
+endif
+endif
+@enduml

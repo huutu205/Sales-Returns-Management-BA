@@ -1,0 +1,32 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+SD-01 — Đăng nhập, kiểm quyền và đăng xuất
+end title
+actor "Nhân viên" as NV
+boundary "Giao diện" as UI
+control "Xác thực & quyền" as HT
+database "Dữ liệu logic" as DB
+NV -> UI : Nhập thông tin
+UI -> HT : Xác thực
+HT -> DB : Đọc tài khoản, quyền và hạn chế
+DB --> HT : Trạng thái/tóm tắt quyền
+alt Hợp lệ
+HT -> DB : Tạo phiên, ghi audit
+HT --> UI : Phiên và menu theo quyền
+NV -> UI : Yêu cầu thao tác
+UI -> HT : Kiểm phiên, quyền, đối tượng
+HT -> DB : Đọc quyền hiện hành
+HT --> UI : Cho phép hoặc từ chối
+NV -> UI : Đăng xuất
+UI -> HT : Thu hồi phiên
+HT -> DB : Ghi thu hồi
+HT --> UI : Về đăng nhập
+else Sai / khóa
+HT --> UI : Không cấp phiên, thông báo
+end
+@enduml

@@ -1,0 +1,44 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+ST-02 — Vòng đời yêu cầu đổi/trả
+end title
+skinparam state {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+state "Nháp / Đang kiểm tra" as draft
+state "Chờ duyệt" as approval
+state "Đủ điều kiện thực hiện" as ready
+state "Chờ đối soát thu T" as recon
+state "Chờ xử lý hủy" as cancel
+state "Từ chối" as rejected
+state "Đã hủy" as cancelled
+state "Đã chấp nhận, chờ hoàn/bàn giao" as accepted
+state "Hoàn tất" as done
+[*] --> draft
+draft --> approval : Gửi [cứng đạt, cần duyệt] / giữ
+draft --> ready : Gửi [cứng đạt, không cần duyệt] / giữ
+approval --> ready : Duyệt độc lập hợp lệ
+ready --> approval : Đánh giá lại [cần duyệt]
+ready --> ready : Sửa [chưa thu T, không thu chưa rõ] / thay giữ
+approval --> approval : Sửa / đánh giá lại, chờ duyệt
+ready --> recon : Thu T chưa rõ / lệch
+recon --> ready : Thu đúng hoặc chưa thu [tiếp tục]
+recon --> cancel : Xác minh [không tiếp tục]
+draft --> rejected : Không đạt / từ chối [không thu] / giải giữ, trả Q nếu có
+approval --> rejected : Từ chối [không thu] / giải giữ, trả Q nếu có
+ready --> rejected : Từ chối [không thu] / giải giữ, trả Q nếu có
+draft --> cancel : Hủy trước chấp nhận
+approval --> cancel : Hủy trước chấp nhận
+ready --> cancel : Hủy trước chấp nhận
+cancel --> cancelled : Xác minh tiền, N nếu có sạch, bàn giao đủ
+ready --> accepted : Chấp nhận [giữ + duyệt + T hợp lệ] / TX
+accepted --> done : Bàn giao đủ và (F=0 hoặc N sạch)
+done --> [*]
+cancelled --> [*]
+@enduml

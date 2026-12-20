@@ -1,0 +1,35 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+AD-08 — Báo cáo và đối soát cuối ca
+end title
+skinparam activity {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+|Nhân viên|
+start
+|Nhân viên|
+:Chọn kỳ/ca và phạm vi công việc;
+|Hệ thống|
+:Kiểm quyền, tổng doanh số hoàn tất, C chấp nhận, tiền thực đã xác minh, N/P, tồn và yêu cầu mở theo quyền;
+|Nhân viên|
+:Đối chiếu nguồn và trạng thái, rà soát chênh lệch;
+if (Còn sự việc mở?) then (Có)
+|Nhân viên|
+:Ghi ID nguồn, căn cứ, người phụ trách và bàn giao;
+|Hệ thống|
+:Lưu sự việc, chuyển đúng luồng thu/chi/kho, không tự xóa giữ chỗ;
+|Hệ thống|
+:Mốc: Bàn giao việc mở;
+stop
+else (Không)
+|Hệ thống|
+:Mốc: Kết thúc rà soát ca;
+stop
+endif
+@enduml

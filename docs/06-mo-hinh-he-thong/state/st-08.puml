@@ -1,0 +1,30 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+ST-08 — Vòng đời phiếu điều chỉnh tồn
+end title
+skinparam state {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+state "Đề nghị" as draft
+state "Chờ duyệt" as pending
+state "Đã duyệt" as approved
+state "Từ chối" as denied
+state "Cần rà soát" as review
+state "Đã thực hiện" as done
+[*] --> draft
+draft --> pending : Gửi [đủ lý do]
+pending --> approved : QL độc lập duyệt
+pending --> denied : Từ chối
+approved --> review : Số dư/căn cứ đổi / chưa ghi
+approved --> done : Thực hiện [đúng phiên bản và số dư]
+review --> pending : Sửa và gửi lại
+pending --> review : Cần bổ sung căn cứ
+denied --> [*]
+done --> [*]
+@enduml

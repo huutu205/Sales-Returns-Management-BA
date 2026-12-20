@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1710" height="1556" viewBox="0 0 1710 1556" font-family="DejaVu Sans, sans-serif">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 Z" fill="#64748B"/></marker><marker id="open" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8" stroke="#64748B" fill="none"/></marker></defs>
+<rect x="0" y="0" width="1710" height="1556" rx="0" fill="white" stroke="none"/>
+<text x="855.0" y="28" font-size="20" font-weight="bold" text-anchor="middle" fill="#21384B">SD-04 — Chấp nhận trả/đổi nguyên tử, bàn giao</text>
+<text x="855.0" y="52" font-size="12" font-weight="normal" text-anchor="middle" fill="#21384B">Tương tác logic · TX = giao dịch dữ liệu nguyên tử</text>
+<rect x="18" y="72" width="224" height="58" rx="4" fill="#EAF1F7" stroke="#36566E"/>
+<text x="130" y="92" font-size="11" font-weight="normal" text-anchor="middle" fill="#21384B">«actor»</text>
+<text x="130" y="115" font-size="15" font-weight="bold" text-anchor="middle" fill="#21384B">Đổi trả</text>
+<line x1="130" y1="130" x2="130" y2="1496" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="308" y="72" width="224" height="58" rx="4" fill="#EAF1F7" stroke="#36566E"/>
+<text x="420" y="92" font-size="11" font-weight="normal" text-anchor="middle" fill="#21384B">«actor»</text>
+<text x="420" y="115" font-size="15" font-weight="bold" text-anchor="middle" fill="#21384B">Thu ngân</text>
+<line x1="420" y1="130" x2="420" y2="1496" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="598" y="72" width="224" height="58" rx="4" fill="#EAF1F7" stroke="#36566E"/>
+<text x="710" y="92" font-size="11" font-weight="normal" text-anchor="middle" fill="#21384B">«boundary»</text>
+<text x="710" y="115" font-size="15" font-weight="bold" text-anchor="middle" fill="#21384B">Giao diện</text>
+<line x1="710" y1="130" x2="710" y2="1496" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="888" y="72" width="224" height="58" rx="4" fill="#EAF1F7" stroke="#36566E"/>
+<text x="1000" y="92" font-size="11" font-weight="normal" text-anchor="middle" fill="#21384B">«control»</text>
+<text x="1000" y="115" font-size="15" font-weight="bold" text-anchor="middle" fill="#21384B">Đổi/trả</text>
+<line x1="1000" y1="130" x2="1000" y2="1496" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="1178" y="72" width="224" height="58" rx="4" fill="#EAF1F7" stroke="#36566E"/>
+<text x="1290" y="92" font-size="11" font-weight="normal" text-anchor="middle" fill="#21384B">«data store»</text>
+<text x="1290" y="115" font-size="15" font-weight="bold" text-anchor="middle" fill="#21384B">Dữ liệu logic</text>
+<line x1="1290" y1="130" x2="1290" y2="1496" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 5"/>
+<rect x="1468" y="72" width="224" height="58" rx="4" fill="#EAF1F7" stroke="#36566E"/>
+<text x="1580" y="92" font-size="11" font-weight="normal" text-anchor="middle" fill="#21384B">«actor»</text>
+<text x="1580" y="115" font-size="15" font-weight="bold" text-anchor="middle" fill="#21384B">Kho</text>
+<line x1="1580" y1="130" x2="1580" y2="1496" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="15" y1="462" x2="1695" y2="462" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="15" y="258" width="1680" height="300" rx="0" fill="none" stroke="#94A8B9"/>
+<line x1="15" y1="1259" x2="1695" y2="1259" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 4"/>
+<rect x="15" y="751" width="1680" height="658" rx="0" fill="none" stroke="#94A8B9"/>
+<rect x="321.0" y="151" width="198.0" height="17" rx="0" fill="white" stroke="none"/>
+<text x="420.0" y="165" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Mở phiên bản đủ điều kiện</text>
+<line x1="130" y1="187" x2="710" y2="187" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="756.0" y="205" width="198.0" height="17" rx="0" fill="white" stroke="none"/>
+<text x="855.0" y="219" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Tái kiểm X, duyệt, Q, giữ</text>
+<line x1="710" y1="241" x2="1000" y2="241" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="18" y="260" width="128.5" height="25" rx="0" fill="#F1F5F9" stroke="none"/>
+<text x="25" y="278" font-size="13" font-weight="bold" text-anchor="start" fill="#21384B">alt [Đổi T &gt; 0]</text>
+<rect x="454.6" y="293" width="220.79999999999998" height="17" rx="0" fill="white" stroke="none"/>
+<text x="565.0" y="307" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Ghi thu theo phương thức gốc</text>
+<line x1="420" y1="329" x2="710" y2="329" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="763.6" y="347" width="182.79999999999998" height="17" rx="0" fill="white" stroke="none"/>
+<text x="855.0" y="361" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Kiểm T; khóa nếu đã thu</text>
+<line x1="710" y1="383" x2="1000" y2="383" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="1034.6" y="401" width="220.79999999999998" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="415" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Ghi kết quả thu đúng/chưa rõ</text>
+<line x1="1000" y1="437" x2="1290" y2="437" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="18" y="464" width="104.80000000000001" height="25" rx="0" fill="#F1F5F9" stroke="none"/>
+<text x="25" y="482" font-size="13" font-weight="bold" text-anchor="start" fill="#21384B">else [T = 0]</text>
+<rect x="801.6" y="497" width="106.8" height="17" rx="0" fill="white" stroke="none"/>
+<text x="855.0" y="511" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Không cần thu</text>
+<line x1="1000" y1="533" x2="710" y2="533" stroke="#64748B" stroke-width="1.4" marker-end="url(#open)" stroke-dasharray="6 4"/>
+<rect x="347.6" y="573" width="144.79999999999998" height="17" rx="0" fill="white" stroke="none"/>
+<text x="420.0" y="587" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Xác nhận chấp nhận</text>
+<line x1="130" y1="609" x2="710" y2="609" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="790.2" y="627" width="129.6" height="17" rx="0" fill="white" stroke="none"/>
+<text x="855.0" y="641" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Ghi nhận cùng ID</text>
+<line x1="710" y1="663" x2="1000" y2="663" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="1011.8" y="681" width="266.4" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="695" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Khóa và kiểm toàn bộ điều kiện lúc</text>
+<rect x="1129.6" y="698" width="30.799999999999997" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="712" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">ghi</text>
+<line x1="1000" y1="734" x2="1290" y2="734" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="18" y="753" width="160.1" height="25" rx="0" fill="#F1F5F9" stroke="none"/>
+<text x="25" y="771" font-size="13" font-weight="bold" text-anchor="start" fill="#21384B">alt [Tất cả hợp lệ]</text>
+<rect x="1019.4" y="786" width="251.2" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="800" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">TX: tiêu thụ vị trí; Q sang B/U;</text>
+<rect x="1122.0" y="803" width="46.0" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="817" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">ghi C</text>
+<line x1="1000" y1="839" x2="1290" y2="839" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="1027.0" y="857" width="236.0" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="871" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Nếu đổi: xuất SKU, hóa đơn mới</text>
+<rect x="1122.0" y="874" width="46.0" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="888" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">S=K+T</text>
+<line x1="1000" y1="910" x2="1290" y2="910" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="1046.0" y="928" width="198.0" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="942" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Nếu F &gt; 0: tạo N duy nhất</text>
+<line x1="1000" y1="964" x2="1290" y2="964" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="1034.6" y="982" width="220.79999999999998" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="996" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Commit toàn bộ hoặc rollback</text>
+<line x1="1000" y1="1018" x2="1290" y2="1018" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="744.6" y="1036" width="220.79999999999998" height="17" rx="0" fill="white" stroke="none"/>
+<text x="855.0" y="1050" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Đã chấp nhận, trạng thái chờ</text>
+<line x1="1000" y1="1072" x2="710" y2="1072" stroke="#64748B" stroke-width="1.4" marker-end="url(#open)" stroke-dasharray="6 4"/>
+<rect x="1046.0" y="1090" width="198.0" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="1104" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Xác nhận bàn giao thực tế</text>
+<line x1="1580" y1="1126" x2="710" y2="1126" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="748.4" y="1144" width="213.2" height="17" rx="0" fill="white" stroke="none"/>
+<text x="855.0" y="1158" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Lưu bàn giao, đánh giá đóng</text>
+<line x1="710" y1="1180" x2="1000" y2="1180" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="1049.8" y="1198" width="190.39999999999998" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="1212" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Ghi bàn giao/đóng nếu đủ</text>
+<line x1="1000" y1="1234" x2="1290" y2="1234" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="18" y="1261" width="318.1" height="25" rx="0" fill="#F1F5F9" stroke="none"/>
+<text x="25" y="1279" font-size="13" font-weight="bold" text-anchor="start" fill="#21384B">else [Thiếu duyệt / T sai / tranh chấp]</text>
+<rect x="1015.6" y="1294" width="258.79999999999995" height="17" rx="0" fill="white" stroke="none"/>
+<text x="1145.0" y="1308" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Rollback ghi nhận; giữ hồ sơ đúng</text>
+<line x1="1000" y1="1330" x2="1290" y2="1330" stroke="#64748B" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="771.2" y="1348" width="167.6" height="17" rx="0" fill="white" stroke="none"/>
+<text x="855.0" y="1362" font-size="14" font-weight="normal" text-anchor="middle" fill="#21384B">Chưa chấp nhận, lý do</text>
+<line x1="1000" y1="1384" x2="710" y2="1384" stroke="#64748B" stroke-width="1.4" marker-end="url(#open)" stroke-dasharray="6 4"/>
+<rect x="70" y="1423" width="1570" height="43" rx="4" fill="#F6F8FA" stroke="#94A8B9"/>
+<text x="855.0" y="1445" font-size="13" font-weight="normal" text-anchor="middle" fill="#21384B">K không phải tiền thu mới. Tiền hoàn thất bại không đảo kho.</text>
+<rect x="125" y="1491" width="10" height="10" rx="0" fill="#EAF1F7" stroke="#36566E"/>
+<rect x="415" y="1491" width="10" height="10" rx="0" fill="#EAF1F7" stroke="#36566E"/>
+<rect x="705" y="1491" width="10" height="10" rx="0" fill="#EAF1F7" stroke="#36566E"/>
+<rect x="995" y="1491" width="10" height="10" rx="0" fill="#EAF1F7" stroke="#36566E"/>
+<rect x="1285" y="1491" width="10" height="10" rx="0" fill="#EAF1F7" stroke="#36566E"/>
+<rect x="1575" y="1491" width="10" height="10" rx="0" fill="#EAF1F7" stroke="#36566E"/>
+</svg>

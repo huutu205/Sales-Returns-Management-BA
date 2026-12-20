@@ -1,0 +1,24 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 13
+skinparam ArrowColor #64748B
+skinparam backgroundColor #FFFFFF
+title
+ST-07 — Vòng đời bàn giao vật lý
+end title
+skinparam state {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+}
+state "Chưa bàn giao" as pending
+state "Sự việc bàn giao mở" as issue
+state "Đã bàn giao" as done
+[*] --> pending
+pending --> done : Xác nhận thực tế đủ lượng
+pending --> issue : Lệch lượng / chưa nhận giao
+issue --> done : Xử lý có bằng chứng và xác nhận đủ
+issue --> issue : Chưa đủ căn cứ / giữ mở
+pending --> pending : Chưa giao đủ, ghi lượng thực tế
+done --> [*]
+@enduml
