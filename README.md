@@ -1,6 +1,6 @@
 # Hệ thống quản lý bán hàng và đổi trả
 
-**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.2
+**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.3
 
 Dự án mô phỏng bài toán quản lý bán hàng tại cửa hàng bán lẻ, từ lập hóa đơn, ghi nhận thanh toán và xuất kho đến tiếp nhận đổi/trả hàng, phê duyệt ngoại lệ, hoàn tiền và đối soát doanh thu.
 
@@ -39,13 +39,24 @@ Dữ liệu hóa đơn, tồn kho và đổi trả phân tán khiến nhân viê
 | [Quyết định và truy vết](docs/02-yeu-cau-nghiep-vu/05-quyet-dinh-va-truy-vet.md) | Giải đáp 12 câu hỏi mở Phase 01; ma trận BRQ–BR |
 | [Kiểm tra Phase 02](docs/02-yeu-cau-nghiep-vu/06-kiem-tra-phase-02.md) | 24 tình huống review và checklist tài liệu |
 
+## Tài liệu Phase 03 — AS-IS, TO-BE và BPMN
+
+| Tài liệu | Nội dung |
+|---|---|
+| [AS-IS](docs/03-mo-hinh-quy-trinh/01-as-is.md) | Hai quy trình hiện trạng giả lập và điểm đau |
+| [TO-BE](docs/03-mo-hinh-quy-trinh/02-to-be.md) | Bảy quy trình đề xuất, có bản xem SVG và tệp BPMN 2.0 chỉnh sửa |
+| [Bàn giao và truy vết](docs/03-mo-hinh-quy-trinh/03-ban-giao-va-truy-vet.md) | 15 điểm bàn giao, RACI, so sánh AS-IS → TO-BE, liên kết 19 BRQ |
+| [Kiểm tra Phase 03](docs/03-mo-hinh-quy-trinh/04-kiem-tra-phase-03.md) | 18 tình huống soát xét, kiểm tra mô hình và giới hạn |
+
+Các sơ đồ nguồn đặt trong [bpmn/](docs/03-mo-hinh-quy-trinh/bpmn/), ảnh xem trước trong [preview/](docs/03-mo-hinh-quy-trinh/preview/). Mở bản SVG hoặc tệp BPMN để phóng to và đọc toàn bộ nhãn.
+
 ## Lộ trình BA Portfolio
 
 | Phase | Đầu ra | Trạng thái nội dung |
 |---|---|---|
 | 01 | Project Overview, Scope, Stakeholder Analysis, Assumptions | Đã soát xét; giả định được phát triển trong Phase 02 |
 | 02 | BRD, Business Rules, Decision Tables | Hoàn thành tài liệu baseline mô phỏng, đã soát xét |
-| 03 | AS-IS, TO-BE, BPMN | Chưa thực hiện |
+| 03 | AS-IS, TO-BE, BPMN | Hoàn thành 9 mô hình, đã soát xét tài liệu |
 | 04 | SRS, FR, NFR | Chưa thực hiện |
 | 05 | Use Case Diagram, Use Case Specification | Chưa thực hiện |
 | 06 | Activity, Sequence, State, ERD, Data Dictionary | Chưa thực hiện |

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="3040" height="1145" viewBox="0 0 3040 1145" role="img" aria-label="TO-BE 02 — Đối soát thu và hủy trước hoàn tất">
+<defs><marker id="arrow" markerWidth="8" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0 L7 3.5 L0 7 Z" fill="#475569"/></marker></defs>
+<rect width="3040" height="1145" fill="white"/>
+<text x="30.0" y="29.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="700" fill="#213C59" text-anchor="start" dominant-baseline="middle">TO-BE 02 — Đối soát thu và hủy trước hoàn tất</text>
+<text x="30.0" y="56.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="400" fill="#64748B" text-anchor="start" dominant-baseline="middle">BR-11, BR-12, BR-28–BR-33 • Bán hoặc đổi chưa thực hiện, không hủy hóa đơn hoàn tất</text>
+<rect x="30" y="80" width="2995" height="210" fill="#FFFFFF" stroke="#9AAABA" stroke-width="1"/>
+<rect x="30" y="80" width="130" height="210" fill="#EAF0F6" stroke="#9AAABA" stroke-width="1"/>
+<text x="95.0" y="175.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#213C59" text-anchor="middle" dominant-baseline="middle">Thu ngân / NV</text>
+<text x="95.0" y="195.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#213C59" text-anchor="middle" dominant-baseline="middle">đổi trả</text>
+<rect x="30" y="290" width="2995" height="240" fill="#F8FAFC" stroke="#9AAABA" stroke-width="1"/>
+<rect x="30" y="290" width="130" height="240" fill="#EAF0F6" stroke="#9AAABA" stroke-width="1"/>
+<text x="95.0" y="410.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#213C59" text-anchor="middle" dominant-baseline="middle">Kế toán</text>
+<rect x="30" y="530" width="2995" height="220" fill="#FFFFFF" stroke="#9AAABA" stroke-width="1"/>
+<rect x="30" y="530" width="130" height="220" fill="#EAF0F6" stroke="#9AAABA" stroke-width="1"/>
+<text x="95.0" y="640.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#213C59" text-anchor="middle" dominant-baseline="middle">Hệ thống</text>
+<rect x="30" y="750" width="2995" height="160" fill="#F8FAFC" stroke="#9AAABA" stroke-width="1"/>
+<rect x="30" y="750" width="130" height="160" fill="#EAF0F6" stroke="#9AAABA" stroke-width="1"/>
+<text x="95.0" y="830.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#213C59" text-anchor="middle" dominant-baseline="middle">Nhân viên kho</text>
+<rect x="30" y="910" width="2995" height="200" fill="#FFFFFF" stroke="#9AAABA" stroke-width="1"/>
+<rect x="30" y="910" width="130" height="200" fill="#EAF0F6" stroke="#9AAABA" stroke-width="1"/>
+<text x="95.0" y="1010.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="700" fill="#213C59" text-anchor="middle" dominant-baseline="middle">Quản lý</text>
+<polyline id="F01" points="270,180 360,180 360,410 380,410" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F02" points="560,410 630,410 630,460 660,460" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F03" points="720,460 750,460 750,390 580,390 580,340 600,340" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F04" points="600,340 470,340 470,370" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F05" points="690,490 690,510 800,510 800,180 820,180" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F06" points="1000,180 1100,180" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F07" points="1160,180 1330,180" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F08" points="1130,210 1130,700 1260,700" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F09" points="1440,700 1480,700" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F10" points="1660,700 1680,700 1680,830 1700,830" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F11" points="1880,830 1960,830 1960,460 1980,460" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F12" points="2040,460 2120,460 2120,580 2140,580" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F13" points="2320,580 2430,580" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F14" points="2010,490 2010,1010 2140,1010" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F15" points="2320,1010 2420,1010" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F16" points="2480,1010 2580,1010" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F17" points="2670,970 2670,940 2230,940 2230,970" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F18" points="2450,1040 2450,1060 2560,1060 2560,700 2580,700" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline id="F19" points="2760,700 2870,700" fill="none" stroke="#475569" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arrow)"/>
+<circle id="s" cx="250" cy="180" r="20" fill="#EBF5EF" stroke="#46775D" stroke-width="1.7"/>
+<text x="250.0" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Nhận việc từ</text>
+<text x="250.0" y="234.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">TB01/TB04</text>
+<rect id="t1" x="380" y="370" width="180" height="80" rx="8" fill="#FFFFFF" stroke="#52708D" stroke-width="1.5"/>
+<text x="470.0" y="401.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Xác minh khoản thực</text>
+<text x="470.0" y="418.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">thu và chứng từ</text>
+<polygon id="g1" points="690,430 720,460 690,490 660,460" fill="#F1F5F9" stroke="#405B75" stroke-width="1.8"/>
+<path d="M 681 451 L 699 469 M 699 451 L 681 469" stroke="#405B75" stroke-width="2.5" stroke-linecap="round"/>
+<text x="690.0" y="414.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Kết quả đã rõ?</text>
+<rect id="wait" x="600" y="300" width="180" height="80" rx="8" fill="#FFFFFF" stroke="#52708D" stroke-width="1.5"/>
+<text x="690.0" y="331.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Chờ bằng chứng, đối</text>
+<text x="690.0" y="348.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">soát lại</text>
+<rect id="dec" x="820" y="140" width="180" height="80" rx="8" fill="#FFFFFF" stroke="#52708D" stroke-width="1.5"/>
+<text x="910.0" y="171.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Xác nhận khách còn</text>
+<text x="910.0" y="188.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">muốn tiếp tục</text>
+<polygon id="g2" points="1130,150 1160,180 1130,210 1100,180" fill="#F1F5F9" stroke="#405B75" stroke-width="1.8"/>
+<path d="M 1121 171 L 1139 189 M 1139 171 L 1121 189" stroke="#405B75" stroke-width="2.5" stroke-linecap="round"/>
+<text x="1130.0" y="134.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Tiếp tục hợp lệ?</text>
+<circle id="eback" cx="1350" cy="180" r="20" fill="#FFFFFF" stroke="#213C59" stroke-width="3.4"/>
+<text x="1350.0" y="216.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Quay TB01/TB04</text>
+<rect id="stop" x="1260" y="660" width="180" height="80" rx="8" fill="#EAF2FA" stroke="#52708D" stroke-width="1.5"/>
+<text x="1350.0" y="691.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Ghi quyết định không</text>
+<text x="1350.0" y="708.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">thực hiện</text>
+<rect id="release" x="1480" y="660" width="180" height="80" rx="8" fill="#EAF2FA" stroke="#52708D" stroke-width="1.5"/>
+<text x="1570.0" y="691.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Giải phóng giữ chỗ và</text>
+<text x="1570.0" y="708.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">hạn mức nếu đổi</text>
+<rect id="giveback" x="1700" y="790" width="180" height="80" rx="8" fill="#FFFFFF" stroke="#52708D" stroke-width="1.5"/>
+<text x="1790.0" y="813.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Trả hàng đang giữ</text>
+<text x="1790.0" y="830.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">nếu là đổi; xác minh</text>
+<text x="1790.0" y="847.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">bàn giao</text>
+<polygon id="g3" points="2010,430 2040,460 2010,490 1980,460" fill="#F1F5F9" stroke="#405B75" stroke-width="1.8"/>
+<path d="M 2001 451 L 2019 469 M 2019 451 L 2001 469" stroke="#405B75" stroke-width="2.5" stroke-linecap="round"/>
+<text x="2010.0" y="414.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Đã thu tiền?</text>
+<rect id="close" x="2140" y="540" width="180" height="80" rx="8" fill="#EAF2FA" stroke="#52708D" stroke-width="1.5"/>
+<text x="2230.0" y="571.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Đóng hủy, không ghi</text>
+<text x="2230.0" y="588.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">doanh số/giá trị trả</text>
+<circle id="e0" cx="2450" cy="580" r="20" fill="#FFFFFF" stroke="#213C59" stroke-width="3.4"/>
+<text x="2450.0" y="616.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Đã hủy</text>
+<rect id="approve" x="2140" y="970" width="180" height="80" rx="8" fill="#FFFFFF" stroke="#52708D" stroke-width="1.5"/>
+<text x="2230.0" y="1001.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Xem xét hoàn toàn</text>
+<text x="2230.0" y="1018.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">bộ thực thu; độc lập</text>
+<polygon id="g4" points="2450,980 2480,1010 2450,1040 2420,1010" fill="#F1F5F9" stroke="#405B75" stroke-width="1.8"/>
+<path d="M 2441 1001 L 2459 1019 M 2459 1001 L 2441 1019" stroke="#405B75" stroke-width="2.5" stroke-linecap="round"/>
+<text x="2450.0" y="964.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Đã duyệt?</text>
+<rect id="pending" x="2580" y="970" width="180" height="80" rx="8" fill="#FFFFFF" stroke="#52708D" stroke-width="1.5"/>
+<text x="2670.0" y="1001.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Chờ người duyệt / bổ</text>
+<text x="2670.0" y="1018.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">sung bằng chứng</text>
+<rect id="ob" x="2580" y="660" width="180" height="80" rx="8" fill="#EAF2FA" stroke="#52708D" stroke-width="1.5"/>
+<text x="2670.0" y="691.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Ghi nghĩa vụ hoàn</text>
+<text x="2670.0" y="708.5" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="400" fill="#24374B" text-anchor="middle" dominant-baseline="middle">khoản đã thu</text>
+<circle id="e1" cx="2890" cy="700" r="20" fill="#FFFFFF" stroke="#213C59" stroke-width="3.4"/>
+<text x="2890.0" y="646.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">Chuyển TB05; chờ</text>
+<text x="2890.0" y="664.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#24374B" text-anchor="middle" dominant-baseline="middle">hoàn</text>
+<rect x="756.0" y="413.0" width="48.1" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="780.1" y="425.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Chưa</text>
+<rect x="486.6" y="310.0" width="96.8" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="535.0" y="322.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Có chứng từ</text>
+<rect x="730.2" y="480.0" width="29.7" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="745.0" y="492.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Rõ</text>
+<rect x="1182.6" y="150.0" width="124.8" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="1245.0" y="162.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Đúng / chưa thu</text>
+<rect x="1148.3" y="670.0" width="93.4" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="1195.0" y="682.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Hủy / sai số</text>
+<rect x="2051.8" y="430.0" width="56.4" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="2080.0" y="442.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Không</text>
+<rect x="2059.8" y="980.0" width="30.3" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="2075.0" y="992.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Có</text>
+<rect x="2505.9" y="980.0" width="48.1" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="2530.0" y="992.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Chưa</text>
+<rect x="2408.8" y="910.0" width="82.4" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="2450.0" y="922.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Đủ căn cứ</text>
+<rect x="2489.8" y="1030.0" width="30.3" height="24.0" rx="3" fill="#FFFFFF" fill-opacity="0.97"/>
+<text x="2505.0" y="1042.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="14" font-weight="500" fill="#334155" text-anchor="middle" dominant-baseline="middle">Có</text>
+<text x="30.0" y="1130.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="400" fill="#64748B" text-anchor="start" dominant-baseline="middle">SRM • TB02  |  Mô hình nghiệp vụ giả lập, không phải quy trình vận hành thực tế.</text>
+</svg>

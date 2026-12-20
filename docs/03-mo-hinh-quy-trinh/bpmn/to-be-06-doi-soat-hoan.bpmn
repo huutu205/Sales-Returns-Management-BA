@@ -1,0 +1,232 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="TB06_Definitions" targetNamespace="https://example.invalid/srm/bpmn" exporter="SRM BA Portfolio" exporterVersion="0.3">
+  <bpmn:process id="TB06_Process" name="TO-BE 06 — Đối soát khoản hoàn chưa rõ hoặc sai lệch" isExecutable="false">
+    <bpmn:documentation>BR-30–BR-34 • Không tạo lần chi mới khi chưa biết kết quả của lần chi trước; mô hình nghiệp vụ không thực thi; khách hàng là tác nhân bên ngoài hệ thống nội bộ. Các luồng chuyển TB khác là bàn giao quy trình, không phải trạng thái hoàn tất giao dịch.</bpmn:documentation>
+    <bpmn:laneSet id="TB06_LaneSet">
+      <bpmn:lane id="TB06_Lane_acct" name="Kế toán">
+        <bpmn:flowNodeRef>TB06_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_verify</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_g1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_wait</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_e0</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_discrep</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="TB06_Lane_sys" name="Hệ thống">
+        <bpmn:flowNodeRef>TB06_ok</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_no</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_e1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="TB06_Lane_mgr" name="Quản lý">
+        <bpmn:flowNodeRef>TB06_mgr</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB06_e2</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="TB06_s" name="Có hồ sơ từ TB05 / chứng từ mới">
+      <bpmn:outgoing>TB06_F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="TB06_verify" name="Đối chiếu chứng từ với lần chi đang mở">
+      <bpmn:incoming>TB06_F01</bpmn:incoming>
+      <bpmn:outgoing>TB06_F02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="TB06_g1" name="Kết quả đối soát?" gatewayDirection="Diverging">
+      <bpmn:incoming>TB06_F02</bpmn:incoming>
+      <bpmn:outgoing>TB06_F03</bpmn:outgoing>
+      <bpmn:outgoing>TB06_F05</bpmn:outgoing>
+      <bpmn:outgoing>TB06_F07</bpmn:outgoing>
+      <bpmn:outgoing>TB06_F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="TB06_wait" name="Lưu chờ bằng chứng; không chi lại">
+      <bpmn:incoming>TB06_F03</bpmn:incoming>
+      <bpmn:outgoing>TB06_F04</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="TB06_e0" name="Chờ; mở lại TB06">
+      <bpmn:incoming>TB06_F04</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:serviceTask id="TB06_ok" name="Xác minh chi đúng; ghi P một lần">
+      <bpmn:incoming>TB06_F05</bpmn:incoming>
+      <bpmn:outgoing>TB06_F06</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="TB06_no" name="Xác minh chưa chi; giải phóng H">
+      <bpmn:incoming>TB06_F07</bpmn:incoming>
+      <bpmn:outgoing>TB06_F08</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="TB06_merge" name="" gatewayDirection="Converging">
+      <bpmn:incoming>TB06_F06</bpmn:incoming>
+      <bpmn:incoming>TB06_F08</bpmn:incoming>
+      <bpmn:outgoing>TB06_F09</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="TB06_e1" name="Trở TB05 để kiểm tra số còn lại">
+      <bpmn:incoming>TB06_F09</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="TB06_discrep" name="Ghi thực chi và sai lệch riêng; không cấn trừ P">
+      <bpmn:incoming>TB06_F10</bpmn:incoming>
+      <bpmn:outgoing>TB06_F11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="TB06_mgr" name="Xem xét và chuyển xử lý ngoài luồng MVP">
+      <bpmn:incoming>TB06_F11</bpmn:incoming>
+      <bpmn:outgoing>TB06_F12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="TB06_e2" name="Chờ giải quyết; chặn chi mới">
+      <bpmn:incoming>TB06_F12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="TB06_F01" sourceRef="TB06_s" targetRef="TB06_verify" />
+    <bpmn:sequenceFlow id="TB06_F02" sourceRef="TB06_verify" targetRef="TB06_g1" />
+    <bpmn:sequenceFlow id="TB06_F03" sourceRef="TB06_g1" targetRef="TB06_wait" name="Chưa rõ" />
+    <bpmn:sequenceFlow id="TB06_F04" sourceRef="TB06_wait" targetRef="TB06_e0" />
+    <bpmn:sequenceFlow id="TB06_F05" sourceRef="TB06_g1" targetRef="TB06_ok" name="Chi đúng" />
+    <bpmn:sequenceFlow id="TB06_F06" sourceRef="TB06_ok" targetRef="TB06_merge" />
+    <bpmn:sequenceFlow id="TB06_F07" sourceRef="TB06_g1" targetRef="TB06_no" name="Chắc chắn chưa chi" />
+    <bpmn:sequenceFlow id="TB06_F08" sourceRef="TB06_no" targetRef="TB06_merge" />
+    <bpmn:sequenceFlow id="TB06_F09" sourceRef="TB06_merge" targetRef="TB06_e1" />
+    <bpmn:sequenceFlow id="TB06_F10" sourceRef="TB06_g1" targetRef="TB06_discrep" name="Có chi sai lệch" />
+    <bpmn:sequenceFlow id="TB06_F11" sourceRef="TB06_discrep" targetRef="TB06_mgr" />
+    <bpmn:sequenceFlow id="TB06_F12" sourceRef="TB06_mgr" targetRef="TB06_e2" />
+  </bpmn:process>
+  <bpmn:collaboration id="TB06_Collaboration">
+    <bpmn:participant id="TB06_Pool" name="Cửa hàng bán lẻ" processRef="TB06_Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="TB06_Diagram" name="TO-BE 06 — Đối soát khoản hoàn chưa rõ hoặc sai lệch">
+    <bpmndi:BPMNPlane id="TB06_Plane" bpmnElement="TB06_Collaboration">
+      <bpmndi:BPMNShape id="TB06_Pool_di" bpmnElement="TB06_Pool" isHorizontal="true">
+        <dc:Bounds x="30.0" y="80.0" width="1675.0" height="780.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_Lane_acct_di" bpmnElement="TB06_Lane_acct" isHorizontal="true">
+        <dc:Bounds x="60.0" y="80.0" width="1645.0" height="300.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_Lane_sys_di" bpmnElement="TB06_Lane_sys" isHorizontal="true">
+        <dc:Bounds x="60.0" y="380.0" width="1645.0" height="280.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_Lane_mgr_di" bpmnElement="TB06_Lane_mgr" isHorizontal="true">
+        <dc:Bounds x="60.0" y="660.0" width="1645.0" height="200.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_s_di" bpmnElement="TB06_s">
+        <dc:Bounds x="230.0" y="210.0" width="40.0" height="40.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="181.5" y="255.0" width="137.0" height="40.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_verify_di" bpmnElement="TB06_verify">
+        <dc:Bounds x="380.0" y="190.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_g1_di" bpmnElement="TB06_g1" isMarkerVisible="true">
+        <dc:Bounds x="660.0" y="200.0" width="60.0" height="60.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="625.2" y="173.0" width="129.7" height="22.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_wait_di" bpmnElement="TB06_wait">
+        <dc:Bounds x="820.0" y="110.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_e0_di" bpmnElement="TB06_e0">
+        <dc:Bounds x="1110.0" y="130.0" width="40.0" height="40.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1066.1" y="103.0" width="127.8" height="22.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_ok_di" bpmnElement="TB06_ok">
+        <dc:Bounds x="820.0" y="420.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_no_di" bpmnElement="TB06_no">
+        <dc:Bounds x="820.0" y="540.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_merge_di" bpmnElement="TB06_merge" isMarkerVisible="true">
+        <dc:Bounds x="1100.0" y="490.0" width="60.0" height="60.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_e1_di" bpmnElement="TB06_e1">
+        <dc:Bounds x="1330.0" y="500.0" width="40.0" height="40.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1272.9" y="545.0" width="154.1" height="40.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_discrep_di" bpmnElement="TB06_discrep">
+        <dc:Bounds x="1040.0" y="260.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_mgr_di" bpmnElement="TB06_mgr">
+        <dc:Bounds x="1260.0" y="720.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB06_e2_di" bpmnElement="TB06_e2">
+        <dc:Bounds x="1550.0" y="740.0" width="40.0" height="40.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1493.6" y="785.0" width="152.7" height="40.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="TB06_F01_di" bpmnElement="TB06_F01">
+        <di:waypoint x="270" y="230" />
+        <di:waypoint x="380" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F02_di" bpmnElement="TB06_F02">
+        <di:waypoint x="560" y="230" />
+        <di:waypoint x="660" y="230" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F03_di" bpmnElement="TB06_F03">
+        <di:waypoint x="720" y="230" />
+        <di:waypoint x="800" y="230" />
+        <di:waypoint x="800" y="150" />
+        <di:waypoint x="820" y="150" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="726.7" y="200.0" width="66.6" height="24.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F04_di" bpmnElement="TB06_F04">
+        <di:waypoint x="1000" y="150" />
+        <di:waypoint x="1110" y="150" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F05_di" bpmnElement="TB06_F05">
+        <di:waypoint x="690" y="260" />
+        <di:waypoint x="690" y="460" />
+        <di:waypoint x="820" y="460" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="741.1" y="430.0" width="74.5" height="24.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F06_di" bpmnElement="TB06_F06">
+        <di:waypoint x="1000" y="460" />
+        <di:waypoint x="1080" y="460" />
+        <di:waypoint x="1080" y="520" />
+        <di:waypoint x="1100" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F07_di" bpmnElement="TB06_F07">
+        <di:waypoint x="720" y="230" />
+        <di:waypoint x="740" y="230" />
+        <di:waypoint x="740" y="580" />
+        <di:waypoint x="820" y="580" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="746.0" y="330.0" width="148.8" height="24.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F08_di" bpmnElement="TB06_F08">
+        <di:waypoint x="1000" y="580" />
+        <di:waypoint x="1180" y="580" />
+        <di:waypoint x="1180" y="520" />
+        <di:waypoint x="1160" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F09_di" bpmnElement="TB06_F09">
+        <di:waypoint x="1130" y="490" />
+        <di:waypoint x="1130" y="470" />
+        <di:waypoint x="1310" y="470" />
+        <di:waypoint x="1310" y="520" />
+        <di:waypoint x="1330" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F10_di" bpmnElement="TB06_F10">
+        <di:waypoint x="720" y="230" />
+        <di:waypoint x="750" y="230" />
+        <di:waypoint x="750" y="300" />
+        <di:waypoint x="1040" y="300" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="838.5" y="270.0" width="113.0" height="24.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F11_di" bpmnElement="TB06_F11">
+        <di:waypoint x="1220" y="300" />
+        <di:waypoint x="1240" y="300" />
+        <di:waypoint x="1240" y="760" />
+        <di:waypoint x="1260" y="760" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB06_F12_di" bpmnElement="TB06_F12">
+        <di:waypoint x="1440" y="760" />
+        <di:waypoint x="1550" y="760" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

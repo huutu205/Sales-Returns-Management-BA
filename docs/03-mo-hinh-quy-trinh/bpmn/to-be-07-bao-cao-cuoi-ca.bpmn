@@ -1,0 +1,238 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="TB07_Definitions" targetNamespace="https://example.invalid/srm/bpmn" exporter="SRM BA Portfolio" exporterVersion="0.3">
+  <bpmn:process id="TB07_Process" name="TO-BE 07 — Đối soát cuối ca và báo cáo" isExecutable="false">
+    <bpmn:documentation>BR-04–BR-05, BR-34–BR-37 • Đối chiếu doanh số, giá trị hàng trả, tiền và tồn; mô hình nghiệp vụ không thực thi; khách hàng là tác nhân bên ngoài hệ thống nội bộ. Các luồng chuyển TB khác là bàn giao quy trình, không phải trạng thái hoàn tất giao dịch.</bpmn:documentation>
+    <bpmn:laneSet id="TB07_LaneSet">
+      <bpmn:lane id="TB07_Lane_cash" name="Thu ngân / NV đổi trả">
+        <bpmn:flowNodeRef>TB07_t1</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="TB07_Lane_stock" name="Nhân viên kho">
+        <bpmn:flowNodeRef>TB07_t2</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="TB07_Lane_acct" name="Kế toán">
+        <bpmn:flowNodeRef>TB07_s</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB07_t3</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB07_g1</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB07_t5</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="TB07_Lane_sys" name="Hệ thống">
+        <bpmn:flowNodeRef>TB07_t4</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB07_t7</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="TB07_Lane_mgr" name="Quản lý">
+        <bpmn:flowNodeRef>TB07_t6</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB07_merge</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB07_review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>TB07_e</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="TB07_s" name="Đến kỳ chốt ca">
+      <bpmn:outgoing>TB07_F01</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="TB07_t1" name="Đối chiếu hóa đơn, yêu cầu và giữ chỗ mở">
+      <bpmn:incoming>TB07_F01</bpmn:incoming>
+      <bpmn:outgoing>TB07_F02</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="TB07_t2" name="Kiểm đếm; đối chiếu các nhóm tồn">
+      <bpmn:incoming>TB07_F02</bpmn:incoming>
+      <bpmn:outgoing>TB07_F03</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="TB07_t3" name="Đối chiếu thu/chi, nghĩa vụ và chứng từ">
+      <bpmn:incoming>TB07_F03</bpmn:incoming>
+      <bpmn:outgoing>TB07_F04</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="TB07_t4" name="Tổng hợp số vận hành, tiền và tồn theo kỳ">
+      <bpmn:incoming>TB07_F04</bpmn:incoming>
+      <bpmn:outgoing>TB07_F05</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="TB07_g1" name="Có sai lệch / việc mở?" gatewayDirection="Diverging">
+      <bpmn:incoming>TB07_F05</bpmn:incoming>
+      <bpmn:outgoing>TB07_F06</bpmn:outgoing>
+      <bpmn:outgoing>TB07_F10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="TB07_t5" name="Ghi sự việc, căn cứ; chuyển đúng vai trò">
+      <bpmn:incoming>TB07_F06</bpmn:incoming>
+      <bpmn:outgoing>TB07_F07</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="TB07_t6" name="Duyệt hướng xử lý; giao đúng vai trò">
+      <bpmn:incoming>TB07_F07</bpmn:incoming>
+      <bpmn:outgoing>TB07_F08</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="TB07_t7" name="Cập nhật số đã xác minh; lưu các việc còn mở">
+      <bpmn:incoming>TB07_F08</bpmn:incoming>
+      <bpmn:outgoing>TB07_F09</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="TB07_merge" name="" gatewayDirection="Converging">
+      <bpmn:incoming>TB07_F09</bpmn:incoming>
+      <bpmn:incoming>TB07_F10</bpmn:incoming>
+      <bpmn:outgoing>TB07_F11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="TB07_review" name="Xem số và danh sách việc cần theo dõi">
+      <bpmn:incoming>TB07_F11</bpmn:incoming>
+      <bpmn:outgoing>TB07_F12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="TB07_e" name="Báo cáo kỳ được lập">
+      <bpmn:incoming>TB07_F12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="TB07_F01" sourceRef="TB07_s" targetRef="TB07_t1" />
+    <bpmn:sequenceFlow id="TB07_F02" sourceRef="TB07_t1" targetRef="TB07_t2" />
+    <bpmn:sequenceFlow id="TB07_F03" sourceRef="TB07_t2" targetRef="TB07_t3" />
+    <bpmn:sequenceFlow id="TB07_F04" sourceRef="TB07_t3" targetRef="TB07_t4" />
+    <bpmn:sequenceFlow id="TB07_F05" sourceRef="TB07_t4" targetRef="TB07_g1" />
+    <bpmn:sequenceFlow id="TB07_F06" sourceRef="TB07_g1" targetRef="TB07_t5" name="Có" />
+    <bpmn:sequenceFlow id="TB07_F07" sourceRef="TB07_t5" targetRef="TB07_t6" />
+    <bpmn:sequenceFlow id="TB07_F08" sourceRef="TB07_t6" targetRef="TB07_t7" />
+    <bpmn:sequenceFlow id="TB07_F09" sourceRef="TB07_t7" targetRef="TB07_merge" />
+    <bpmn:sequenceFlow id="TB07_F10" sourceRef="TB07_g1" targetRef="TB07_merge" name="Không" />
+    <bpmn:sequenceFlow id="TB07_F11" sourceRef="TB07_merge" targetRef="TB07_review" />
+    <bpmn:sequenceFlow id="TB07_F12" sourceRef="TB07_review" targetRef="TB07_e" />
+  </bpmn:process>
+  <bpmn:collaboration id="TB07_Collaboration">
+    <bpmn:participant id="TB07_Pool" name="Cửa hàng bán lẻ" processRef="TB07_Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="TB07_Diagram" name="TO-BE 07 — Đối soát cuối ca và báo cáo">
+    <bpmndi:BPMNPlane id="TB07_Plane" bpmnElement="TB07_Collaboration">
+      <bpmndi:BPMNShape id="TB07_Pool_di" bpmnElement="TB07_Pool" isHorizontal="true">
+        <dc:Bounds x="30.0" y="80.0" width="2775.0" height="920.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_Lane_cash_di" bpmnElement="TB07_Lane_cash" isHorizontal="true">
+        <dc:Bounds x="60.0" y="80.0" width="2745.0" height="160.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_Lane_stock_di" bpmnElement="TB07_Lane_stock" isHorizontal="true">
+        <dc:Bounds x="60.0" y="240.0" width="2745.0" height="170.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_Lane_acct_di" bpmnElement="TB07_Lane_acct" isHorizontal="true">
+        <dc:Bounds x="60.0" y="410.0" width="2745.0" height="220.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_Lane_sys_di" bpmnElement="TB07_Lane_sys" isHorizontal="true">
+        <dc:Bounds x="60.0" y="630.0" width="2745.0" height="180.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_Lane_mgr_di" bpmnElement="TB07_Lane_mgr" isHorizontal="true">
+        <dc:Bounds x="60.0" y="810.0" width="2745.0" height="190.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_s_di" bpmnElement="TB07_s">
+        <dc:Bounds x="230.0" y="500.0" width="40.0" height="40.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="193.5" y="545.0" width="113.0" height="22.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_t1_di" bpmnElement="TB07_t1">
+        <dc:Bounds x="380.0" y="120.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_t2_di" bpmnElement="TB07_t2">
+        <dc:Bounds x="600.0" y="280.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_t3_di" bpmnElement="TB07_t3">
+        <dc:Bounds x="820.0" y="480.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_t4_di" bpmnElement="TB07_t4">
+        <dc:Bounds x="1040.0" y="680.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_g1_di" bpmnElement="TB07_g1" isMarkerVisible="true">
+        <dc:Bounds x="1320.0" y="490.0" width="60.0" height="60.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1269.9" y="463.0" width="160.3" height="22.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_t5_di" bpmnElement="TB07_t5">
+        <dc:Bounds x="1480.0" y="520.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_t6_di" bpmnElement="TB07_t6">
+        <dc:Bounds x="1700.0" y="860.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_t7_di" bpmnElement="TB07_t7">
+        <dc:Bounds x="1920.0" y="680.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_merge_di" bpmnElement="TB07_merge" isMarkerVisible="true">
+        <dc:Bounds x="2200.0" y="870.0" width="60.0" height="60.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_review_di" bpmnElement="TB07_review">
+        <dc:Bounds x="2360.0" y="860.0" width="180.0" height="80.0" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="TB07_e_di" bpmnElement="TB07_e">
+        <dc:Bounds x="2650.0" y="880.0" width="40.0" height="40.0" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="2595.4" y="925.0" width="149.2" height="22.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="TB07_F01_di" bpmnElement="TB07_F01">
+        <di:waypoint x="270" y="520" />
+        <di:waypoint x="360" y="520" />
+        <di:waypoint x="360" y="160" />
+        <di:waypoint x="380" y="160" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F02_di" bpmnElement="TB07_F02">
+        <di:waypoint x="560" y="160" />
+        <di:waypoint x="580" y="160" />
+        <di:waypoint x="580" y="320" />
+        <di:waypoint x="600" y="320" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F03_di" bpmnElement="TB07_F03">
+        <di:waypoint x="780" y="320" />
+        <di:waypoint x="800" y="320" />
+        <di:waypoint x="800" y="520" />
+        <di:waypoint x="820" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F04_di" bpmnElement="TB07_F04">
+        <di:waypoint x="1000" y="520" />
+        <di:waypoint x="1020" y="520" />
+        <di:waypoint x="1020" y="720" />
+        <di:waypoint x="1040" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F05_di" bpmnElement="TB07_F05">
+        <di:waypoint x="1220" y="720" />
+        <di:waypoint x="1300" y="720" />
+        <di:waypoint x="1300" y="520" />
+        <di:waypoint x="1320" y="520" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F06_di" bpmnElement="TB07_F06">
+        <di:waypoint x="1380" y="520" />
+        <di:waypoint x="1460" y="520" />
+        <di:waypoint x="1460" y="560" />
+        <di:waypoint x="1480" y="560" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1404.8" y="490.0" width="30.3" height="24.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F07_di" bpmnElement="TB07_F07">
+        <di:waypoint x="1660" y="560" />
+        <di:waypoint x="1680" y="560" />
+        <di:waypoint x="1680" y="900" />
+        <di:waypoint x="1700" y="900" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F08_di" bpmnElement="TB07_F08">
+        <di:waypoint x="1880" y="900" />
+        <di:waypoint x="1900" y="900" />
+        <di:waypoint x="1900" y="720" />
+        <di:waypoint x="1920" y="720" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F09_di" bpmnElement="TB07_F09">
+        <di:waypoint x="2100" y="720" />
+        <di:waypoint x="2180" y="720" />
+        <di:waypoint x="2180" y="900" />
+        <di:waypoint x="2200" y="900" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F10_di" bpmnElement="TB07_F10">
+        <di:waypoint x="1350" y="550" />
+        <di:waypoint x="1350" y="670" />
+        <di:waypoint x="2280" y="670" />
+        <di:waypoint x="2280" y="900" />
+        <di:waypoint x="2260" y="900" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1786.8" y="640.0" width="56.4" height="24.0" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F11_di" bpmnElement="TB07_F11">
+        <di:waypoint x="2230" y="870" />
+        <di:waypoint x="2230" y="850" />
+        <di:waypoint x="2340" y="850" />
+        <di:waypoint x="2340" y="900" />
+        <di:waypoint x="2360" y="900" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="TB07_F12_di" bpmnElement="TB07_F12">
+        <di:waypoint x="2540" y="900" />
+        <di:waypoint x="2650" y="900" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
