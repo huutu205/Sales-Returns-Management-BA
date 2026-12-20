@@ -1,0 +1,50 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #64748B
+skinparam usecase {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam actor {
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam rectangle {
+  BorderColor #A7B9C8
+  BackgroundColor #FFFFFF
+}
+skinparam nodesep 38
+skinparam ranksep 55
+title
+HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ
+ĐỔI/TRẢ — TIẾP NHẬN VÀ GỬI YÊU CẦU
+end title
+actor "Nhân viên đổi trả" as DT
+actor "Nhân viên kho" as KHO
+rectangle "HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ" {
+  usecase "UC-23\nTiếp nhận yêu cầu đổi/trả" as UC23
+  usecase "UC-24\nKiểm tra và giữ hàng khách" as UC24
+  usecase "UC-25\nChọn hàng thay thế" as UC25
+  usecase "UC-26\nGửi yêu cầu đổi/trả" as UC26
+  usecase "UC-27\nSửa yêu cầu đã gửi" as UC27
+  usecase "UC-28\nTính và giữ hạn mức\nđổi/trả" as UC28
+}
+DT -right- UC23
+KHO -right- UC24
+DT -right- UC25
+DT -right- UC26
+DT -right- UC27
+UC25 ..> UC23 : <<extend>>\n[loại đổi]
+UC25 ..> UC27 : <<extend>>\n[cần chọn lại SKU]
+UC26 ..> UC28 : <<include>>
+UC27 ..> UC28 : <<include>>
+legend bottom
+  <<include>>: hành vi bắt buộc dùng chung.
+  <<extend>>: bổ sung tại điểm mở rộng có điều kiện; xem đặc tả.
+endlegend
+@enduml

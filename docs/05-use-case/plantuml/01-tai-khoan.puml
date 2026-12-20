@@ -1,0 +1,54 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #64748B
+skinparam usecase {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam actor {
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam rectangle {
+  BorderColor #A7B9C8
+  BackgroundColor #FFFFFF
+}
+skinparam nodesep 38
+skinparam ranksep 55
+title
+HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ
+TÀI KHOẢN, QUYỀN VÀ NHẬT KÝ
+end title
+actor "Nhân viên (chung)" as NV <<abstract>>
+actor "Thu ngân" as TN
+actor "Nhân viên đổi trả" as DT
+actor "Nhân viên kho" as KHO
+actor "Quản lý cửa hàng" as QL
+actor "Kế toán" as KT
+actor "Quản trị viên" as QT
+rectangle "HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ" {
+  usecase "UC-01\nĐăng nhập" as UC01
+  usecase "UC-02\nĐăng xuất" as UC02
+  usecase "UC-03\nXác nhận yêu cầu cấp quyền" as UC03
+  usecase "UC-04\nQuản lý tài khoản và quyền" as UC04
+  usecase "UC-05\nTra cứu nhật ký" as UC05
+}
+TN --|> NV
+DT --|> NV
+KHO --|> NV
+QL --|> NV
+KT --|> NV
+QT --|> NV
+NV -right- UC01
+NV -right- UC02
+QL -right- UC03
+QT -right- UC04
+QL -right- UC05
+KT -right- UC05
+QT -right- UC05
+@enduml

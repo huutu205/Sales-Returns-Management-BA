@@ -1,6 +1,6 @@
 # Hệ thống quản lý bán hàng và đổi trả
 
-**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.4
+**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.5
 
 Dự án mô phỏng bài toán quản lý bán hàng tại cửa hàng bán lẻ, từ lập hóa đơn, ghi nhận thanh toán và xuất kho đến tiếp nhận đổi/trả hàng, phê duyệt ngoại lệ, hoàn tiền và đối soát doanh thu.
 
@@ -64,6 +64,18 @@ Các sơ đồ nguồn đặt trong [bpmn/](docs/03-mo-hinh-quy-trinh/bpmn/), �
 
 Kiểm tra cấu trúc tài liệu: `python tools/validate_srs.py`. Các yêu cầu và mục tiêu NFR là baseline mô phỏng, chưa phải kết quả kiểm thử phần mềm.
 
+## Tài liệu Phase 05 — Use Case Diagram và Use Case Specification
+
+| Tài liệu | Nội dung |
+|---|---|
+| [Use Case tổng quát và phân nhóm](docs/05-use-case/01-tong-quat.md) | 6 vai trò trực tiếp, 1 actor chung trừu tượng, 1 sơ đồ tổng quát và 10 sơ đồ nhóm |
+| [Danh mục và ma trận truy vết UC–FR](docs/05-use-case/02-danh-muc-va-truy-vet.md) | 46 UC, đủ 48 FR, giải thích 4 include và 2 extend |
+| [Đặc tả Use Case](docs/05-use-case/dac-ta/) | 10 tài liệu có tác nhân, kích hoạt, điều kiện, luồng chính và ngoại lệ |
+| [Nguồn PlantUML](docs/05-use-case/plantuml/) · [SVG xem trước](docs/05-use-case/preview/) | 11 sơ đồ ở hai định dạng, cùng một mô hình |
+| [Rà soát Phase 05](docs/05-use-case/03-kiem-tra-phase-05.md) | 17 tình huống review, quyết định UML và tiêu chí cấu trúc |
+
+Kiểm tra cấu trúc: `python tools/validate_use_cases.py`. SVG được dựng bằng Graphviz từ mô hình chung; nguồn PlantUML chỉnh sửa được, chưa render bằng PlantUML tại môi trường hiện có.
+
 ## Lộ trình BA Portfolio
 
 | Phase | Đầu ra | Trạng thái nội dung |
@@ -72,7 +84,7 @@ Kiểm tra cấu trúc tài liệu: `python tools/validate_srs.py`. Các yêu c�
 | 02 | BRD, Business Rules, Decision Tables | Hoàn thành tài liệu baseline mô phỏng, đã soát xét |
 | 03 | AS-IS, TO-BE, BPMN | Hoàn thành 9 mô hình, đã soát xét tài liệu |
 | 04 | SRS, FR, NFR | Hoàn thành 7 tài liệu, đã soát xét baseline |
-| 05 | Use Case Diagram, Use Case Specification | Chưa thực hiện |
+| 05 | Use Case Diagram, Use Case Specification | Hoàn thành 46 UC, 11 sơ đồ và đặc tả; đã soát xét tài liệu |
 | 06 | Activity, Sequence, State, ERD, Data Dictionary | Chưa thực hiện |
 | 07 | User Story, Acceptance Criteria, UAT, RTM | Chưa thực hiện |
 | 08 | Wireframe, Prototype tiếng Việt | Chưa thực hiện |

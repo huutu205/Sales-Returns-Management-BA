@@ -1,0 +1,61 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #64748B
+skinparam usecase {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam actor {
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam rectangle {
+  BorderColor #A7B9C8
+  BackgroundColor #FFFFFF
+}
+skinparam nodesep 38
+skinparam ranksep 55
+title
+HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ
+ĐỔI/TRẢ — THỰC HIỆN, HỦY VÀ BÀN GIAO
+end title
+actor "Thu ngân" as TN
+actor "Nhân viên đổi trả" as DT
+actor "Nhân viên kho" as KHO
+actor "Quản lý cửa hàng" as QL
+actor "Kế toán" as KT
+rectangle "HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ" {
+  usecase "UC-29\nTừ chối hoặc hủy trước\nchấp nhận" as UC29
+  usecase "UC-30\nThu thêm tiền khi đổi" as UC30
+  usecase "UC-31\nChấp nhận trả hàng" as UC31
+  usecase "UC-32\nChấp nhận đổi hàng" as UC32
+  usecase "UC-33\nGhi nhận phần hàng trả" as UC33
+  usecase "UC-34\nXác nhận bàn giao và thông\nbáo" as UC34
+  usecase "UC-35\nTheo dõi hồ sơ đổi/trả" as UC35
+}
+DT -right- UC29
+UC29 -right- KT
+KHO -right- UC29
+TN -right- UC30
+DT -right- UC31
+DT -right- UC32
+KHO -right- UC34
+TN -right- UC34
+DT -right- UC34
+DT -right- UC35
+UC35 -right- QL
+KHO -right- UC35
+UC35 -right- KT
+TN -right- UC35
+UC31 ..> UC33 : <<include>>
+UC32 ..> UC33 : <<include>>
+legend bottom
+  <<include>>: hành vi bắt buộc dùng chung.
+  <<extend>>: bổ sung tại điểm mở rộng có điều kiện; xem đặc tả.
+endlegend
+@enduml

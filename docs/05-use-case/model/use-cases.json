@@ -1,0 +1,1888 @@
+{
+  "version": "0.5",
+  "actors": {
+    "NV": {
+      "name": "Nhân viên",
+      "kind": "abstract",
+      "stakeholder": "ST-01–ST-06",
+      "scope": "Vai trò chung cho xác thực, không cấp thêm quyền nghiệp vụ."
+    },
+    "TN": {
+      "name": "Thu ngân",
+      "kind": "role",
+      "stakeholder": "ST-02",
+      "scope": "Bán hàng/thu, thu T, hồ sơ và ca được giao; không chi hoàn hoặc duyệt."
+    },
+    "DT": {
+      "name": "Nhân viên đổi trả",
+      "kind": "role",
+      "stakeholder": "ST-03",
+      "scope": "Tiếp nhận, gửi, xử lý trả/đổi, thông báo; không tự duyệt hoặc chi."
+    },
+    "KHO": {
+      "name": "Nhân viên kho",
+      "kind": "role",
+      "stakeholder": "ST-04",
+      "scope": "Kiểm tra, kho, nhận/giao, đề nghị/thực thi điều chỉnh đã duyệt; thông tin hàng tối thiểu."
+    },
+    "QL": {
+      "name": "Quản lý cửa hàng",
+      "kind": "role",
+      "stakeholder": "ST-01",
+      "scope": "Cấu hình, quyết định độc lập, báo cáo, xem hoạt động; không thay KT chi."
+    },
+    "KT": {
+      "name": "Kế toán",
+      "kind": "role",
+      "stakeholder": "ST-05",
+      "scope": "Đối soát thu/chi, chuẩn bị và xác minh hoàn, sai lệch; không sửa hàng/giá."
+    },
+    "QT": {
+      "name": "Quản trị viên",
+      "kind": "role",
+      "stakeholder": "ST-06",
+      "scope": "Tài khoản/quyền có căn cứ, nhật ký kỹ thuật; không mặc định quyền tài chính."
+    }
+  },
+  "groups": [
+    {
+      "id": "01",
+      "slug": "tai-khoan",
+      "title": "Tài khoản, quyền và nhật ký",
+      "scope": "SC-01"
+    },
+    {
+      "id": "02",
+      "slug": "san-pham",
+      "title": "Sản phẩm và chính sách giá",
+      "scope": "SC-02"
+    },
+    {
+      "id": "03",
+      "slug": "ton-kho",
+      "title": "Tồn kho và điều chỉnh",
+      "scope": "SC-03"
+    },
+    {
+      "id": "04",
+      "slug": "khach-hang",
+      "title": "Hồ sơ khách hàng tùy chọn",
+      "scope": "SC-04"
+    },
+    {
+      "id": "05",
+      "slug": "ban-hang",
+      "title": "Bán hàng, thu và hủy hóa đơn",
+      "scope": "SC-05 / SC-08"
+    },
+    {
+      "id": "06a",
+      "slug": "doi-tra-tiep-nhan",
+      "title": "Đổi/trả — Tiếp nhận và gửi yêu cầu",
+      "scope": "SC-06 / SC-07"
+    },
+    {
+      "id": "06b",
+      "slug": "doi-tra-thuc-hien",
+      "title": "Đổi/trả — Thực hiện, hủy và bàn giao",
+      "scope": "SC-06 / SC-08"
+    },
+    {
+      "id": "07",
+      "slug": "phe-duyet",
+      "title": "Phê duyệt ngoại lệ và hủy có tiền",
+      "scope": "SC-07 / SC-08"
+    },
+    {
+      "id": "08",
+      "slug": "hoan-tien",
+      "title": "Hoàn tiền và đối soát",
+      "scope": "SC-08"
+    },
+    {
+      "id": "09",
+      "slug": "bao-cao",
+      "title": "Báo cáo và đối soát cuối ca",
+      "scope": "SC-09"
+    }
+  ],
+  "cases": [
+    {
+      "id": "UC-01",
+      "group": "01",
+      "title": "Đăng nhập",
+      "primary": [
+        "NV"
+      ],
+      "support": [],
+      "fr": [
+        "FR-01",
+        "FR-03"
+      ],
+      "trigger": "Nhân viên cần truy cập hệ thống.",
+      "pre": "Có tài khoản nội bộ.",
+      "main": [
+        "Nhân viên nhập thông tin xác thực.",
+        "Hệ thống kiểm tra tài khoản đang hoạt động và thông tin xác thực, áp dụng giới hạn thử sai.",
+        "Hệ thống cấp phiên theo danh tính và quyền, hiển thị trang công việc phù hợp."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Sai thông tin hoặc tài khoản bị khóa: thông báo không hợp lệ, không cấp phiên."
+        },
+        {
+          "at": "2",
+          "action": "Vượt giới hạn thử sai: tạm hạn chế theo NFR-06; không tiết lộ bí mật."
+        }
+      ],
+      "post": "Phiên hợp lệ; không phát sinh giao dịch bán/kho/tiền.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-02",
+      "group": "01",
+      "title": "Đăng xuất",
+      "primary": [
+        "NV"
+      ],
+      "support": [],
+      "fr": [
+        "FR-01",
+        "FR-03"
+      ],
+      "trigger": "Nhân viên muốn kết thúc phiên.",
+      "pre": "Có phiên hiện tại.",
+      "main": [
+        "Nhân viên yêu cầu đăng xuất.",
+        "Hệ thống thu hồi phiên và chuyển về màn hình đăng nhập."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Phiên đã hết hạn hoặc bị thu hồi: vẫn đưa về đăng nhập; truy cập nghiệp vụ tiếp theo bị chặn."
+        }
+      ],
+      "post": "Phiên không còn dùng được; hồ sơ nghiệp vụ đã lưu giữ nguyên.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-03",
+      "group": "01",
+      "title": "Xác nhận yêu cầu cấp quyền",
+      "primary": [
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-02",
+        "FR-03",
+        "FR-04"
+      ],
+      "trigger": "Cần cấp, đổi hoặc thu hồi quyền nhân viên.",
+      "pre": "QL có quyền xác nhận; có căn cứ và người được cấp quyền.",
+      "main": [
+        "QL xác định tài khoản, quyền cần cấp/thu hồi và phạm vi.",
+        "Hệ thống kiểm tra quyền và lưu yêu cầu có căn cứ, người xác nhận, thời điểm; chuyển QT xử lý.",
+        "QL theo dõi kết quả."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Thiếu căn cứ/phạm vi: không chuyển yêu cầu; bổ sung."
+        },
+        {
+          "at": "2",
+          "action": "QL không có quyền tương ứng: từ chối và ghi nhận."
+        }
+      ],
+      "post": "Yêu cầu quyền được ghi; chưa làm thay đổi quyền tài khoản tới khi UC-04 thực hiện.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-04",
+      "group": "01",
+      "title": "Quản lý tài khoản và quyền",
+      "primary": [
+        "QT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-02",
+        "FR-03",
+        "FR-04"
+      ],
+      "trigger": "QT nhận yêu cầu quyền có căn cứ hoặc cần quản lý tài khoản.",
+      "pre": "QT được cấp quyền kỹ thuật; yêu cầu QL hợp lệ khi cấp/thu hồi quyền.",
+      "main": [
+        "QT tìm hoặc tạo tài khoản nội bộ, nhập trạng thái và gán/thu hồi vai trò đúng căn cứ.",
+        "Hệ thống kiểm tra dữ liệu, quyền được yêu cầu và tính hợp lệ của căn cứ.",
+        "Hệ thống ghi thay đổi, lưu quyền trước/sau và người thực hiện; áp quyền mới ở yêu cầu kế tiếp, thu hồi phiên khi ngừng tài khoản."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Thiếu căn cứ hoặc QT tự cấp quyền nghiệp vụ: chặn."
+        },
+        {
+          "at": "2",
+          "action": "Tài khoản đã gắn chứng từ: không xóa danh tính, chỉ ngừng hoạt động."
+        },
+        {
+          "at": "3",
+          "action": "Thao tác lặp hoặc xung đột phiên bản: không ghi đúp; tải trạng thái."
+        }
+      ],
+      "post": "Tài khoản/quyền hợp lệ, lịch sử còn nguyên; QT không mặc định có quyền duyệt hoặc chi.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-05",
+      "group": "01",
+      "title": "Tra cứu nhật ký",
+      "primary": [
+        "QL",
+        "KT",
+        "QT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-04",
+        "FR-03"
+      ],
+      "trigger": "Cần kiểm tra thao tác nhạy cảm.",
+      "pre": "Người tra có quyền đọc loại nhật ký tương ứng.",
+      "main": [
+        "Chọn nguồn hoặc khoảng ngày, tác nhân, loại hành động.",
+        "Hệ thống lọc theo phạm vi và trả lịch sử người, thời điểm, trước/sau, lý do, tham chiếu khi có.",
+        "Người dùng mở chi tiết được phép để đối chiếu."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Không có kết quả: hiển thị trạng thái rỗng."
+        },
+        {
+          "at": "2",
+          "action": "ID ngoài phạm vi: từ chối, không lộ chi tiết tài chính hoặc bí mật."
+        },
+        {
+          "at": "3",
+          "action": "Yêu cầu sửa/xóa: chặn."
+        }
+      ],
+      "post": "Chỉ đọc; QT chỉ xem nhật ký kỹ thuật/quyền phù hợp, KT xem tài chính liên quan.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-06",
+      "group": "02",
+      "title": "Quản lý nhóm và SKU",
+      "primary": [
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-05",
+        "FR-04"
+      ],
+      "trigger": "Cần thêm, sửa hoặc ngừng kinh doanh sản phẩm.",
+      "pre": "QL có quyền danh mục.",
+      "main": [
+        "QL nhập hoặc chọn nhóm/SKU, mã, tên, đơn vị, trạng thái, chính sách nhóm.",
+        "Hệ thống kiểm tra mã duy nhất, trường bắt buộc, giá không âm.",
+        "QL xác nhận lưu; hệ thống ghi phiên bản/lịch sử và cập nhật danh mục."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Mã trùng hoặc dữ liệu sai: không ghi; sửa trường lỗi."
+        },
+        {
+          "at": "3",
+          "action": "SKU đã có lịch sử: chỉ ngừng kinh doanh thay xóa; hóa đơn cũ vẫn tra được."
+        }
+      ],
+      "post": "SKU được lưu/cập nhật; không thay đổi chứng từ đã hoàn tất.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-07",
+      "group": "02",
+      "title": "Cấu hình giá và chính sách nhóm",
+      "primary": [
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-06",
+        "FR-04"
+      ],
+      "trigger": "Cần thay đổi giá, giảm giá hoặc điều kiện nhóm.",
+      "pre": "QL có quyền; SKU/nhóm hợp lệ.",
+      "main": [
+        "QL chọn SKU/chương trình, nhập giá hoặc mức giảm, điều kiện nhóm, thời gian hiệu lực.",
+        "Hệ thống kiểm tra số tiền, điều kiện và phạm vi hiệu lực.",
+        "QL xác nhận; hệ thống lưu phiên bản và nhật ký."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Giá âm/giảm vượt tiền hàng hoặc dữ liệu thiếu: chặn."
+        },
+        {
+          "at": "2",
+          "action": "Yêu cầu thay D+7 hoặc ngưỡng 2 triệu trên từng giao dịch: không hỗ trợ; quản lý thay đổi baseline riêng."
+        },
+        {
+          "at": "3",
+          "action": "Hóa đơn đã chốt giữ chính sách/giá gốc; không cập nhật hồi tố."
+        }
+      ],
+      "post": "Phiên bản mới có hiệu lực theo cấu hình; giá và phân bổ lịch sử bất biến.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-08",
+      "group": "02",
+      "title": "Tra cứu sản phẩm",
+      "primary": [
+        "TN",
+        "DT",
+        "KHO",
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-07",
+        "FR-08"
+      ],
+      "trigger": "Nhân viên cần tìm SKU hoặc thông tin bán/đổi.",
+      "pre": "Có quyền danh mục trong phạm vi.",
+      "main": [
+        "Nhập mã/tên hoặc lọc nhóm, trạng thái.",
+        "Hệ thống hiển thị SKU, giá hiệu lực, chính sách nhóm và tồn khả dụng theo quyền.",
+        "Người dùng chọn xem chi tiết hoặc dùng SKU hợp lệ trong hồ sơ."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Không tìm thấy SKU: thông báo, đổi bộ lọc."
+        },
+        {
+          "at": "3",
+          "action": "SKU ngừng kinh doanh: vẫn xem lịch sử nhưng không chọn bán/đổi mới."
+        }
+      ],
+      "post": "Không thay đổi danh mục hoặc tồn.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-09",
+      "group": "03",
+      "title": "Tra cứu tồn và sổ kho",
+      "primary": [
+        "KHO",
+        "QL",
+        "TN",
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-08",
+        "FR-07"
+      ],
+      "trigger": "Cần biết số lượng khả dụng hoặc đối chiếu tồn.",
+      "pre": "Có quyền xem kho; TN/DT giới hạn khả dụng.",
+      "main": [
+        "Chọn SKU hoặc thời gian nguồn.",
+        "Hệ thống tính khả dụng B−R; hiển thị B/R/U/Q và lịch sử với KHO/QL, khả dụng với TN/DT.",
+        "Người có quyền xem chi tiết biến động và nguồn."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Không có SKU/kết quả: hiện rỗng."
+        },
+        {
+          "at": "3",
+          "action": "Người dùng ngoài quyền sổ kho không thấy biến động chi tiết; không cộng Q hoặc U vào khả dụng."
+        }
+      ],
+      "post": "Thông tin tồn chỉ đọc; B/R/U/Q không thay đổi.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-10",
+      "group": "03",
+      "title": "Ghi nhập tồn",
+      "primary": [
+        "KHO"
+      ],
+      "support": [],
+      "fr": [
+        "FR-09",
+        "FR-04"
+      ],
+      "trigger": "Kho nhận tồn đầu kỳ hoặc bổ sung hàng.",
+      "pre": "SKU hợp lệ; có căn cứ nội bộ và kết quả phân loại.",
+      "main": [
+        "KHO chọn SKU, số lượng, nhóm B hoặc U, lý do và chứng từ.",
+        "Hệ thống kiểm tra lượng nguyên dương, nhóm tồn và ID phiếu.",
+        "KHO xác nhận; hệ thống ghi bút toán, số dư và nhật ký đúng một lần."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Số lượng sai/thiếu chứng từ: không ghi."
+        },
+        {
+          "at": "3",
+          "action": "Gửi lại cùng ID: trả kết quả đã ghi, không tăng tồn lần hai."
+        }
+      ],
+      "post": "B hoặc U tăng đúng lượng; không tạo công nợ/mua hàng.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-11",
+      "group": "03",
+      "title": "Đề nghị điều chỉnh tồn",
+      "primary": [
+        "KHO"
+      ],
+      "support": [],
+      "fr": [
+        "FR-10",
+        "FR-04"
+      ],
+      "trigger": "Phát hiện chênh lệch hoặc cần điều chỉnh phân loại.",
+      "pre": "Có SKU, hiện trạng và lý do/căn cứ.",
+      "main": [
+        "KHO nhập số thay đổi hoặc số đích, nhóm tồn và bằng chứng.",
+        "Hệ thống kiểm tra phiếu, ghi phiên bản và người đề nghị.",
+        "KHO gửi yêu cầu; hệ thống chuyển chờ duyệt."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Thiếu lý do hoặc lượng không hợp lệ: yêu cầu bổ sung."
+        },
+        {
+          "at": "3",
+          "action": "Sửa sau duyệt: tạo phiên bản cần duyệt lại; không dùng quyết định cũ."
+        }
+      ],
+      "post": "Phiếu chờ duyệt; chưa đổi số dư.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-12",
+      "group": "03",
+      "title": "Duyệt điều chỉnh tồn",
+      "primary": [
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-10",
+        "FR-03",
+        "FR-04"
+      ],
+      "trigger": "Có phiếu kho chờ quyết định.",
+      "pre": "QL độc lập với người đề nghị; phiên bản phiếu còn hiệu lực.",
+      "main": [
+        "QL xem phiếu, lý do, số dư liên quan và bằng chứng.",
+        "QL chọn duyệt/từ chối kèm lý do.",
+        "Hệ thống kiểm soát độc lập, lưu quyết định và chuyển trạng thái đúng phiên bản."
+      ],
+      "alt": [
+        {
+          "at": "3",
+          "action": "Tự duyệt, thiếu người có thẩm quyền hoặc phiếu thay đổi: giữ chờ/đánh giá lại."
+        },
+        {
+          "at": "3",
+          "action": "Từ chối có lý do: không chuyển thực hiện."
+        }
+      ],
+      "post": "Quyết định được lưu; số dư chưa thay đổi; duyệt không vượt kiểm tra lúc ghi.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-13",
+      "group": "03",
+      "title": "Thực hiện điều chỉnh đã duyệt",
+      "primary": [
+        "KHO"
+      ],
+      "support": [],
+      "fr": [
+        "FR-11",
+        "FR-04"
+      ],
+      "trigger": "KHO nhận phiếu đã duyệt.",
+      "pre": "Phiếu hợp lệ, đúng phiên bản, chưa thực hiện.",
+      "main": [
+        "KHO mở phiếu và đối chiếu hiện trạng.",
+        "Hệ thống kiểm tra số dư và giữ chỗ tại thời điểm ghi.",
+        "KHO xác nhận; hệ thống ghi bút toán đúng nội dung, nhật ký và trạng thái đã thực hiện nguyên tử."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Ví dụ B=5/R=4, giảm B=2 làm khả dụng âm: chặn; rà soát/duyệt lại nếu đổi căn cứ."
+        },
+        {
+          "at": "3",
+          "action": "Phiếu đã ghi: trả kết quả cũ, không sửa sổ lịch sử."
+        }
+      ],
+      "post": "0≤R≤B, U≥0; phiếu ghi một lần, có thể truy vết.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-14",
+      "group": "04",
+      "title": "Quản lý hồ sơ khách tùy chọn",
+      "primary": [
+        "TN",
+        "DT",
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-12",
+        "FR-03",
+        "FR-04"
+      ],
+      "trigger": "Khách đồng ý cung cấp thông tin hoặc cần tìm hồ sơ.",
+      "pre": "Quyền theo ca/phần việc, khách có thể không có hồ sơ.",
+      "main": [
+        "Nhân viên tra cứu tên hiển thị hoặc thông tin tối thiểu trong phạm vi.",
+        "Nếu có đồng ý, chọn hồ sơ hoặc tạo/cập nhật tên và liên hệ cần thiết.",
+        "Hệ thống kiểm tra quyền, lưu và giữ ID liên kết lịch sử; nhân viên có thể gắn vào hồ sơ giao dịch."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Khách không cung cấp: bỏ qua, dùng khách lẻ ở UC-16/23; không ép đăng ký."
+        },
+        {
+          "at": "2",
+          "action": "Thiếu đồng ý hoặc không quyền: không lưu liên hệ."
+        },
+        {
+          "at": "2",
+          "action": "Hồ sơ đã ẩn liên hệ: không phục hồi bằng cách bỏ qua kiểm soát."
+        }
+      ],
+      "post": "Hồ sơ tùy chọn hợp lệ hoặc tiếp tục khách lẻ; không có tài khoản khách.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-15",
+      "group": "04",
+      "title": "Rà soát thông tin khách",
+      "primary": [
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-12",
+        "FR-04"
+      ],
+      "trigger": "Cần rà soát hồ sơ không giao dịch 12 tháng.",
+      "pre": "QL có quyền; chính sách mô phỏng, chưa xác nhận thời hạn pháp lý.",
+      "main": [
+        "QL lọc hồ sơ không có giao dịch trong 12 tháng.",
+        "QL xem nhu cầu lưu giữ và chọn ẩn/ẩn danh liên hệ không cần thiết kèm lý do.",
+        "Hệ thống kiểm tra quyền, lưu quyết định, giữ ID và liên kết chứng từ."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Chưa đủ điều kiện rà soát: giữ nguyên."
+        },
+        {
+          "at": "2",
+          "action": "Cần giữ thông tin theo mục đích hợp lệ: ghi quyết định giữ; không tự xóa."
+        }
+      ],
+      "post": "Liên hệ được ẩn/giữ có căn cứ; chứng từ lịch sử vẫn truy theo quyền.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-16",
+      "group": "05",
+      "title": "Lập hóa đơn nháp",
+      "primary": [
+        "TN"
+      ],
+      "support": [],
+      "fr": [
+        "FR-13",
+        "FR-14",
+        "FR-12"
+      ],
+      "trigger": "Khách chọn hàng tại quầy.",
+      "pre": "TN có quyền lập bán trong ca; SKU đang bán.",
+      "main": [
+        "TN chọn SKU, lượng nguyên dương và khách lẻ hoặc hồ sơ có sẵn theo quyền; chọn một phương thức tiền mặt/chuyển khoản.",
+        "Hệ thống tính giá, giảm hợp lệ và tổng dự kiến theo quy tắc phân bổ.",
+        "TN sửa/thêm/bỏ dòng, xác nhận lưu nháp."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Không có hồ sơ khách: khách lẻ; không bắt buộc UC-14."
+        },
+        {
+          "at": "2",
+          "action": "Giảm vượt tiền hàng/giá không hợp lệ: chặn."
+        },
+        {
+          "at": "3",
+          "action": "Không còn dòng hợp lệ: chưa lưu nháp hợp lệ, bổ sung."
+        }
+      ],
+      "post": "Hóa đơn nháp; chưa giữ tồn, chưa thu, chưa ghi doanh số.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-17",
+      "group": "05",
+      "title": "Chốt hóa đơn và giữ tồn",
+      "primary": [
+        "TN"
+      ],
+      "support": [],
+      "fr": [
+        "FR-14",
+        "FR-15"
+      ],
+      "trigger": "TN xác nhận giá và lượng bán.",
+      "pre": "Nháp hợp lệ, chưa thu; nếu sửa bản chốt trước thu phải tái xác nhận và thay giữ chỗ.",
+      "main": [
+        "TN xem dòng, số tiền và giá/giảm.",
+        "Hệ thống tính phân bổ số nguyên E-01, kiểm tra SKU/giá, lượng khả dụng và phiên bản.",
+        "TN chốt; hệ thống khóa giá và giữ R nguyên tử, chuyển chờ thanh toán."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Hai TN tranh lượng 3 khi B−R=5: chỉ một chốt thành công, không giữ dở dang."
+        },
+        {
+          "at": "2",
+          "action": "Sửa trước thu: thay giữ chỗ và giá nhất quán; nếu xung đột giữ cũ không mất ngoài quyết định hợp lệ."
+        },
+        {
+          "at": "3",
+          "action": "Thu chưa rõ hoặc đã thu: không sửa giá/giữ tùy ý, đi UC-22/21."
+        }
+      ],
+      "post": "Chờ thanh toán, lượng giữ đủ; giá chốt/phân bổ cố định.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-18",
+      "group": "05",
+      "title": "Ghi nhận và xác minh thu",
+      "primary": [
+        "TN"
+      ],
+      "support": [],
+      "fr": [
+        "FR-16",
+        "FR-17"
+      ],
+      "trigger": "Khách thanh toán hóa đơn đã chốt.",
+      "pre": "Giữ chỗ còn hiệu lực, chưa có khoản thu chưa rõ; phương thức đã chọn.",
+      "main": [
+        "TN xem phải thu. Với 0 đồng, hệ thống ghi không cần thu và giữ phương thức đã chọn.",
+        "Nếu có tiền, TN ghi thực thu ròng, tham chiếu, thời điểm, bằng chứng đúng phương thức.",
+        "Hệ thống kiểm tra bằng chứng và so số thực thu; nếu đúng ghi xác minh một lần."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Tiền mặt nhận 500.000 thối 200.000 thì thực thu 300.000."
+        },
+        {
+          "at": "3",
+          "action": "Chuyển khoản chỉ có ảnh chưa kiểm chứng, số sai hoặc chưa rõ: chờ đối soát UC-22; không thu lại."
+        },
+        {
+          "at": "3",
+          "action": "Tham chiếu đã ghi: không cộng hai lần."
+        }
+      ],
+      "post": "Thu đúng/0 hoặc chuyển đối soát; không mặc định hoàn tất bán.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-19",
+      "group": "05",
+      "title": "Hoàn tất bán",
+      "primary": [
+        "TN"
+      ],
+      "support": [],
+      "fr": [
+        "FR-18",
+        "FR-14",
+        "FR-15",
+        "FR-16"
+      ],
+      "trigger": "TN xác nhận hoàn tất hóa đơn.",
+      "pre": "Hóa đơn đã chốt; thu đúng được xác minh hoặc 0; giữ chỗ còn hiệu lực.",
+      "main": [
+        "TN yêu cầu hoàn tất.",
+        "Hệ thống kiểm tra quyền, trạng thái, dữ liệu phân bổ, khoản thu và giữ chỗ tại lúc ghi.",
+        "Hệ thống xuất B, giải phóng R, ghi hóa đơn và doanh số trong một giao dịch.",
+        "TN xem kết quả và thông báo/giao việc bàn giao UC-34."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Thu sai/chưa rõ: chưa hoàn tất, UC-22."
+        },
+        {
+          "at": "2",
+          "action": "Kho/phiên bản không còn hợp lệ: không ghi phần nào, chuyển xử lý."
+        },
+        {
+          "at": "3",
+          "action": "Lặp yêu cầu: trả hóa đơn đã hoàn tất; không xuất kho hai lần."
+        }
+      ],
+      "post": "Hóa đơn hoàn tất bất biến; bàn giao vật lý còn theo dõi riêng.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-20",
+      "group": "05",
+      "title": "Tra cứu hóa đơn và chứng từ",
+      "primary": [
+        "TN",
+        "DT",
+        "QL",
+        "KT",
+        "KHO"
+      ],
+      "support": [],
+      "fr": [
+        "FR-19",
+        "FR-24"
+      ],
+      "trigger": "Nhân viên cần tra nguồn giao dịch hoặc chứng từ.",
+      "pre": "Có quyền trên đối tượng; KHO chỉ xem dữ liệu giao nhận/kho.",
+      "main": [
+        "Nhập mã, khoảng ngày, trạng thái hoặc thông tin khách trong quyền.",
+        "Hệ thống lọc hồ sơ, hiển thị chi tiết dòng, giá phân bổ gốc, lượng còn trả, trạng thái và chuỗi đổi theo quyền.",
+        "Người dùng chọn bản ghi liên quan để tra cứu, không chỉnh hóa đơn hoàn tất."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Không tìm được mã: thông báo không có bản ghi; không lộ ID ngoài quyền."
+        },
+        {
+          "at": "2",
+          "action": "SKU ngừng bán hoặc khách lẻ: vẫn trả chứng từ lịch sử đúng."
+        }
+      ],
+      "post": "Chỉ đọc; dữ liệu tiền chi tiết và liên hệ được giới hạn theo vai trò.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-21",
+      "group": "05",
+      "title": "Hủy bán chưa hoàn tất",
+      "primary": [
+        "TN"
+      ],
+      "support": [
+        "KT"
+      ],
+      "fr": [
+        "FR-20",
+        "FR-17",
+        "FR-38",
+        "FR-44"
+      ],
+      "trigger": "TN xác nhận khách không tiếp tục hoặc thu sai phải hủy.",
+      "pre": "Hóa đơn chưa hoàn tất; biết trạng thái thu hoặc có sự việc đối soát.",
+      "main": [
+        "TN chọn nguồn, ghi lý do và quyết định không tiếp tục.",
+        "Nếu chưa rõ thu, KT xử lý UC-22; khi xác minh, hệ thống giải phóng giữ chỗ theo quyết định hủy.",
+        "Nếu chắc chắn chưa thu, hệ thống đóng hủy khi đủ điều kiện bàn giao; nếu có thực thu, ghi chờ duyệt hủy UC-37.",
+        "TN/KT theo dõi nguồn cho tới khi đủ điều kiện đóng theo FR-44."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Đã hoàn tất: không hủy trực tiếp, chuyển nghiệp vụ đổi/trả."
+        },
+        {
+          "at": "2",
+          "action": "Thu chưa rõ: giữ tài nguyên và hồ sơ, chưa đóng; không thu lại."
+        },
+        {
+          "at": "3",
+          "action": "Thu sai 550.000: nghĩa vụ do hủy căn cứ đúng thực thu sau duyệt; không hợp thức hóa bằng sửa giá."
+        }
+      ],
+      "post": "Không doanh số, không giá trị hàng trả; có thể chờ đối soát/duyệt/hoàn; chỉ đóng khi sạch.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-22",
+      "group": "05",
+      "title": "Đối soát thu chưa rõ hoặc sai số",
+      "primary": [
+        "KT"
+      ],
+      "support": [
+        "TN",
+        "DT"
+      ],
+      "fr": [
+        "FR-17",
+        "FR-16",
+        "FR-32",
+        "FR-20",
+        "FR-33",
+        "FR-04"
+      ],
+      "trigger": "Có giao dịch thu bán hoặc thu thêm đổi cần xác minh.",
+      "pre": "Nguồn và lần thu xác định; chưa được phép thu lại/hoàn tất.",
+      "main": [
+        "TN hoặc DT cung cấp ID nguồn và chứng từ; KT mở sự việc.",
+        "KT đối chiếu khoản phải thu, phương thức, số thực thu, thời điểm và căn cứ.",
+        "KT ghi xác minh đúng, chắc chắn chưa thu, hoặc sai số; hệ thống lưu kết quả một lần.",
+        "Nếu đúng/không thu và còn tiếp tục, quay cùng nguồn UC-18/19 hoặc UC-30/32; nếu sai số đã xác minh quyết định hủy có kiểm soát UC-21/29."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Chưa đủ căn cứ: tiếp tục chờ, giữ khóa và khoản giữ."
+        },
+        {
+          "at": "3",
+          "action": "Chứng từ trùng: không cộng thực thu lần hai."
+        },
+        {
+          "at": "4",
+          "action": "Sai số: không đổi giá, không thu thêm bù mù; ghi thực thu và xử lý hủy."
+        }
+      ],
+      "post": "Sự việc được cập nhật; người xử lý biết bước tiếp, không tự chi hoặc hoàn tất.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-23",
+      "group": "06a",
+      "title": "Tiếp nhận yêu cầu đổi/trả",
+      "primary": [
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-21",
+        "FR-23",
+        "FR-24",
+        "FR-12"
+      ],
+      "trigger": "Khách mang hàng và thông tin mua đến quầy.",
+      "pre": "Có quyền xử lý đổi/trả; chưa có yêu cầu được chấp nhận đối với phần hàng đang xét.",
+      "main": [
+        "DT tra hóa đơn hoàn tất qua UC-20, chọn dòng SKU thuộc đúng một hóa đơn, lượng và lý do.",
+        "Ghi thời điểm khách giao hàng kiểm tra, chứng từ hoặc bằng chứng thay thế; tạo hồ sơ đang kiểm tra.",
+        "DT chọn loại trả hoặc đổi. Điểm mở rộng: chọn phương án; loại đổi có thể gọi UC-25 để chọn hàng thay thế.",
+        "Hệ thống hiển thị điều kiện sơ bộ và việc kiểm tra hàng UC-24; lưu bản nháp."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Hóa đơn nháp/hủy, SKU không thuộc nguồn: chặn; yêu cầu bổ sung/xác minh, không ghi đè."
+        },
+        {
+          "at": "2",
+          "action": "Mất giấy: ghi căn cứ thay thế để QL xét; không xác minh được nguồn thì từ chối."
+        },
+        {
+          "at": "3",
+          "action": "Khách lẻ không cần hồ sơ; trả không cần SKU thay thế."
+        }
+      ],
+      "post": "Hồ sơ nháp/đang kiểm tra có nguồn và thời điểm; chưa giữ quyền trả, chưa nhận vào B/U.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-24",
+      "group": "06a",
+      "title": "Kiểm tra và giữ hàng khách",
+      "primary": [
+        "KHO"
+      ],
+      "support": [],
+      "fr": [
+        "FR-22",
+        "FR-23",
+        "FR-36"
+      ],
+      "trigger": "DT chuyển hàng khách để kiểm tra.",
+      "pre": "Có nguồn hồ sơ và hàng thực tế bàn giao; KHO được giao.",
+      "main": [
+        "KHO đối chiếu SKU, lượng, tình trạng, bao bì/phụ kiện và lý do với dòng mua.",
+        "KHO ghi kết quả, phân loại dự kiến và căn cứ, xác nhận lượng Q thực nhận theo ID.",
+        "Hệ thống lưu kết quả và lịch sử, trả hồ sơ để DT đánh giá."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "SKU không khớp: ghi không hợp lệ, không chấp nhận; xử lý trả lại hàng đã giữ nếu có."
+        },
+        {
+          "at": "2",
+          "action": "Hàng lỗi/thiếu phụ kiện/nhóm hạn chế: lưu kết quả để xét ngoại lệ; không tự nhập B."
+        },
+        {
+          "at": "2",
+          "action": "Ghi lặp cùng giao nhận: không tăng Q hai lần."
+        }
+      ],
+      "post": "Q phản ánh hàng khách đang giữ; B/U không tăng trước chấp nhận.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-25",
+      "group": "06a",
+      "title": "Chọn hàng thay thế",
+      "primary": [
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-25",
+        "FR-26"
+      ],
+      "trigger": "Khách chọn hoặc đổi phương án SKU thay thế.",
+      "pre": "UC-23/27 ở điểm mở rộng chọn phương án; loại là đổi, chưa thu/chấp nhận.",
+      "main": [
+        "DT tra SKU đang bán, lựa chọn lượng và hàng thay thế.",
+        "Hệ thống kiểm tra lượng khả dụng và tính S theo giá/giảm hợp lệ; tính C/S/K/T/F dự kiến.",
+        "DT thông báo phương án cho khách và ghi lựa chọn vào bản nháp/phiên bản đang sửa."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "SKU ngừng kinh doanh/hết tồn: chọn lại hoặc chuyển loại trả trước khi thu, xác nhận lại."
+        },
+        {
+          "at": "2",
+          "action": "S=0 nhưng có SKU hợp lệ: loại vẫn là đổi."
+        },
+        {
+          "at": "3",
+          "action": "Khách không đồng ý: chưa gửi/chưa thay phiên bản."
+        }
+      ],
+      "post": "Phương án replacement đã chọn ở bản nháp/phiên bản; giữ tồn chỉ xảy ra trong UC-28 khi gửi/thay phiên bản.",
+      "level": "extension"
+    },
+    {
+      "id": "UC-26",
+      "group": "06a",
+      "title": "Gửi yêu cầu đổi/trả",
+      "primary": [
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-23",
+        "FR-24",
+        "FR-25",
+        "FR-26",
+        "FR-27",
+        "FR-29"
+      ],
+      "trigger": "DT xác nhận nháp và lựa chọn với khách.",
+      "pre": "Nguồn hợp lệ, có kết quả kho, dữ liệu và loại/phương án đầy đủ.",
+      "main": [
+        "DT kiểm tra thời điểm tiếp nhận, lý do, dòng hàng và phương án với khách.",
+        "Hệ thống thực hiện UC-28 bắt buộc: tính và giữ quyền trả, F và SKU thay thế cùng phiên bản.",
+        "Hệ thống lưu gửi, phân loại theo X và ngoại lệ chính sách; đủ điều kiện thực hiện hoặc chờ duyệt UC-36.",
+        "DT xem kết quả và thông báo bước kế tiếp."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Kiểm soát cứng thiếu: yêu cầu bổ sung/từ chối; không dùng duyệt để bỏ qua."
+        },
+        {
+          "at": "2",
+          "action": "Hai hồ sơ tranh vị trí hoặc hàng thay thế: hồ sơ thua không giữ một phần."
+        },
+        {
+          "at": "3",
+          "action": "F>0 và X>2 triệu hoặc ngoại lệ: chờ QL độc lập; F=0 không duyệt vì tiền."
+        }
+      ],
+      "post": "Phiên bản gửi có giữ chỗ đồng bộ hoặc không gửi nếu lỗi; chưa ghi C/doanh số/chi.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-27",
+      "group": "06a",
+      "title": "Sửa yêu cầu đã gửi",
+      "primary": [
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-28",
+        "FR-23",
+        "FR-24",
+        "FR-25",
+        "FR-26",
+        "FR-27",
+        "FR-29",
+        "FR-30"
+      ],
+      "trigger": "Khách đổi lựa chọn hoặc cần bổ sung nội dung trọng yếu.",
+      "pre": "Yêu cầu đã gửi, chưa chấp nhận, chưa thu T và không có thu chưa rõ.",
+      "main": [
+        "DT mở phiên bản đang gửi, sửa nội dung, xác nhận lại với khách. Điểm mở rộng: chọn lại phương án; nếu cần thay/chọn SKU đổi, UC-25.",
+        "Hệ thống thực hiện UC-28 bắt buộc để tính lại và thay giữ chỗ đồng bộ.",
+        "Hệ thống lưu phiên bản mới, vô hiệu duyệt cũ có liên quan, phân loại/đánh giá lại; DT xem trạng thái."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Đã thu T hoặc thu chưa rõ: khóa sửa, đi UC-22/29."
+        },
+        {
+          "at": "2",
+          "action": "Không thể thay giữ chỗ hợp lệ: không ghi một phần; giữ phiên bản cũ hoặc xử lý hủy theo quyết định."
+        },
+        {
+          "at": "3",
+          "action": "Duyệt cũ không dùng cho nội dung mới."
+        }
+      ],
+      "post": "Phiên bản mới có giữ chỗ nhất quán, duyệt/điều kiện mới; hoặc phiên bản trước không đổi.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-28",
+      "group": "06a",
+      "title": "Tính và giữ hạn mức đổi/trả",
+      "primary": [],
+      "support": [],
+      "fr": [
+        "FR-23",
+        "FR-24",
+        "FR-25",
+        "FR-26",
+        "FR-27",
+        "FR-28",
+        "FR-29"
+      ],
+      "trigger": "Được gọi bắt buộc từ UC-26/27.",
+      "pre": "Ngữ cảnh gửi mới hoặc thay phiên bản, có quyền hợp lệ từ UC gọi; không gọi trực tiếp.",
+      "main": [
+        "Hệ thống xác minh nguồn, SKU, lượng, thời điểm tiếp nhận đến hết D+7, điều kiện cứng và ngoại lệ; đọc phân bổ cố định gốc.",
+        "Chọn vị trí còn tự do theo thứ tự; tính C và S, K=min(C,S), T=max(S−C,0), F=max(C−S,0); trả dùng S=0.",
+        "Tính X=F hiện tại + F giữ của yêu cầu khác + F đã chấp nhận cùng hóa đơn, không cộng trùng; phân loại ngoại lệ/ngưỡng.",
+        "Giữ hoặc thay đồng bộ vị trí/giá trị/F và hàng thay thế trong cùng giao dịch gửi, kiểm tra cạnh tranh; đánh giá lại hồ sơ F>0 mở nếu X vượt ngưỡng."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Không xác minh nguồn, SKU sai hoặc lượng/giá trị vượt: báo lỗi, không giữ."
+        },
+        {
+          "at": "2",
+          "action": "Phân bổ 87.000/86.999: vị trí đã dùng không tái sử dụng; không lấy giá hiện tại."
+        },
+        {
+          "at": "4",
+          "action": "Thiếu tồn/xung đột/phiên bản cũ: trả lỗi; không giải phóng giữ cũ hoặc ghi giữ một phần trái quyết định."
+        }
+      ],
+      "post": "Trả kết quả và khoản giữ cho UC gọi; không phải thao tác riêng, không trực tiếp tạo nghĩa vụ hay ghi C.",
+      "level": "included"
+    },
+    {
+      "id": "UC-29",
+      "group": "06b",
+      "title": "Từ chối hoặc hủy trước chấp nhận",
+      "primary": [
+        "DT"
+      ],
+      "support": [
+        "KT",
+        "KHO"
+      ],
+      "fr": [
+        "FR-31",
+        "FR-33",
+        "FR-17",
+        "FR-28",
+        "FR-38",
+        "FR-44"
+      ],
+      "trigger": "Yêu cầu bị từ chối, khách hủy hoặc không thể thực hiện đổi.",
+      "pre": "Chưa chấp nhận; nếu có quyết định từ chối của QL thì đúng phiên bản UC-36.",
+      "main": [
+        "DT ghi quyết định không tiếp tục và lý do; hệ thống kiểm trạng thái thu T.",
+        "Nếu chưa rõ, KT đối soát UC-22. Khi xác minh, hệ thống giải phóng giữ quyền trả/F/SKU theo quyết định.",
+        "KHO xác nhận trả Q qua UC-34; DT thông báo khách. Nếu không có thực thu, hồ sơ từ chối/hủy theo điều kiện đóng.",
+        "Nếu có thực thu T, chuyển chờ duyệt hủy UC-37; tạo nghĩa vụ toàn bộ thực thu sau duyệt, theo dõi tới đủ tiền."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Đã chấp nhận: không hủy/sửa trực tiếp; chuyển sự việc ngoài MVP."
+        },
+        {
+          "at": "2",
+          "action": "Thu chưa rõ: giữ khóa, không đóng hoặc thu lại."
+        },
+        {
+          "at": "3",
+          "action": "Bàn giao Q chưa xong: lưu việc mở không gọi là hoàn tất."
+        },
+        {
+          "at": "4",
+          "action": "C=100.000, thu thêm 20.000 rồi hủy: N=20.000, không phải C/F."
+        }
+      ],
+      "post": "Không ghi C hoặc hóa đơn đổi; không tạo quyền trả mới; hủy có tiền chỉ đóng khi hoàn đủ sạch và bàn giao xong.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-30",
+      "group": "06b",
+      "title": "Thu thêm tiền khi đổi",
+      "primary": [
+        "TN"
+      ],
+      "support": [],
+      "fr": [
+        "FR-32",
+        "FR-16",
+        "FR-17"
+      ],
+      "trigger": "Đổi đã đủ điều kiện và T>0.",
+      "pre": "Yêu cầu đủ điều kiện và đúng phiên bản; T được chốt; khoản thu trước đó không đang chưa rõ.",
+      "main": [
+        "TN mở yêu cầu, xem T và phương thức gốc của chuỗi đổi.",
+        "TN ghi thực thu ròng/chứng từ, thời điểm; hệ thống kiểm tra đúng T và nguồn.",
+        "Hệ thống xác minh đúng một lần, khóa nội dung tiền/hàng; chuyển bước thực hiện UC-32."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "T=0: không thu, UC-32 kiểm không cần thu; UC này không được gọi."
+        },
+        {
+          "at": "2",
+          "action": "Sai phương thức, sai số/ảnh chưa xác minh: chuyển UC-22, không thực hiện đổi."
+        },
+        {
+          "at": "3",
+          "action": "Đã có thu đúng: dùng kết quả cũ, không thu lần hai."
+        }
+      ],
+      "post": "Thu đúng đã xác minh hoặc chờ đối soát; chưa ghi C/hóa đơn đổi.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-31",
+      "group": "06b",
+      "title": "Chấp nhận trả hàng",
+      "primary": [
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-34",
+        "FR-38",
+        "FR-36",
+        "FR-44",
+        "FR-30"
+      ],
+      "trigger": "Khách đồng ý trả; hồ sơ đủ điều kiện.",
+      "pre": "Loại trả, S=0, đã kiểm hàng; giữ quyền trả/duyệt (nếu cần) còn hiệu lực.",
+      "main": [
+        "DT xác nhận chấp nhận hồ sơ đúng phiên bản.",
+        "Hệ thống kiểm tra lại điều kiện cứng, X/duyệt độc lập, Q và khoản giữ.",
+        "Hệ thống thực hiện UC-33 trong cùng giao dịch, ghi C; nếu F=C>0 tạo nghĩa vụ N duy nhất, phương thức gốc, P=H=0; F=0 không tạo.",
+        "DT xem kết quả và việc bàn giao/hoàn tiếp theo; hệ thống chỉ đóng nguồn theo FR-44 và bàn giao."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Duyệt thiếu/hết hiệu lực, X thay đổi hoặc quyền trả chưa hợp lệ: chờ đánh giá lại, không ghi."
+        },
+        {
+          "at": "3",
+          "action": "Lỗi ghi sổ/nghĩa vụ: không ghi nửa giao dịch; lặp ID không tăng C/kho/nghĩa vụ."
+        },
+        {
+          "at": "4",
+          "action": "Hoàn chưa rõ/thất bại: không đảo nhận hàng hay hoàn trả quyền đã tiêu thụ."
+        }
+      ],
+      "post": "Đã chấp nhận, C ghi một lần, Q chuyển B/U; hoàn tất chỉ khi tiền và bàn giao đủ điều kiện.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-32",
+      "group": "06b",
+      "title": "Chấp nhận đổi hàng",
+      "primary": [
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-35",
+        "FR-34",
+        "FR-32",
+        "FR-38",
+        "FR-36",
+        "FR-44",
+        "FR-30"
+      ],
+      "trigger": "Khách chốt đổi, đã đủ điều kiện thực hiện.",
+      "pre": "Loại đổi có SKU thay thế, giữ quyền trả và tồn thay thế hợp lệ; T=0 hoặc thu đúng đã xác minh.",
+      "main": [
+        "DT xác nhận đúng phiên bản.",
+        "Hệ thống kiểm điều kiện cứng, X/duyệt, Q, tồn thay thế và T đúng/0 tại lúc ghi.",
+        "Trong cùng một giao dịch, hệ thống thực hiện UC-33, xuất B thay thế và bỏ R, tạo hóa đơn đổi liên kết S=K+T, giá/phân bổ và ngày hoàn tất riêng; tạo nghĩa vụ duy nhất nếu F>0.",
+        "DT xem kết quả và chuyển UC-34 giao hàng; nếu cần hoàn, theo dõi nghĩa vụ."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Thiếu tồn, duyệt hết hiệu lực hoặc T chưa xác minh: chặn, không ghi; UC-22/36 khi thích hợp."
+        },
+        {
+          "at": "3",
+          "action": "C=100.000, S=120.000: K=100.000, T=20.000, F=0; K không tính thu mới. C=100.000, S=80.000: F=20.000, T=0."
+        },
+        {
+          "at": "3",
+          "action": "Lỗi giữa bước hoặc gửi lặp: không có nhận hàng/hóa đơn/chi giả một phần hoặc trùng."
+        },
+        {
+          "at": "4",
+          "action": "Hóa đơn đổi hoàn tất được trả tiếp theo BR-24; quyền đã dùng của nguồn cũ không phục hồi."
+        }
+      ],
+      "post": "Hóa đơn đổi và C, kho, nghĩa vụ (nếu có) cùng được ghi; không đảo kho nếu hoàn lỗi, bàn giao/hoàn theo dõi riêng.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-33",
+      "group": "06b",
+      "title": "Ghi nhận phần hàng trả",
+      "primary": [],
+      "support": [],
+      "fr": [
+        "FR-34",
+        "FR-24",
+        "FR-22"
+      ],
+      "trigger": "Bắt buộc được gọi bên trong UC-31 hoặc UC-32.",
+      "pre": "UC gọi đã kiểm quyền/điều kiện, Q, phân loại và giữ vị trí còn hiệu lực; không chạy độc lập.",
+      "main": [
+        "Hệ thống kiểm tra và tiêu thụ vị trí/giá trị/F đã giữ đúng phiên bản.",
+        "Chuyển lượng Q chính thức chấp nhận thành B nếu đạt hoặc U nếu không đạt; ghi sổ biến động một lần.",
+        "Ghi giá trị hàng trả C và liên kết nguồn; trả kết quả cho giao dịch UC gọi."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Vị trí không hợp lệ/xung đột: giao dịch gọi không thành công."
+        },
+        {
+          "at": "2",
+          "action": "Q=2, 1 đạt/1 lỗi: Q giảm 2, B tăng 1, U tăng 1; kiểm số lượng."
+        },
+        {
+          "at": "3",
+          "action": "Lỗi hoặc lặp ID: không ghi một phần hoặc ghi hai lần."
+        }
+      ],
+      "post": "Chỉ cam kết cùng UC gọi; không tự tạo hóa đơn đổi, nghĩa vụ hay kết thúc yêu cầu.",
+      "level": "included"
+    },
+    {
+      "id": "UC-34",
+      "group": "06b",
+      "title": "Xác nhận bàn giao và thông báo",
+      "primary": [
+        "KHO",
+        "TN",
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-36",
+        "FR-22",
+        "FR-31",
+        "FR-33",
+        "FR-44"
+      ],
+      "trigger": "Có hàng bán/đổi giao, hàng khách nhận/trả hoặc cần thông báo tiến độ.",
+      "pre": "Nguồn và từng lượng bàn giao xác định; vai trò đúng phần việc.",
+      "main": [
+        "KHO tra danh sách giao/nhận, đối chiếu SKU, lượng, hướng giao, ID nguồn; ghi người và thời điểm thực tế.",
+        "TN/DT xem/xác nhận phần được giao, thông báo tại quầy tình trạng và việc còn mở cho khách.",
+        "Hệ thống ghi trạng thái bàn giao không trùng; nếu nguồn đủ điều kiện tiền và hàng, thực hiện đóng theo FR-44; nếu chưa đủ, giữ việc mở."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Không khớp lượng hoặc chưa giao thực tế: mở sự việc, không đánh dấu đã giao."
+        },
+        {
+          "at": "1",
+          "action": "Trả hàng khách trước chấp nhận: Q chỉ giảm khi thực giao; B/U giữ nguyên."
+        },
+        {
+          "at": "3",
+          "action": "Xác nhận giao lặp: không ghi kho/tiền lần hai; không báo đã hoàn khi P chưa đủ/sai lệch mở."
+        }
+      ],
+      "post": "Bàn giao được ghi riêng với sổ kho; không gửi thông báo tự động ngoài hệ thống.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-35",
+      "group": "06b",
+      "title": "Theo dõi hồ sơ đổi/trả",
+      "primary": [
+        "DT",
+        "QL",
+        "KHO",
+        "KT",
+        "TN"
+      ],
+      "support": [],
+      "fr": [
+        "FR-37",
+        "FR-36",
+        "FR-39"
+      ],
+      "trigger": "Cần xem trạng thái và bước xử lý hồ sơ.",
+      "pre": "Được xem hồ sơ theo ca/phần việc; KHO chỉ dữ liệu hàng, TN chỉ liên quan.",
+      "main": [
+        "Chọn mã yêu cầu/hóa đơn, ngày, trạng thái hoặc loại.",
+        "Hệ thống hiển thị tiến độ nguồn, duyệt, hàng, thu/hoàn độc lập, lý do, C/S/K/T/F và tuổi theo BR-37 trong phạm vi quyền.",
+        "Người dùng xem lịch sử và việc tiếp theo; TN/DT biết nội dung thông báo tại quầy."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Từ chối nhưng Q chưa bàn giao: vẫn hiện việc mở."
+        },
+        {
+          "at": "2",
+          "action": "Đã chấp nhận chờ chi: không hiển thị hoàn tất; KT/KHO không thấy dữ liệu ngoài phạm vi."
+        },
+        {
+          "at": "2",
+          "action": "Tuổi mở từ gửi tới thời điểm xem, đóng tính tới lúc đóng; hồ sơ chưa gửi không tính như đã gửi."
+        }
+      ],
+      "post": "Chỉ đọc; người dùng biết phần việc còn cần xử lý.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-36",
+      "group": "07",
+      "title": "Duyệt ngoại lệ đổi/trả",
+      "primary": [
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-29",
+        "FR-30",
+        "FR-03",
+        "FR-04",
+        "FR-31"
+      ],
+      "trigger": "Có yêu cầu F>0 vượt ngưỡng lũy kế hoặc ngoại lệ chính sách.",
+      "pre": "Hồ sơ chờ duyệt đúng phiên bản; QL khác người gửi; điều kiện cứng đạt.",
+      "main": [
+        "QL xem nguồn, kiểm tra hàng, bằng chứng, lý do, F/X và phiên bản.",
+        "QL chọn duyệt hoặc từ chối, ghi lý do.",
+        "Hệ thống kiểm quyền độc lập và điều kiện cứng, lưu quyết định; nếu duyệt chuyển đủ điều kiện, nếu từ chối chuyển xử lý UC-29.",
+        "Khi X vượt ngưỡng hoặc phiên bản thay đổi, hệ thống đánh giá lại các hồ sơ F>0 còn mở trước thực hiện."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "X=2.000.000 không duyệt chỉ vì tiền; X>2.000.000 và F>0 cần duyệt; F=0 chỉ duyệt khi ngoại lệ."
+        },
+        {
+          "at": "3",
+          "action": "Tự duyệt hoặc nguồn/giá trị sai: chặn, không cho ghi đè; thiếu QL độc lập tiếp tục chờ."
+        },
+        {
+          "at": "4",
+          "action": "Duyệt cũ hết hiệu lực sau sửa; giao dịch đã chấp nhận không bị hồi tố."
+        }
+      ],
+      "post": "Quyết định gắn phiên bản, người và lý do; không tự chấp nhận hàng hoặc chi tiền.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-37",
+      "group": "07",
+      "title": "Duyệt hoàn do hủy có tiền",
+      "primary": [
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-20",
+        "FR-33",
+        "FR-38",
+        "FR-03",
+        "FR-04",
+        "FR-44"
+      ],
+      "trigger": "Có hóa đơn bán/đổi chưa thực hiện, quyết định hủy và thực thu đã xác minh.",
+      "pre": "Nguồn chưa hoàn tất/chấp nhận, xác minh thực thu; QL độc lập với người gửi; đã quyết định không tiếp tục.",
+      "main": [
+        "QL tra nguồn hủy, chứng từ tiền thực thu và lý do, tình trạng giải phóng giữ chỗ/bàn giao.",
+        "QL xác nhận duyệt hoàn toàn bộ khoản thực thu, lưu lý do.",
+        "Hệ thống kiểm quyền, tính hợp lệ, ghi quyết định và tạo nghĩa vụ duy nhất N=thực thu, phương thức gốc, P=H=0; chuyển chờ hoàn.",
+        "QL theo dõi tiến độ; hệ thống chỉ đóng hủy theo FR-44."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Thu chưa rõ: quay UC-22, không tạo nghĩa vụ."
+        },
+        {
+          "at": "2",
+          "action": "Thiếu căn cứ, từ chối hoặc thiếu người duyệt độc lập: giữ chờ xử lý/đối soát, không quay bán từ giữ đã giải phóng."
+        },
+        {
+          "at": "3",
+          "action": "Duyệt lặp không tạo nghĩa vụ thứ hai; thực thu 550.000 thì N=550.000."
+        }
+      ],
+      "post": "Nguồn chờ hoàn do hủy, không ghi doanh số/C; quyền chi thuộc KT.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-38",
+      "group": "08",
+      "title": "Tra cứu nghĩa vụ hoàn",
+      "primary": [
+        "KT",
+        "QL",
+        "TN",
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-39",
+        "FR-38",
+        "FR-44"
+      ],
+      "trigger": "Cần xem nghĩa vụ, số còn phải hoàn hoặc tiến độ.",
+      "pre": "Có quyền tra nguồn; TN/DT xem trạng thái nguồn quầy, không toàn bộ chứng từ chi.",
+      "main": [
+        "Người dùng lọc nguồn, ngày và trạng thái.",
+        "Hệ thống hiển thị N, P, H, N−P, phương thức gốc và việc đang giữ/đối soát theo quyền.",
+        "KT/QL tra từng lần chi, chứng từ, sai lệch; TN/DT xem trạng thái được phép."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "N=300.000, P=200.000, H=100.000: còn 100.000, đang giữ 100.000, không coi H là đã hoàn."
+        },
+        {
+          "at": "3",
+          "action": "ID ngoài phạm vi: không trả chi tiết; nghĩa vụ chưa có không tạo thủ công."
+        }
+      ],
+      "post": "Chỉ tra cứu; số dư và lịch sử không đổi.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-39",
+      "group": "08",
+      "title": "Chuẩn bị lần chi hoàn",
+      "primary": [
+        "KT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-40",
+        "FR-38",
+        "FR-39"
+      ],
+      "trigger": "KT cần thực hiện một phần/toàn bộ khoản hoàn hợp lệ.",
+      "pre": "Nguồn đủ điều kiện bàn giao theo TB02/TB04, nghĩa vụ N>0, phương thức và bằng chứng nguồn xác minh được.",
+      "main": [
+        "KT mở nghĩa vụ và chọn số chi.",
+        "Hệ thống kiểm lại N−P−H, số nguyên dương, quyền, phương thức gốc, nguồn nhận, không có lần chưa rõ/sai lệch mở.",
+        "Hệ thống tạo tham chiếu duy nhất, giữ H một lần; KT thực hiện khoản chi bên ngoài sau khi đủ căn cứ."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "N=300.000/P=200.000, chi 150.000: chặn; chỉ tối đa 100.000."
+        },
+        {
+          "at": "2",
+          "action": "Chưa xác minh nguồn hoặc có H/lần chi chưa rõ: chuyển UC-41, không tạo lần mới."
+        },
+        {
+          "at": "3",
+          "action": "Yêu cầu cạnh tranh hoặc lặp: không giữ vượt, không chi hai lần; kiểm tra trạng thái theo ID trước khi tiếp tục."
+        }
+      ],
+      "post": "Lần chi đã chuẩn bị, H được giữ; không tự chuyển tiền và chưa tăng P.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-40",
+      "group": "08",
+      "title": "Ghi nhận kết quả lần chi",
+      "primary": [
+        "KT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-41",
+        "FR-44",
+        "FR-04"
+      ],
+      "trigger": "KT có kết quả chi bên ngoài theo tham chiếu.",
+      "pre": "Có lần chi hợp lệ đã chuẩn bị; chứng từ/ kết quả tương ứng.",
+      "main": [
+        "KT mở đúng tham chiếu, nhập thực chi, phương thức, thời điểm, chứng từ và kết quả.",
+        "Hệ thống đối chiếu số/nguồn: chi đúng xác minh cộng P một lần và giảm H; chắc chắn chưa chi giải phóng H; chưa rõ/lệch giữ H và mở đối soát.",
+        "Hệ thống đánh giá N/P/H và sai lệch; nếu đủ sạch thì đóng nghĩa vụ, nguồn đóng chỉ khi bàn giao đủ.",
+        "KT xem kết quả; nếu thất bại chắc chắn mới có thể chuẩn bị lượt mới theo UC-39."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Cùng tham chiếu xác minh lặp: không tăng P hai lần."
+        },
+        {
+          "at": "2",
+          "action": "Chưa rõ: UC-41; sai lệch: UC-42; không tự đánh dấu hoàn đủ hoặc thử chi lại."
+        },
+        {
+          "at": "3",
+          "action": "P=N nhưng còn sự việc sai lệch: không đóng; nguồn còn giao nhận hiển thị chờ."
+        }
+      ],
+      "post": "N/P/H và lịch sử chính xác; dòng tiền thực tế theo bằng chứng; nguồn/ nghĩa vụ đóng khi đủ điều kiện.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-41",
+      "group": "08",
+      "title": "Đối soát lần chi chưa rõ",
+      "primary": [
+        "KT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-42",
+        "FR-41",
+        "FR-44",
+        "FR-04"
+      ],
+      "trigger": "Một lần chi đang chờ xác minh.",
+      "pre": "Có lần chi chưa rõ/đang khóa H; chưa tạo lần mới.",
+      "main": [
+        "KT mở tham chiếu, đối chiếu chứng từ mới, số tiền, thời điểm, nguồn nhận và phương thức.",
+        "KT xác định đúng đã chi, chắc chắn chưa chi, hoặc vẫn chưa rõ/lệch và ghi căn cứ.",
+        "Hệ thống ghi kết quả nhất quán: đúng cộng P một lần và giảm H; chắc chắn chưa chi giải phóng H; chưa rõ tiếp tục giữ; lệch chuyển UC-42.",
+        "Hệ thống kiểm điều kiện đóng; KT theo dõi hoặc chuẩn bị lần mới chỉ khi cho phép."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Chứng từ không đủ: ghi chờ, không thử lại."
+        },
+        {
+          "at": "3",
+          "action": "H=200.000, chi đúng được xác minh: P tăng đúng 200.000, H giảm 200.000; trùng chứng từ không ghi thêm."
+        },
+        {
+          "at": "3",
+          "action": "Chắc chắn chưa chi: lần mới có tham chiếu khác, vẫn kiểm số còn phải hoàn."
+        }
+      ],
+      "post": "Trạng thái thu hồi thông tin rõ hoặc vẫn chờ; không cấn tiền sai/không tự chuyển tiền.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-42",
+      "group": "08",
+      "title": "Xử lý sai lệch hoàn",
+      "primary": [
+        "KT"
+      ],
+      "support": [
+        "QL"
+      ],
+      "fr": [
+        "FR-43",
+        "FR-44",
+        "FR-46",
+        "FR-04"
+      ],
+      "trigger": "Bằng chứng cho thấy chi sai số hoặc sai nguồn.",
+      "pre": "Có lần chi và sự việc lệch; thực tế ghi tách khoản dự kiến.",
+      "main": [
+        "KT mở sự việc, ghi ID nguồn, số/nguồn dự kiến và thực tế đã xác minh, bằng chứng, thời điểm.",
+        "Hệ thống phản ánh thực chi riêng trong dòng tiền; không tự tăng P, giữ khóa lần chi mới.",
+        "KT phối hợp QL ghi hướng xử lý ngoài MVP, người phụ trách và căn cứ giải quyết; khi có xác nhận đối soát hợp lệ mới cập nhật sự việc có lưu vết.",
+        "Hệ thống kiểm lại trạng thái nghĩa vụ/số dư trước bất kỳ chi tiếp hoặc đóng nguồn."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Số thực chi chưa rõ: vẫn đối soát UC-41, không tự ghi đã chi."
+        },
+        {
+          "at": "2",
+          "action": "Chi sai 120.000 thay 100.000: dòng tiền phản ánh 120.000 có chứng từ; không tự cấn 100.000 vào P."
+        },
+        {
+          "at": "3",
+          "action": "Chưa có bằng chứng giải quyết: giữ mở và khóa, không mặc định thu hồi tiền/chỉnh chứng từ."
+        }
+      ],
+      "post": "Sự việc sai lệch truy vết được; dữ liệu thực chi không bị xóa; P chỉ cập nhật với căn cứ hợp lệ.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-43",
+      "group": "09",
+      "title": "Xem báo cáo doanh số và giá trị trả",
+      "primary": [
+        "QL",
+        "KT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-45"
+      ],
+      "trigger": "Cần so sánh kết quả bán và trả trong kỳ.",
+      "pre": "Có quyền báo cáo; kỳ ngày hợp lệ.",
+      "main": [
+        "Chọn kỳ theo Asia/Ho_Chi_Minh.",
+        "Hệ thống cộng hóa đơn hoàn tất gồm hóa đơn đổi S, cộng C đã chấp nhận trong kỳ; tính thuần=doanh số−C.",
+        "Hiển thị chỉ số, nguồn chi tiết và thời điểm lập báo cáo để đối chiếu."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Hủy trước hoàn tất: loại khỏi doanh số và C."
+        },
+        {
+          "at": "2",
+          "action": "Ngày chỉ nhận trả C=100.000: thuần có thể −100.000; không trừ F một lần nữa khi chi."
+        }
+      ],
+      "post": "Chỉ đọc; số vận hành theo BR-35, không phải báo cáo tài chính pháp lý.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-44",
+      "group": "09",
+      "title": "Xem dòng tiền và nghĩa vụ",
+      "primary": [
+        "QL",
+        "KT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-46",
+        "FR-43",
+        "FR-44"
+      ],
+      "trigger": "Cần đối chiếu tiền thực tế và số phải hoàn tại mốc.",
+      "pre": "Có quyền báo cáo; kỳ và thời điểm chốt rõ.",
+      "main": [
+        "Chọn kỳ và mốc chốt.",
+        "Hệ thống tổng thu thực xác minh trừ chi thực xác minh theo thời điểm thực chuyển; tách sai lệch, không tính K là tiền thu.",
+        "Tính nghĩa vụ tại mốc từ N đã phát sinh trừ P hợp lệ; hiển thị chưa rõ/H/sai lệch, nguồn và thời điểm lập."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Hủy có thực thu chưa hoàn: dòng tiền thu và nghĩa vụ cùng phản ánh, không tăng doanh số."
+        },
+        {
+          "at": "2",
+          "action": "Bằng chứng đến muộn: cập nhật đúng kỳ thực chuyển có lưu vết, không đổi thành kỳ ghi nhận tùy ý."
+        },
+        {
+          "at": "3",
+          "action": "Không cộng số dư cuối từng ngày thành nghĩa vụ cả kỳ; sai lệch thực chi không tự giảm N−P."
+        }
+      ],
+      "post": "Báo cáo tiền/nghĩa vụ tách chỉ số, có truy vết nguồn theo quyền.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-45",
+      "group": "09",
+      "title": "Xem báo cáo tồn và yêu cầu mở",
+      "primary": [
+        "QL",
+        "KHO",
+        "DT"
+      ],
+      "support": [],
+      "fr": [
+        "FR-47",
+        "FR-08",
+        "FR-37"
+      ],
+      "trigger": "Cần theo dõi tồn, yêu cầu quá lâu hoặc việc bàn giao.",
+      "pre": "Có quyền phần báo cáo được giao.",
+      "main": [
+        "Chọn SKU, khoảng ngày, loại, trạng thái/lý do hoặc lọc yêu cầu mở.",
+        "Hệ thống hiển thị B/R/U, khả dụng B−R, Q riêng và tuổi yêu cầu/bàn giao trong phạm vi.",
+        "Người dùng tra nguồn của việc mở, duyệt và đối soát phù hợp."
+      ],
+      "alt": [
+        {
+          "at": "2",
+          "action": "Q không được cộng tồn cửa hàng; không tự giải phóng giữ chỗ."
+        },
+        {
+          "at": "2",
+          "action": "KHO xem phần tồn/việc kho, DT phần hồ sơ đổi/trả; không lộ tiền hoặc liên hệ ngoài quyền."
+        }
+      ],
+      "post": "Chỉ đọc; phát hiện việc mở, không tự đóng hay điều chỉnh.",
+      "level": "goal"
+    },
+    {
+      "id": "UC-46",
+      "group": "09",
+      "title": "Đối soát cuối ca và bàn giao sự việc",
+      "primary": [
+        "TN",
+        "DT",
+        "KHO",
+        "KT",
+        "QL"
+      ],
+      "support": [],
+      "fr": [
+        "FR-48",
+        "FR-17",
+        "FR-42",
+        "FR-43",
+        "FR-10",
+        "FR-11",
+        "FR-04"
+      ],
+      "trigger": "Kết thúc ca hoặc cần chuyển việc chưa xử lý.",
+      "pre": "Có quyền ca/phần việc hiện tại.",
+      "main": [
+        "Nhân viên rà soát giữ tồn, hóa đơn, yêu cầu, tiền và nghĩa vụ thuộc phạm vi.",
+        "Ghi sự việc, ID nguồn, bất thường, căn cứ, trạng thái và người theo dõi; QL/KT xem theo trách nhiệm.",
+        "Hệ thống lưu và chuyển đúng luồng: UC-22 thu, UC-41/42 chi, UC-11/12/13 điều chỉnh tồn; bàn giao việc chưa rõ cho ca sau.",
+        "Nhân viên xác nhận phần việc và xem danh sách còn mở."
+      ],
+      "alt": [
+        {
+          "at": "1",
+          "action": "Thu chưa rõ cuối ca: giữ trạng thái và tài nguyên, không tự giải phóng."
+        },
+        {
+          "at": "2",
+          "action": "Sai lệch tồn: phiếu điều chỉnh có duyệt, không sửa trực tiếp số dư."
+        },
+        {
+          "at": "3",
+          "action": "Chi chưa rõ: không thực hiện lần mới, bàn giao nguyên tham chiếu/H; báo cáo vẫn có việc mở."
+        }
+      ],
+      "post": "Sự việc có người phụ trách, lịch sử và bước tiếp; số dư chỉ đổi bằng nghiệp vụ hợp lệ.",
+      "level": "goal"
+    }
+  ],
+  "relations": [
+    {
+      "type": "extend",
+      "from": "UC-25",
+      "to": "UC-23",
+      "point": "chọn phương án",
+      "condition": "Loại đổi; khách chọn SKU thay thế",
+      "guard": "loại đổi"
+    },
+    {
+      "type": "extend",
+      "from": "UC-25",
+      "to": "UC-27",
+      "point": "chọn lại phương án",
+      "condition": "Cần chọn lại SKU hoặc chuyển sang đổi",
+      "guard": "cần chọn lại SKU"
+    },
+    {
+      "type": "include",
+      "from": "UC-26",
+      "to": "UC-28",
+      "reason": "Mọi lần gửi phải tính/giữ hạn mức nguyên tử."
+    },
+    {
+      "type": "include",
+      "from": "UC-27",
+      "to": "UC-28",
+      "reason": "Mọi sửa phiên bản đã gửi phải tính và thay giữ đồng bộ."
+    },
+    {
+      "type": "include",
+      "from": "UC-31",
+      "to": "UC-33",
+      "reason": "Mọi chấp nhận trả có phần ghi nhận hàng trả, cùng giao dịch."
+    },
+    {
+      "type": "include",
+      "from": "UC-32",
+      "to": "UC-33",
+      "reason": "Mọi chấp nhận đổi có phần ghi nhận hàng trả, cùng giao dịch."
+    }
+  ],
+  "overview": [
+    "UC-01",
+    "UC-04",
+    "UC-06",
+    "UC-09",
+    "UC-14",
+    "UC-19",
+    "UC-24",
+    "UC-26",
+    "UC-31",
+    "UC-32",
+    "UC-36",
+    "UC-40",
+    "UC-43"
+  ]
+}

@@ -1,0 +1,55 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #64748B
+skinparam usecase {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam actor {
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam rectangle {
+  BorderColor #A7B9C8
+  BackgroundColor #FFFFFF
+}
+skinparam nodesep 38
+skinparam ranksep 55
+title
+HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ
+BÁN HÀNG, THU VÀ HỦY HÓA ĐƠN
+end title
+actor "Thu ngân" as TN
+actor "Nhân viên đổi trả" as DT
+actor "Nhân viên kho" as KHO
+actor "Quản lý cửa hàng" as QL
+actor "Kế toán" as KT
+rectangle "HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ" {
+  usecase "UC-16\nLập hóa đơn nháp" as UC16
+  usecase "UC-17\nChốt hóa đơn và giữ tồn" as UC17
+  usecase "UC-18\nGhi nhận và xác minh thu" as UC18
+  usecase "UC-19\nHoàn tất bán" as UC19
+  usecase "UC-20\nTra cứu hóa đơn và chứng\ntừ" as UC20
+  usecase "UC-21\nHủy bán chưa hoàn tất" as UC21
+  usecase "UC-22\nĐối soát thu chưa rõ hoặc\nsai số" as UC22
+}
+TN -right- UC16
+TN -right- UC17
+TN -right- UC18
+TN -right- UC19
+TN -right- UC20
+DT -right- UC20
+UC20 -right- QL
+UC20 -right- KT
+KHO -right- UC20
+TN -right- UC21
+UC21 -right- KT
+UC22 -right- KT
+TN -right- UC22
+DT -right- UC22
+@enduml

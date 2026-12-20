@@ -1,0 +1,46 @@
+@startuml
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName DejaVu Sans
+skinparam defaultFontSize 14
+skinparam backgroundColor #FFFFFF
+skinparam ArrowColor #64748B
+skinparam usecase {
+  BackgroundColor #EAF1F7
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam actor {
+  BorderColor #36566E
+  FontColor #203547
+}
+skinparam rectangle {
+  BorderColor #A7B9C8
+  BackgroundColor #FFFFFF
+}
+skinparam nodesep 38
+skinparam ranksep 55
+title
+HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ
+TỒN KHO VÀ ĐIỀU CHỈNH
+end title
+actor "Thu ngân" as TN
+actor "Nhân viên đổi trả" as DT
+actor "Nhân viên kho" as KHO
+actor "Quản lý cửa hàng" as QL
+rectangle "HỆ THỐNG QUẢN LÝ BÁN HÀNG VÀ ĐỔI TRẢ" {
+  usecase "UC-09\nTra cứu tồn và sổ kho" as UC09
+  usecase "UC-10\nGhi nhập tồn" as UC10
+  usecase "UC-11\nĐề nghị điều chỉnh tồn" as UC11
+  usecase "UC-12\nDuyệt điều chỉnh tồn" as UC12
+  usecase "UC-13\nThực hiện điều chỉnh đã\nduyệt" as UC13
+}
+KHO -right- UC09
+UC09 -right- QL
+TN -right- UC09
+DT -right- UC09
+KHO -right- UC10
+KHO -right- UC11
+UC12 -right- QL
+KHO -right- UC13
+@enduml
