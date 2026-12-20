@@ -1,6 +1,6 @@
 # Hệ thống quản lý bán hàng và đổi trả
 
-**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.1
+**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.2
 
 Dự án mô phỏng bài toán quản lý bán hàng tại cửa hàng bán lẻ, từ lập hóa đơn, ghi nhận thanh toán và xuất kho đến tiếp nhận đổi/trả hàng, phê duyệt ngoại lệ, hoàn tiền và đối soát doanh thu.
 
@@ -28,12 +28,23 @@ Dữ liệu hóa đơn, tồn kho và đổi trả phân tán khiến nhân viê
 | [Giả định và vấn đề mở](docs/01-khoi-tao/04-gia-dinh-va-van-de-mo.md) | Quyết định sơ bộ, rủi ro, câu hỏi khai thác yêu cầu |
 | [Kế hoạch và kiểm tra Phase 01](docs/01-khoi-tao/05-ke-hoach-va-kiem-tra.md) | Lộ trình, tiêu chí hoàn thành, kiểm tra nhất quán |
 
+## Tài liệu Phase 02 — Phân tích yêu cầu nghiệp vụ
+
+| Tài liệu | Nội dung |
+|---|---|
+| [BRD — Yêu cầu nghiệp vụ](docs/02-yeu-cau-nghiep-vu/01-brd.md) | 19 yêu cầu có ưu tiên, stakeholder và truy vết |
+| [Business Rules](docs/02-yeu-cau-nghiep-vu/02-business-rules.md) | 37 quy tắc bán, đổi/trả, kho, duyệt, hoàn và báo cáo |
+| [Bảng quyết định](docs/02-yeu-cau-nghiep-vu/03-bang-quyet-dinh.md) | 7 nhóm bảng điều kiện, ngoại lệ và trạng thái |
+| [Cách tính và đối soát](docs/02-yeu-cau-nghiep-vu/04-tinh-toan-va-doi-soat.md) | 7 ví dụ tính giá trị trả, chênh lệch, hoàn tiền, doanh thu và tồn kho |
+| [Quyết định và truy vết](docs/02-yeu-cau-nghiep-vu/05-quyet-dinh-va-truy-vet.md) | Giải đáp 12 câu hỏi mở Phase 01; ma trận BRQ–BR |
+| [Kiểm tra Phase 02](docs/02-yeu-cau-nghiep-vu/06-kiem-tra-phase-02.md) | 24 tình huống review và checklist tài liệu |
+
 ## Lộ trình BA Portfolio
 
 | Phase | Đầu ra | Trạng thái nội dung |
 |---|---|---|
-| 01 | Project Overview, Scope, Stakeholder Analysis, Assumptions | Bản nháp đã soát xét; chờ xác nhận |
-| 02 | BRD, Business Rules | Chưa thực hiện |
+| 01 | Project Overview, Scope, Stakeholder Analysis, Assumptions | Đã soát xét; giả định được phát triển trong Phase 02 |
+| 02 | BRD, Business Rules, Decision Tables | Hoàn thành tài liệu baseline mô phỏng, đã soát xét |
 | 03 | AS-IS, TO-BE, BPMN | Chưa thực hiện |
 | 04 | SRS, FR, NFR | Chưa thực hiện |
 | 05 | Use Case Diagram, Use Case Specification | Chưa thực hiện |
@@ -44,7 +55,7 @@ Dữ liệu hóa đơn, tồn kho và đổi trả phân tán khiến nhân viê
 
 ## Cách đọc dự án
 
-Đọc tài liệu theo thứ tự Phase 01, sau đó đối chiếu các mã vấn đề (P), mục tiêu (OBJ), phạm vi (SC) trong các phase tiếp theo. Không xem quy tắc giả định là chính sách thực tế. Mọi thay đổi phạm vi được ghi nhận và đánh giá ảnh hưởng trước khi cập nhật tài liệu.
+Đọc tài liệu theo thứ tự Phase 01, sau đó đối chiếu các mã vấn đề (P), mục tiêu (OBJ), phạm vi (SC), yêu cầu nghiệp vụ (BRQ) và quy tắc (BR) ở Phase 02. Không xem quy tắc giả định là chính sách thực tế. Mọi thay đổi phạm vi được ghi nhận và đánh giá ảnh hưởng trước khi cập nhật tài liệu.
 
 ## Phương pháp và công cụ dự kiến
 
