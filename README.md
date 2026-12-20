@@ -1,6 +1,6 @@
 # Hệ thống quản lý bán hàng và đổi trả
 
-**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.3
+**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.4
 
 Dự án mô phỏng bài toán quản lý bán hàng tại cửa hàng bán lẻ, từ lập hóa đơn, ghi nhận thanh toán và xuất kho đến tiếp nhận đổi/trả hàng, phê duyệt ngoại lệ, hoàn tiền và đối soát doanh thu.
 
@@ -50,6 +50,20 @@ Dữ liệu hóa đơn, tồn kho và đổi trả phân tán khiến nhân viê
 
 Các sơ đồ nguồn đặt trong [bpmn/](docs/03-mo-hinh-quy-trinh/bpmn/), ảnh xem trước trong [preview/](docs/03-mo-hinh-quy-trinh/preview/). Mở bản SVG hoặc tệp BPMN để phóng to và đọc toàn bộ nhãn.
 
+## Tài liệu Phase 04 — SRS, Functional Requirements và Non-functional Requirements
+
+| Tài liệu | Nội dung |
+|---|---|
+| [SRS — Đặc tả yêu cầu hệ thống](docs/04-dac-ta-yeu-cau/01-srs.md) | Mục đích, 9 phân hệ, tác nhân, ranh giới, ràng buộc và tiêu chí nghiệm thu |
+| [Functional Requirements](docs/04-dac-ta-yeu-cau/02-yeu-cau-chuc-nang.md) | 48 FR có quyền, ưu tiên và kiểm chứng tối thiểu |
+| [Non-functional Requirements](docs/04-dac-ta-yeu-cau/03-yeu-cau-phi-chuc-nang.md) | 15 NFR có mục tiêu và phương pháp kiểm tra |
+| [Phân quyền và trạng thái](docs/04-dac-ta-yeu-cau/04-phan-quyen-va-trang-thai.md) | Phạm vi 6 vai trò, vòng đời hóa đơn, đổi/trả, phê duyệt, thu/chi và bàn giao |
+| [Dữ liệu và giao diện](docs/04-dac-ta-yeu-cau/05-du-lieu-va-giao-dien.md) | Thông tin nghiệp vụ logic, kiểm soát nhập liệu, yêu cầu màn hình tiếng Việt |
+| [Ma trận truy vết](docs/04-dac-ta-yeu-cau/06-ma-tran-truy-vet.md) | 48 FR → 19 BRQ, 37 BR, 7 TO-BE; 15 NFR → mục tiêu |
+| [Rà soát Phase 04](docs/04-dac-ta-yeu-cau/07-kiem-tra-phase-04.md) | 26 tình huống review, 6 quyết định đặc tả và checklist |
+
+Kiểm tra cấu trúc tài liệu: `python tools/validate_srs.py`. Các yêu cầu và mục tiêu NFR là baseline mô phỏng, chưa phải kết quả kiểm thử phần mềm.
+
 ## Lộ trình BA Portfolio
 
 | Phase | Đầu ra | Trạng thái nội dung |
@@ -57,7 +71,7 @@ Các sơ đồ nguồn đặt trong [bpmn/](docs/03-mo-hinh-quy-trinh/bpmn/), �
 | 01 | Project Overview, Scope, Stakeholder Analysis, Assumptions | Đã soát xét; giả định được phát triển trong Phase 02 |
 | 02 | BRD, Business Rules, Decision Tables | Hoàn thành tài liệu baseline mô phỏng, đã soát xét |
 | 03 | AS-IS, TO-BE, BPMN | Hoàn thành 9 mô hình, đã soát xét tài liệu |
-| 04 | SRS, FR, NFR | Chưa thực hiện |
+| 04 | SRS, FR, NFR | Hoàn thành 7 tài liệu, đã soát xét baseline |
 | 05 | Use Case Diagram, Use Case Specification | Chưa thực hiện |
 | 06 | Activity, Sequence, State, ERD, Data Dictionary | Chưa thực hiện |
 | 07 | User Story, Acceptance Criteria, UAT, RTM | Chưa thực hiện |
