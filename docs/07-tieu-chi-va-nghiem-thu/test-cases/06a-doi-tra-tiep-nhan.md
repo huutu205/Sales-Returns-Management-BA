@@ -241,6 +241,36 @@
 
 **Bằng chứng cần thu:** ID yêu cầu/revision, kiểm tra hàng, vị trí giữ, C/S/K/T/F, B/R/U/Q; quyết định/tiền/nguồn liên quan.
 
+## TC-27.04 — Sửa hàng thay thế nhưng giữ nguyên vị trí trả
+
+**Nguồn:** US-27 · AC-27.04 · UC-27 · FR-23, FR-24, FR-25, FR-26 · Biên · ưu tiên M · Chưa chạy.
+
+**Điều kiện và dữ liệu thử:** Fixture mở rộng E-01: YC-A giữ ST-A vị trí 1=87.000; YC-B đổi ST-A vị trí 2=86.999 lấy BN-80, đã được duyệt vì mất chứng từ giấy (có căn cứ). Chưa thu T; sau đó YC-A được hủy trước chấp nhận, vị trí 1 tự do. BN-120 đang bán, khả dụng đủ.
+
+**Bước thực hiện:**
+
+1. DT xác nhận khách chỉ đổi hàng thay thế của YC-B từ BN-80 sang BN-120 (S=120.000), không đổi dòng/lượng trả, lý do hoặc chứng từ.
+2. gửi phiên bản mới.
+
+**Kết quả kỳ vọng:** Vị trí 2 vẫn được giữ, C=86.999, K=86.999, T=33.001, F=0; vị trí 1 vẫn tự do. Giữ BN-80 được thay bằng BN-120; điều kiện chứng từ vẫn yêu cầu phê duyệt độc lập, không dùng quyết định phiên bản cũ.
+
+**Bằng chứng cần thu:** ID yêu cầu/revision, kiểm tra hàng, vị trí giữ, C/S/K/T/F, B/R/U/Q; quyết định/tiền/nguồn liên quan.
+
+## TC-27.05 — Phiên bản sửa vượt ngưỡng hoàn
+
+**Nguồn:** US-27 · AC-27.05 · UC-27 · FR-29 · Biên · ưu tiên M · Chưa chạy.
+
+**Điều kiện và dữ liệu thử:** Fixture độc lập: hóa đơn hoàn tất mua 1 hàng C=2.500.000; yêu cầu đổi đúng hạn, đủ chứng từ, chưa thu; S=500.000, F=X=2.000.000, không có ngoại lệ hay yêu cầu khác.
+
+**Bước thực hiện:**
+
+1. Đổi phương án sang hàng đang bán, đủ tồn, S=400.000.
+2. gửi phiên bản mới.
+
+**Kết quả kỳ vọng:** F=X=2.100.000, T=0; phiên bản mới chuyển chờ duyệt độc lập (ngưỡng là > 2.000.000, không phải ≥); chưa chấp nhận.
+
+**Bằng chứng cần thu:** ID yêu cầu/revision, kiểm tra hàng, vị trí giữ, C/S/K/T/F, B/R/U/Q; quyết định/tiền/nguồn liên quan.
+
 ## TC-28.01 — Vị trí giá trị E-01
 
 **Nguồn:** US-28 · AC-28.01 · UC-28 · FR-24, FR-27 · Biên · ưu tiên M · Chưa chạy.
@@ -281,5 +311,19 @@
 1. Gửi mỗi fixture độc lập qua UC gọi.
 
 **Kết quả kỳ vọng:** Chỉ fixture 2 cần duyệt do tiền; F=0 không kích hoạt; nếu ngoại lệ chính sách vẫn cần duyệt.
+
+**Bằng chứng cần thu:** ID yêu cầu/revision, kiểm tra hàng, vị trí giữ, C/S/K/T/F, B/R/U/Q; quyết định/tiền/nguồn liên quan.
+
+## TC-28.04 — Kiểm tra lại trong giao dịch sửa
+
+**Nguồn:** US-28 · AC-28.04 · UC-28 · FR-23, FR-25, FR-28 · Ngoại lệ · ưu tiên M · Chưa chạy.
+
+**Điều kiện và dữ liệu thử:** Hai fixture độc lập của UC-27: (A) YC đổi chưa thu, bản cũ có giữ hợp lệ, SKU thay thế mới đã ngừng bán; (B) YC đổi ngoài hạn D+7 đã được duyệt, bản sửa chỉ đổi SKU thay thế sang SKU đang bán, đủ tồn.
+
+**Bước thực hiện:**
+
+1. Gọi xử lý tính/giữ qua UC-27, gửi bản sửa mỗi fixture.
+
+**Kết quả kỳ vọng:** A: không giữ SKU đã ngừng bán; không ghi revision nửa chừng, giữ cũ và giá trị nguồn vẫn nguyên. B: kiểm tra điều kiện nguồn/thời hạn, giữ bản mới đồng bộ, vẫn là ngoại lệ quá hạn, cần quyết định mới. Không thao tác UC-28 riêng.
 
 **Bằng chứng cần thu:** ID yêu cầu/revision, kiểm tra hàng, vị trí giữ, C/S/K/T/F, B/R/U/Q; quyết định/tiền/nguồn liên quan.

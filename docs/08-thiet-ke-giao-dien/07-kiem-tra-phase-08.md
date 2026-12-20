@@ -1,5 +1,7 @@
 # Kiểm tra Phase 08
 
+> Kết quả lịch sử tại Phase 08. Bản rà soát Phase 09 nâng test model lên 21 và tập thiết kế Phase 07 lên 145 case; xem [báo cáo cuối](../09-hoan-thien-portfolio/01-bao-cao-ra-soat.md). Không đổi kết quả Phase 08 thành UAT thực tế.
+
 ## Phạm vi kiểm tra thực tế
 
 | Kiểm tra | Kết quả |

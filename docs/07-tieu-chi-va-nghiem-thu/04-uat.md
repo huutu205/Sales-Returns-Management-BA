@@ -1,6 +1,6 @@
 # User Acceptance Testing — Kế hoạch nghiệm thu
 
-**Phiên bản 0.7 · Trạng thái: kế hoạch / chưa thực thi**
+**Phiên bản 0.7.1 · Trạng thái: kế hoạch / chưa thực thi**
 
 ## 1. Mục tiêu và phạm vi
 
@@ -10,7 +10,7 @@ Không xem UAT là test đơn vị, kiểm thử bảo mật, tải hay kiểm �
 
 | Tầng | Phạm vi chạy sau này | Điều kiện đánh giá |
 |---|---|---|
-| Review tài liệu Phase 07 | 46 US, 124 AC, 139 case, 15 UAT, 63 dòng RTM | Đủ truy vết, cụ thể, rõ quyền, tính tiền và dữ liệu; không đánh dấu TC/UAT đã chạy |
+| Review tài liệu Phase 07 | 46 US, 130 AC, 145 case, 15 UAT, 63 dòng RTM | Đủ truy vết, cụ thể, rõ quyền, tính tiền và dữ liệu; không đánh dấu TC/UAT đã chạy |
 | Review prototype Phase 08 | Màn hình tiếng Việt, thao tác, xác nhận, dữ liệu mô phỏng; UAT-15 và các bước khả dụng ở UAT-01–14 | Ghi “mô phỏng UI”; phần server/tiền/kho không triển khai đánh dấu Không áp dụng hoặc Bị chặn có lý do; không suy ra MVP đạt |
 | Nghiệm thu MVP tương lai | Toàn bộ TC/NT bắt buộc + hành trình UAT phù hợp yêu cầu đã thống nhất | Build thật, dữ liệu thử, vai trò, hạ tầng, rollback và bằng chứng kiểm chứng; ký theo thẩm quyền |
 
@@ -76,4 +76,4 @@ Báo cáo:
 - Tỷ lệ đạt trên đã chạy = Đạt / (Đạt + Không đạt); nếu mẫu số 0 ghi “Chưa có dữ liệu”, không công bố 100%.
 - Độ phủ thiết kế = số requirement có ít nhất một test liên kết / tổng requirement. Chỉ phản ánh độ phủ truy vết, không phải tỷ lệ đạt.
 
-**Hiện tại:** 139 case thiết kế và 15 UAT đều Chưa chạy; chưa có kết quả thực tế, defect đã ghi nhận hoặc chữ ký. Mọi ngưỡng/điều kiện kết thúc là đề xuất cho MVP giả lập.
+**Hiện tại:** 145 case thiết kế và 15 UAT đều Chưa chạy; chưa có kết quả thực tế, defect đã ghi nhận hoặc chữ ký. Mọi ngưỡng/điều kiện kết thúc là đề xuất cho MVP giả lập.

@@ -1,145 +1,77 @@
 # Hệ thống quản lý bán hàng và đổi trả
 
-**Sales and Returns Management System** · Dự án BA cá nhân · Phiên bản nghiên cứu 0.8
+**Sales & Returns Management System (SRM)**
 
-Dự án mô phỏng bài toán quản lý bán hàng tại cửa hàng bán lẻ, từ lập hóa đơn, ghi nhận thanh toán và xuất kho đến tiếp nhận đổi/trả hàng, phê duyệt ngoại lệ, hoàn tiền và đối soát doanh thu.
+**Nguyễn Hữu Tú · BA Portfolio cá nhân · v1.0**
 
-> Đây là case study độc lập phục vụ BA Portfolio. Bối cảnh, chính sách và dữ liệu minh họa là giả định, chưa được khảo sát tại doanh nghiệp thực tế. Dự án chưa phải hệ thống vận hành thật.
+> Case study mô phỏng nghiệp vụ cửa hàng bán lẻ. Mục tiêu: chứng minh năng lực phân tích yêu cầu, mô hình hóa, thiết kế giải pháp, tiêu chí nghiệm thu và truy vết. Không phải phần mềm production hoặc dự án khảo sát doanh nghiệp thực tế.
 
-## Bài toán
+[**Hướng dẫn trải nghiệm prototype**](docs/08-thiet-ke-giao-dien/06-huong-dan-demo.md) · [**Tài liệu đầy đủ 9 phase**](docs/README.md) · [**Báo cáo rà soát cuối**](docs/09-hoan-thien-portfolio/01-bao-cao-ra-soat.md)
 
-Dữ liệu hóa đơn, tồn kho và đổi trả phân tán khiến nhân viên mất thời gian kiểm tra, dễ tính sai số tiền hoàn hoặc cập nhật kho sai. Quản lý thiếu thông tin để theo dõi tiến độ, phân quyền phê duyệt và đối soát.
+## Bài toán và giải pháp
 
-## Định hướng giải pháp
+Cửa hàng giả định đang dùng các bảng tính rời rạc để theo dõi hóa đơn, tồn kho và đổi/trả. Nguy cơ lớn nhất không chỉ là tra cứu chậm, mà còn là trả quá số lượng đã mua, hoàn tiền trùng, đưa hàng lỗi vào tồn bán được và không rõ trách nhiệm phê duyệt.
 
-- Số hóa và liên kết hóa đơn, giao dịch thanh toán, sản phẩm và tồn kho.
-- Kiểm tra điều kiện đổi/trả theo chính sách; quản lý cả trả một phần và đổi sản phẩm.
-- Tách bước kiểm tra hàng, phê duyệt ngoại lệ và ghi nhận hoàn tiền; lưu vết thao tác.
-- Đối chiếu số lượng, giá trị bán hàng, giá trị hoàn và biến động tồn kho trên báo cáo.
-- Xây dựng prototype bằng tiếng Việt, ưu tiên giao diện sáng, ít màu, dễ thao tác.
+Giải pháp đề xuất liên kết hóa đơn nguồn, quyền trả theo từng đơn vị, kết quả kiểm hàng, phê duyệt, nghĩa vụ hoàn và sổ biến động. Nhân viên chỉ thao tác đúng nhiệm vụ, theo trạng thái nguồn; không sửa giá lịch sử để xử lý sai lệch.
 
-## Tài liệu Phase 01
+**Phạm vi:** một cửa hàng, một kho, kênh tại quầy; tiền mặt/chuyển khoản xác minh thủ công. Khách là stakeholder, không có tài khoản. Ngoài phạm vi: website mua hàng, đa chi nhánh, tích hợp ngân hàng/hóa đơn điện tử/kế toán và vận chuyển.
 
-| Tài liệu | Nội dung |
+## Trải nghiệm prototype tiếng Việt
+
+1. Tải repository: **Code → Download ZIP**.
+2. Giải nén toàn bộ, mở `docs/prototype/index.html` bằng Chrome hoặc Edge.
+3. Chuyển **Vai trò demo** ở đầu trang để xử lý cùng một hồ sơ theo từng bộ phận. Chọn **Khôi phục dữ liệu mẫu** để reset.
+
+Không cần cài đặt, mật khẩu hoặc database. Chỉ dùng dữ liệu mẫu trong trình duyệt. Nếu localStorage bị chặn khi mở tệp, có thể chạy `python -m http.server 8000 --directory docs` rồi mở `http://localhost:8000/`.
+
+[Danh mục mã prototype](docs/prototype/) · [Wireframe](docs/08-thiet-ke-giao-dien/03-wireframe.md) · [Sitemap](docs/08-thiet-ke-giao-dien/02-sitemap.md) · [8 hành trình demo](docs/08-thiet-ke-giao-dien/06-huong-dan-demo.md)
+
+![Wireframe — Tiếp nhận yêu cầu đổi trả (khung bố cục, không phải ảnh chụp app)](docs/08-thiet-ke-giao-dien/preview/wf-ui-07.svg)
+
+**Một ví dụ đáng demo:** hóa đơn E-01 giá trị 289.999 ₫, hai đơn vị sổ tay sau phân bổ giá trị lần lượt 87.000 và 86.999 ₫. Khi trả một, hệ thống tính đúng giá trị được phân bổ, không dùng giá niêm yết 100.000 ₫. Giữ vị trí để không trả trùng; kho xác nhận hàng, đổi trả chấp nhận, kế toán theo dõi khoản phải hoàn. Chi chưa rõ khóa lần chi mới.
+
+[Quy tắc tính E-01](docs/02-yeu-cau-nghiep-vu/04-tinh-toan-va-doi-soat.md) → [BPMN TB03](docs/03-mo-hinh-quy-trinh/preview/to-be-03-tiep-nhan-phe-duyet.svg) → [UC-26/27/28](docs/05-use-case/dac-ta/06a-doi-tra-tiep-nhan.md) → [AC/TC](docs/07-tieu-chi-va-nghiem-thu/stories/06a-doi-tra-tiep-nhan.md).
+
+## Vai trò và luồng nghiệp vụ
+
+| Vai trò | Trách nhiệm |
 |---|---|
-| [Tổng quan và bối cảnh](docs/01-khoi-tao/01-tong-quan-du-an.md) | Vấn đề, mục tiêu, chỉ số và tình huống minh họa |
-| [Phạm vi nghiệp vụ](docs/01-khoi-tao/02-pham-vi.md) | Phạm vi MVP, ngoài phạm vi, quy trình tổng quan |
-| [Phân tích các bên liên quan](docs/01-khoi-tao/03-stakeholders.md) | Vai trò, nhu cầu, trách nhiệm và quyền hạn dự kiến |
-| [Giả định và vấn đề mở](docs/01-khoi-tao/04-gia-dinh-va-van-de-mo.md) | Quyết định sơ bộ, rủi ro, câu hỏi khai thác yêu cầu |
-| [Kế hoạch và kiểm tra Phase 01](docs/01-khoi-tao/05-ke-hoach-va-kiem-tra.md) | Lộ trình, tiêu chí hoàn thành, kiểm tra nhất quán |
+| Thu ngân | Lập hóa đơn, giữ tồn, xác minh thu và thu thêm khi đổi |
+| Nhân viên đổi trả | Tiếp nhận, kiểm tra điều kiện, gửi và chấp nhận yêu cầu |
+| Nhân viên kho | Kiểm hàng khách, nhập/điều chỉnh tồn và giao nhận |
+| Quản lý | Duyệt ngoại lệ độc lập, cấu hình, báo cáo |
+| Kế toán | Xác minh thu/chi chưa rõ, hoàn từng phần và đối soát sai lệch |
+| Quản trị hệ thống | Áp dụng quyền có căn cứ, tra cứu nhật ký |
 
-## Tài liệu Phase 02 — Phân tích yêu cầu nghiệp vụ
+Kho giữ hàng khách ở Q, không nhập B/U trước chấp nhận. Quyền trả và tồn thay thế được giữ nhất quán khi gửi. Ngoại lệ chính sách hoặc ngưỡng hoàn có duyệt độc lập; lỗi cứng không được bỏ qua. Tiền, hàng và trạng thái hoàn tất được quản lý riêng.
 
-| Tài liệu | Nội dung |
-|---|---|
-| [BRD — Yêu cầu nghiệp vụ](docs/02-yeu-cau-nghiep-vu/01-brd.md) | 19 yêu cầu có ưu tiên, stakeholder và truy vết |
-| [Business Rules](docs/02-yeu-cau-nghiep-vu/02-business-rules.md) | 37 quy tắc bán, đổi/trả, kho, duyệt, hoàn và báo cáo |
-| [Bảng quyết định](docs/02-yeu-cau-nghiep-vu/03-bang-quyet-dinh.md) | 7 nhóm bảng điều kiện, ngoại lệ và trạng thái |
-| [Cách tính và đối soát](docs/02-yeu-cau-nghiep-vu/04-tinh-toan-va-doi-soat.md) | 7 ví dụ tính giá trị trả, chênh lệch, hoàn tiền, doanh thu và tồn kho |
-| [Quyết định và truy vết](docs/02-yeu-cau-nghiep-vu/05-quyet-dinh-va-truy-vet.md) | Giải đáp 12 câu hỏi mở Phase 01; ma trận BRQ–BR |
-| [Kiểm tra Phase 02](docs/02-yeu-cau-nghiep-vu/06-kiem-tra-phase-02.md) | 24 tình huống review và checklist tài liệu |
+## Đầu ra BA — đọc theo mục tiêu
 
-## Tài liệu Phase 03 — AS-IS, TO-BE và BPMN
-
-| Tài liệu | Nội dung |
-|---|---|
-| [AS-IS](docs/03-mo-hinh-quy-trinh/01-as-is.md) | Hai quy trình hiện trạng giả lập và điểm đau |
-| [TO-BE](docs/03-mo-hinh-quy-trinh/02-to-be.md) | Bảy quy trình đề xuất, có bản xem SVG và tệp BPMN 2.0 chỉnh sửa |
-| [Bàn giao và truy vết](docs/03-mo-hinh-quy-trinh/03-ban-giao-va-truy-vet.md) | 15 điểm bàn giao, RACI, so sánh AS-IS → TO-BE, liên kết 19 BRQ |
-| [Kiểm tra Phase 03](docs/03-mo-hinh-quy-trinh/04-kiem-tra-phase-03.md) | 18 tình huống soát xét, kiểm tra mô hình và giới hạn |
-
-Các sơ đồ nguồn đặt trong [bpmn/](docs/03-mo-hinh-quy-trinh/bpmn/), ảnh xem trước trong [preview/](docs/03-mo-hinh-quy-trinh/preview/). Mở bản SVG hoặc tệp BPMN để phóng to và đọc toàn bộ nhãn.
-
-## Tài liệu Phase 04 — SRS, Functional Requirements và Non-functional Requirements
-
-| Tài liệu | Nội dung |
-|---|---|
-| [SRS — Đặc tả yêu cầu hệ thống](docs/04-dac-ta-yeu-cau/01-srs.md) | Mục đích, 9 phân hệ, tác nhân, ranh giới, ràng buộc và tiêu chí nghiệm thu |
-| [Functional Requirements](docs/04-dac-ta-yeu-cau/02-yeu-cau-chuc-nang.md) | 48 FR có quyền, ưu tiên và kiểm chứng tối thiểu |
-| [Non-functional Requirements](docs/04-dac-ta-yeu-cau/03-yeu-cau-phi-chuc-nang.md) | 15 NFR có mục tiêu và phương pháp kiểm tra |
-| [Phân quyền và trạng thái](docs/04-dac-ta-yeu-cau/04-phan-quyen-va-trang-thai.md) | Phạm vi 6 vai trò, vòng đời hóa đơn, đổi/trả, phê duyệt, thu/chi và bàn giao |
-| [Dữ liệu và giao diện](docs/04-dac-ta-yeu-cau/05-du-lieu-va-giao-dien.md) | Thông tin nghiệp vụ logic, kiểm soát nhập liệu, yêu cầu màn hình tiếng Việt |
-| [Ma trận truy vết](docs/04-dac-ta-yeu-cau/06-ma-tran-truy-vet.md) | 48 FR → 19 BRQ, 37 BR, 7 TO-BE; 15 NFR → mục tiêu |
-| [Rà soát Phase 04](docs/04-dac-ta-yeu-cau/07-kiem-tra-phase-04.md) | 26 tình huống review, 6 quyết định đặc tả và checklist |
-
-Kiểm tra cấu trúc tài liệu: `python tools/validate_srs.py`. Các yêu cầu và mục tiêu NFR là baseline mô phỏng, chưa phải kết quả kiểm thử phần mềm.
-
-## Tài liệu Phase 05 — Use Case Diagram và Use Case Specification
-
-| Tài liệu | Nội dung |
-|---|---|
-| [Use Case tổng quát và phân nhóm](docs/05-use-case/01-tong-quat.md) | 6 vai trò trực tiếp, 1 actor chung trừu tượng, 1 sơ đồ tổng quát và 10 sơ đồ nhóm |
-| [Danh mục và ma trận truy vết UC–FR](docs/05-use-case/02-danh-muc-va-truy-vet.md) | 46 UC, đủ 48 FR, giải thích 4 include và 2 extend |
-| [Đặc tả Use Case](docs/05-use-case/dac-ta/) | 10 tài liệu có tác nhân, kích hoạt, điều kiện, luồng chính và ngoại lệ |
-| [Nguồn PlantUML](docs/05-use-case/plantuml/) · [SVG xem trước](docs/05-use-case/preview/) | 11 sơ đồ ở hai định dạng, cùng một mô hình |
-| [Rà soát Phase 05](docs/05-use-case/03-kiem-tra-phase-05.md) | 17 tình huống review, quyết định UML và tiêu chí cấu trúc |
-
-Kiểm tra cấu trúc: `python tools/validate_use_cases.py`. SVG được dựng bằng Graphviz từ mô hình chung; nguồn PlantUML chỉnh sửa được, chưa render bằng PlantUML tại môi trường hiện có.
-
-## Tài liệu Phase 06 — Mô hình hóa hệ thống và dữ liệu
-
-| Tài liệu | Nội dung |
-|---|---|
-| [Tổng quan Phase 06](docs/06-mo-hinh-he-thong/01-tong-quan.md) | Phạm vi, cách đọc, hướng dẫn tái tạo |
-| [Activity & Sequence](docs/06-mo-hinh-he-thong/02-luong-he-thong.md) | 8 Activity, 8 Sequence; bàn giao và kiểm soát ngoại lệ |
-| [State Diagram](docs/06-mo-hinh-he-thong/03-mo-hinh-trang-thai.md) | 8 vòng đời độc lập và bảng chuyển trạng thái |
-| [ERD & thiết kế dữ liệu](docs/06-mo-hinh-he-thong/04-thiet-ke-du-lieu.md) | 5 ERD, 16 ràng buộc toàn vẹn, quy ước kiểu dữ liệu |
-| [Data Dictionary](docs/06-mo-hinh-he-thong/dictionary/) | 4 nhóm, 38 thực thể, 322 trường |
-| [Ma trận UC → mô hình → dữ liệu](docs/06-mo-hinh-he-thong/05-truy-vet.md) | Truy vết 46 UC và 48 FR |
-| [Soát xét Phase 06](docs/06-mo-hinh-he-thong/06-kiem-tra-phase-06.md) | 20 kịch bản review, checklist và giới hạn |
-
-[SVG xem trước](docs/06-mo-hinh-he-thong/preview/) · [Nguồn Activity](docs/06-mo-hinh-he-thong/activity/) · [Sequence](docs/06-mo-hinh-he-thong/sequence/) · [State](docs/06-mo-hinh-he-thong/state/) · [ERD](docs/06-mo-hinh-he-thong/erd/).
-
-Kiểm tra: `python tools/validate_system_models.py`. Đây là mô hình thiết kế logic, chưa phải ứng dụng/DDL đã triển khai hoặc kết quả UAT.
-
-## Tài liệu Phase 07 — User Story, Acceptance Criteria, Test Case, UAT và RTM
-
-| Tài liệu | Nội dung |
-|---|---|
-| [Tổng quan Phase 07](docs/07-tieu-chi-va-nghiem-thu/01-tong-quan.md) | Phạm vi, quy ước ID, cách tái tạo |
-| [User Story & Acceptance Criteria](docs/07-tieu-chi-va-nghiem-thu/02-user-story.md) | 46 US, 124 AC Given–When–Then theo 10 nhóm |
-| [Test Case](docs/07-tieu-chi-va-nghiem-thu/03-test-case.md) | 124 TC chức năng và 15 NT, dữ liệu/bước/expected/bằng chứng |
-| [Kế hoạch UAT](docs/07-tieu-chi-va-nghiem-thu/04-uat.md) · [Kịch bản](docs/07-tieu-chi-va-nghiem-thu/06-kich-ban-uat.md) | Phạm vi, 15 hành trình và 45 bước, điều kiện vào/ra, phân loại lỗi |
-| [RTM](docs/07-tieu-chi-va-nghiem-thu/05-rtm.md) · [CSV](docs/07-tieu-chi-va-nghiem-thu/rtm.csv) | 63 yêu cầu; truy vết nguồn → UC/US/AC → TC/NT/UAT |
-| [Dữ liệu thử](docs/07-tieu-chi-va-nghiem-thu/07-du-lieu-kiem-thu.md) · [Biểu mẫu](docs/07-tieu-chi-va-nghiem-thu/templates/) | Fixture, quy ước reset, kết quả thực thi, lỗi và ký nghiệm thu |
-| [Soát xét](docs/07-tieu-chi-va-nghiem-thu/08-kiem-tra-phase-07.md) | Truy vết 20 rủi ro Phase 06 và checklist |
-
-Kiểm tra: `python tools/validate_acceptance.py`. **Tất cả 139 case và 15 UAT chưa chạy**; đây là bộ thiết kế nghiệm thu, không phải bằng chứng đã triển khai hoặc nghiệm thu MVP.
-
-## Tài liệu Phase 08 — Sitemap, Wireframe, UI/UX và Prototype tương tác
-
-**Trải nghiệm:** tải toàn bộ repository (Code → Download ZIP), giải nén rồi mở `docs/prototype/index.html` trên trình duyệt. Không cần cài đặt hoặc đăng nhập. Chọn vai trò demo để thực hiện và bàn giao các hồ sơ. Thư mục `docs` đã sẵn sàng phục vụ tĩnh; chưa xác nhận GitHub Pages đã xuất bản.
-
-| Tài liệu | Nội dung |
-|---|---|
-| [Tổng quan Phase 08](docs/08-thiet-ke-giao-dien/01-tong-quan.md) | Phạm vi, quyết định và giới hạn |
-| [Sitemap](docs/08-thiet-ke-giao-dien/02-sitemap.md) | 18 màn hình, 6 vai trò, cây điều hướng |
-| [Wireframe](docs/08-thiet-ke-giao-dien/03-wireframe.md) | 10 khung low-fidelity (SVG) |
-| [UI/UX Specification](docs/08-thiet-ke-giao-dien/04-uiux-spec.md) | Design system, dữ liệu và hành vi màn hình |
-| [Truy vết UI](docs/08-thiet-ke-giao-dien/05-truy-vet-ui.md) · [CSV](docs/08-thiet-ke-giao-dien/ui-rtm.csv) | 48 FR → UC, US, AC, TC, UAT → UI; ghi rõ giới hạn |
-| [Hướng dẫn demo](docs/08-thiet-ke-giao-dien/06-huong-dan-demo.md) | 8 kịch bản nghiệp vụ qua nhiều vai trò |
-| [Prototype](docs/prototype/) · [Kiểm tra](docs/08-thiet-ke-giao-dien/07-kiem-tra-phase-08.md) | HTML/CSS/JS; 17 test model, 56 tổ hợp render DOM harness |
-
-**Lưu ý:** prototype frontend dữ liệu mẫu cục bộ, không phải hệ thống thật; chưa kiểm thử bố cục trên browser thực hoặc nghiệm thu MVP. Các TC/NT/UAT gốc vẫn chưa chạy.
-
-## Lộ trình BA Portfolio
-
-| Phase | Đầu ra | Trạng thái nội dung |
+| Phase | Deliverable | Bằng chứng chính |
 |---|---|---|
-| 01 | Project Overview, Scope, Stakeholder Analysis, Assumptions | Đã soát xét; giả định được phát triển trong Phase 02 |
-| 02 | BRD, Business Rules, Decision Tables | Hoàn thành tài liệu baseline mô phỏng, đã soát xét |
-| 03 | AS-IS, TO-BE, BPMN | Hoàn thành 9 mô hình, đã soát xét tài liệu |
-| 04 | SRS, FR, NFR | Hoàn thành 7 tài liệu, đã soát xét baseline |
-| 05 | Use Case Diagram, Use Case Specification | Hoàn thành 46 UC, 11 sơ đồ và đặc tả; đã soát xét tài liệu |
-| 06 | Activity, Sequence, State, ERD, Data Dictionary | Hoàn thành 29 sơ đồ, 38 thực thể, 322 trường và truy vết 46 UC |
-| 07 | User Story, Acceptance Criteria, Test Case, UAT, RTM | Hoàn thành 46 US, 124 AC, 139 case, 15 UAT và RTM 63 yêu cầu; chưa thực thi |
-| 08 | Sitemap, Wireframe, UI/UX, Prototype tiếng Việt | Hoàn thành 18 màn hình, 10 khung, truy vết 48 FR; mô phỏng frontend |
-| 09 | Rà soát và hoàn thiện Portfolio | Chưa thực hiện |
+| 01 | Bối cảnh, Scope, Stakeholder | [Tổng quan](docs/01-khoi-tao/01-tong-quan-du-an.md) · [Phạm vi](docs/01-khoi-tao/02-pham-vi.md) |
+| 02 | 19 BRQ, 37 Business Rules | [BRD](docs/02-yeu-cau-nghiep-vu/01-brd.md) · [Quy tắc](docs/02-yeu-cau-nghiep-vu/02-business-rules.md) · [Bảng quyết định](docs/02-yeu-cau-nghiep-vu/03-bang-quyet-dinh.md) |
+| 03 | 2 AS-IS, 7 TO-BE BPMN | [AS-IS](docs/03-mo-hinh-quy-trinh/01-as-is.md) · [TO-BE](docs/03-mo-hinh-quy-trinh/02-to-be.md) |
+| 04 | 48 FR, 15 NFR | [SRS](docs/04-dac-ta-yeu-cau/01-srs.md) · [FR](docs/04-dac-ta-yeu-cau/02-yeu-cau-chuc-nang.md) · [NFR](docs/04-dac-ta-yeu-cau/03-yeu-cau-phi-chuc-nang.md) |
+| 05 | 46 Use Case, 11 sơ đồ | [Use Case](docs/05-use-case/01-tong-quat.md) · [Đặc tả](docs/05-use-case/dac-ta/) |
+| 06 | 29 sơ đồ hệ thống/dữ liệu; 38 thực thể, 322 trường logic | [Activity/Sequence](docs/06-mo-hinh-he-thong/02-luong-he-thong.md) · [State](docs/06-mo-hinh-he-thong/03-mo-hinh-trang-thai.md) · [ERD](docs/06-mo-hinh-he-thong/04-thiet-ke-du-lieu.md) |
+| 07 | 46 US, 130 AC, 145 TC/NT thiết kế, 15 UAT | [User Story/AC](docs/07-tieu-chi-va-nghiem-thu/02-user-story.md) · [Test Case](docs/07-tieu-chi-va-nghiem-thu/03-test-case.md) · [UAT](docs/07-tieu-chi-va-nghiem-thu/04-uat.md) · [RTM](docs/07-tieu-chi-va-nghiem-thu/05-rtm.md) |
+| 08 | 18 màn hình, 10 Wireframe, UI/UX & prototype | [Sitemap](docs/08-thiet-ke-giao-dien/02-sitemap.md) · [UI/UX](docs/08-thiet-ke-giao-dien/04-uiux-spec.md) · [UI RTM](docs/08-thiet-ke-giao-dien/ui-rtm.csv) |
+| 09 | Rà soát xuyên phase, CV, phỏng vấn | [Báo cáo](docs/09-hoan-thien-portfolio/01-bao-cao-ra-soat.md) · [Nhật ký sửa](docs/09-hoan-thien-portfolio/02-nhat-ky-ra-soat.md) · [CV](docs/09-hoan-thien-portfolio/03-noi-dung-cv.md) · [Phỏng vấn](docs/09-hoan-thien-portfolio/04-kich-ban-phong-van.md) |
 
-## Cách đọc dự án
+[**RTM end-to-end (63 yêu cầu)**](docs/09-hoan-thien-portfolio/trace-end-to-end.csv) nối nguồn vấn đề/mục tiêu, BRQ/BR, FR/NFR, Use Case, mô hình, AC, Test Case, UAT và màn hình. Rà soát Phase 09 bổ sung 6 AC/TC cho 10 cặp UC–FR còn thiếu tiêu chí kiểm chứng trực tiếp.
 
-Đọc tài liệu theo thứ tự Phase 01, sau đó đối chiếu các mã vấn đề (P), mục tiêu (OBJ), phạm vi (SC), yêu cầu nghiệp vụ (BRQ) và quy tắc (BR) ở Phase 02. Không xem quy tắc giả định là chính sách thực tế. Mọi thay đổi phạm vi được ghi nhận và đánh giá ảnh hưởng trước khi cập nhật tài liệu.
+## Kết quả kiểm tra và giới hạn
 
-## Phương pháp và công cụ dự kiến
+- 161/161 cặp UC–FR có AC trực tiếp; 48/48 FR có màn hình liên quan (28 minh họa cốt lõi, 20 một phần).
+- 21/21 kiểm tra model prototype đạt; 56 tổ hợp màn hình/vai trò qua kiểm tra render bằng DOM harness. Không phải kết quả kiểm thử Chrome/Edge.
+- 130 TC chức năng + 15 test NFR và 15 UAT **là thiết kế, chưa thực thi**. 15 NFR chưa nghiệm thu.
+- Prototype chạy frontend offline, không có backend, DB, xác thực thật, giao dịch đồng thời hoặc chuyển tiền thật. Các con số chính sách/hiệu quả là giả định, không phải kết quả vận hành. GitHub Pages đã chuẩn bị thư mục tĩnh nhưng chưa xác nhận xuất bản.
 
-Phân tích yêu cầu, mô hình hóa quy trình BPMN / UML, đặc tả yêu cầu, prototype, kiểm thử nghiệm thu và truy vết yêu cầu. Công cụ dự kiến: Markdown, PlantUML, Draw.io, Figma hoặc prototype web, Git/GitHub.
+[Lệnh kiểm tra và checklist](docs/09-hoan-thien-portfolio/05-checklist-ban-giao.md) · [Chi tiết phạm vi và vấn đề mở](docs/09-hoan-thien-portfolio/02-nhat-ky-ra-soat.md)
+
+## Công cụ
+
+Markdown · BPMN 2.0 XML · PlantUML (mã nguồn) · Graphviz (SVG) · HTML/CSS/JavaScript · Python/Node.js (kiểm tra) · Git/GitHub
+
+**Portfolio:** [Nguyễn Hữu Tú](https://github.com/nguyenhuutu19082020)

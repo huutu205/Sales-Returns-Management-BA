@@ -1,0 +1,82 @@
+PHASE 09 — Kết quả chạy công cụ rà soát (21/12/2026, Asia/Ho_Chi_Minh)
+Kiểm tra tài liệu và model mô phỏng — không phải thực thi TC/NT/UAT.
+Python 3.12.16
+v24.24.0
+
+$ python tools/validate_bpmn.py
+PASS as-is-01-ban-hang.bpmn: 10 nodes, 9 flows
+PASS as-is-02-doi-tra-hoan.bpmn: 14 nodes, 14 flows
+PASS to-be-01-ban-hang.bpmn: 15 nodes, 15 flows
+PASS to-be-02-doi-soat-thu-va-huy.bpmn: 18 nodes, 19 flows
+PASS to-be-03-tiep-nhan-phe-duyet.bpmn: 22 nodes, 26 flows
+PASS to-be-04-thuc-hien-doi-tra.bpmn: 21 nodes, 22 flows
+PASS to-be-05-hoan-tien.bpmn: 21 nodes, 21 flows
+PASS to-be-06-doi-soat-hoan.bpmn: 12 nodes, 12 flows
+PASS to-be-07-bao-cao-cuoi-ca.bpmn: 12 nodes, 12 flows
+PASS 9 BPMN; 145 flow nodes, 150 sequence flows; 9 SVG; links, tables and IDs.
+
+$ python tools/validate_srs.py
+PASS: 7 tài liệu; 48 FR, 15 NFR, 26 tình huống; liên kết và cột bảng hợp lệ.
+PASS: truy vết 19/19 BRQ, 37/37 BR, 7/7 TB, 6/6 OBJ; 48/48 FR có tình huống review.
+Lưu ý: chỉ kiểm tra cấu trúc và độ phủ tài liệu, không phải UAT.
+
+$ python tools/validate_use_cases.py
+PASS 00-tong-quat: 13 UC, 7 actor, 19 association, 0 generalization, 0 dependency
+PASS 01-tai-khoan: 5 UC, 7 actor, 7 association, 6 generalization, 0 dependency
+PASS 02-san-pham: 3 UC, 4 actor, 6 association, 0 generalization, 0 dependency
+PASS 03-ton-kho: 5 UC, 4 actor, 8 association, 0 generalization, 0 dependency
+PASS 04-khach-hang: 2 UC, 3 actor, 4 association, 0 generalization, 0 dependency
+PASS 05-ban-hang: 7 UC, 5 actor, 14 association, 0 generalization, 0 dependency
+PASS 06a-doi-tra-tiep-nhan: 6 UC, 2 actor, 5 association, 0 generalization, 4 dependency
+PASS 06b-doi-tra-thuc-hien: 7 UC, 5 actor, 14 association, 0 generalization, 2 dependency
+PASS 07-phe-duyet: 2 UC, 1 actor, 2 association, 0 generalization, 0 dependency
+PASS 08-hoan-tien: 5 UC, 4 actor, 9 association, 0 generalization, 0 dependency
+PASS 09-bao-cao: 4 UC, 5 actor, 12 association, 0 generalization, 0 dependency
+PASS: 46 UC, 48/48 FR, 11 sơ đồ nguồn/11 SVG, 10 tài liệu đặc tả; 17 review; liên kết và bảng hợp lệ.
+Lưu ý: chỉ kiểm tra cấu trúc, không chạy PlantUML hoặc UAT.
+
+$ python tools/validate_system_models.py
+PASS Phase 06 structure: 24 behavioral diagrams + 5 ERDs; 38 entities / 322 fields / 93 FKs; 46 UC / 48 FR; SVG XML and internal links.
+PASS is structural/document trace validation only, not executable UAT or physical database testing.
+
+$ python tools/validate_acceptance.py
+PASS Phase 07: 46 US / 130 AC; 130 TC + 15 NT = 145 cases; 15 UAT / 45 steps.
+PASS RTM: 48/48 FR, 15/15 NFR; 19 BRQ, 37 BR, 7 TB, 6 OBJ baseline; 48/48 FR with related UAT; 20/20 Phase 06 risks linked.
+PASS document/CSV links, fixture arithmetic, clean blank results and prior IDs; all test/UAT statuses Chưa chạy.
+NOTE: this validates design artifacts and sample arithmetic only, not executing a software test or acceptance run.
+
+$ python tools/validate_prototype.py
+PASS: 18 UI, 48 FR with unchanged UC/US/AC/TC/UAT refs, 10 wireframes, 1 sitemap, static links.
+
+$ python tools/validate_portfolio.py
+PASS: 6 problems / 6 objectives / 9 scope / 7 stakeholders / 19 BRQ / 37 BR → 48 FR + 15 NFR → 161 UC–FR pairs with direct AC → 63 consolidated rows.
+PASS: 18 screen-role mappings match app; 28 simulation, 20 partial FR; 882 local Markdown links resolved.
+NOTE: verifies document/trace structure, not business UAT or runtime security.
+
+$ node tools/test_prototype.js
+PASS P01 Allocation E-01 and zero product
+PASS P02 Sale hold → verify cash → fulfill → delivery; role and repeat guards
+PASS P03 Stock insufficiency and unknown collection blocks
+PASS P04 Return E-01 position, Q, consume and nonrepeat
+PASS P05 Reject/return Q without receiving into shop stock
+PASS P06 Exchange higher, topup guard and inherited payment
+PASS P07 Exchange cheaper, new source, refund gated by handover
+PASS P08 Approval, threshold and revision
+PASS P09 Refund partial/unknown/fail/retry and proof duplicate
+PASS P10 Mismatch records actual separately from P
+PASS P11 Cancel paid sale obligations from actual amount
+PASS P12 Cancel exchange with actual T and Q handover
+PASS P13 Stock request approval and guard, intake U
+PASS P14 Catalog change preserves historic invoice, scope & customer privacy
+PASS P15 Reports separate returned values, actual cash and debt
+PASS P16 Role rights and shift issue preserve hold
+PASS P17 Zero-value sale and equal-value exchange
+PASS P18 Revision changes replacement only, preserves locked E-01 position
+PASS P19 Recent sale and accepted return update customer last transaction
+PASS P20 Cancellation reason retained for both sources and known mismatch
+PASS P21 Revision crosses strict refund approval threshold
+PASS invalid replacement estimate displays error and disables submit (markup only).
+PASS render 56 màn hình / vai trò trong DOM harness; không kiểm chứng bố cục browser.
+TOTAL 21 model checks; prototype simulation only, not MVP tests.
+
+Kiểm tra browser runtime: chromium wrapper báo executable /usr/lib/chromium/chromium not found. Chưa chạy test trên browser.

@@ -138,6 +138,49 @@ test('P17 Zero-value sale and equal-value exchange',()=>{
  const d=newReturn('HD-DOI','doi',1,[{sku:'ST-A',qty:1}]);inspectAndSend(d,1);tx('DT','acceptReturn',{id:d});
  assert(!s.obligations.some(o=>o.source===d));tx('KHO','handReturn',{id:d});assert.equal(get(s.returns,d).status,'done')
 });
+// Phase 09 — issues found in end-to-end trace review. These are model tests, not TC/UAT execution.
+test('P18 Revision changes replacement only, preserves locked E-01 position',()=>{
+ const a=newReturn('HD-E01','tra');inspectAndSend(a,1);
+ const b=newReturn('HD-E01','doi',1,[{sku:'BN-80',qty:1}]);inspectAndSend(b,1);
+ assert.equal(get(s.returns,b).c,86999);assert.deepEqual(get(s.returns,b).items[0].positions,[1]);
+ tx('DT','cancelReturn',{id:a,reason:'Khách đổi ý'}); // Position 1 becomes free.
+ tx('DT','reviseReturn',{id:b,replacement:[{sku:'BN-120',qty:1}],discount:0});
+ const d=get(s.returns,b);assert.deepEqual(d.items[0].positions,[1]);assert.deepEqual([d.c,d.s,d.k,d.t,d.f],[86999,120000,86999,33001,0]);
+ assert.equal(d.version,2);assert.equal(BA.remaining(s,'HD-E01',get(s.invoices,'HD-E01').lines[0])[0].pos,0);
+});
+test('P19 Recent sale and accepted return update customer last transaction',()=>{
+ const v=tx('TN','holdSale',{lines:[{sku:'BN-80',qty:1}],method:'Tiền mặt',customer:'KH-GIA01'});
+ assert.equal(get(s.customers,'KH-GIA01').last,'2025-12-19');
+ tx('TN','salePay',{id:v,result:'correct',amount:80000,change:0,ref:'KH-SALE-TEST'});
+ tx('TN','finishSale',{id:v});assert.equal(get(s.customers,'KH-GIA01').last,BA.DAY);
+ blocked('QL','hideCustomer',{id:'KH-GIA01'});
+ // Independent old customer / source fixture; a return is also a transaction.
+ s.customers.push({id:'KH-R-FIX',name:'Khách mẫu',contact:'Mẫu',last:'2025-12-19',hidden:false});
+ get(s.invoices,'HD-E01').customer='KH-R-FIX';
+ const d=newReturn('HD-E01','tra');inspectAndSend(d,1);tx('DT','acceptReturn',{id:d});
+ assert.equal(get(s.customers,'KH-R-FIX').last,BA.DAY);blocked('QL','hideCustomer',{id:'KH-R-FIX'});
+});
+test('P20 Cancellation reason retained for both sources and known mismatch',()=>{
+ const v=tx('TN','holdSale',{lines:[{sku:'BN-80',qty:1}],method:'Tiền mặt'});
+ tx('TN','cancelSale',{id:v,reason:'Khách không mua mẫu'});
+ assert(s.audit.some(a=>a.source===v&&a.detail.includes('Khách không mua mẫu')));
+ const d=newReturn('HD-E01','tra');tx('DT','cancelReturn',{id:d,reason:'Khách không trả mẫu'});
+ assert(s.audit.some(a=>a.source===d&&a.detail.includes('Khách không trả mẫu')));
+ const m=tx('TN','holdSale',{lines:[{sku:'BN-80',qty:1}],method:'Chuyển khoản'});
+ tx('TN','salePay',{id:m,result:'correct',amount:81000,ref:'THU-LECH-P20'});
+ tx('KT','resolveSale',{id:m,result:'cancel',reason:'Đã xác minh lệch mẫu'});
+ assert(s.audit.some(a=>a.source===m&&a.detail.includes('Đã xác minh lệch mẫu')));
+});
+test('P21 Revision crosses strict refund approval threshold',()=>{
+ const v=tx('TN','holdSale',{lines:[{sku:'VIP-A',qty:1}],method:'Tiền mặt'});
+ tx('TN','salePay',{id:v,result:'correct',amount:2500000,change:0,ref:'THU-P21'});
+ tx('TN','finishSale',{id:v});tx('KHO','handSale',{id:v});
+ const d=newReturn(v,'doi',1,[{sku:'ST-A',qty:5}]);inspectAndSend(d,1);
+ assert.equal(get(s.returns,d).f,2000000);assert.equal(get(s.returns,d).status,'ready');
+ tx('DT','reviseReturn',{id:d,replacement:[{sku:'ST-A',qty:4}],discount:0});
+ assert.equal(get(s.returns,d).f,2100000);assert.equal(get(s.returns,d).status,'approval');
+ blocked('DT','acceptReturn',{id:d});
+});
 // Render templates in a minimal DOM harness to detect JS exceptions and check role routing.
 // This cannot certify browser layout, focus, event dispatch, or accessibility.
 const nodes={app:{innerHTML:''},modal:{open:false,showModal(){this.open=true},close(){this.open=false}},'modal-content':{innerHTML:''},toast:{innerHTML:''}};
@@ -158,6 +201,9 @@ vm.runInContext("role='KHO';location.hash='#invoice:'+state.invoices[0].id;rende
 assert(!nodes.app.innerHTML.includes('Tiền đã xác minh'));
 assert(!nodes.app.innerHTML.includes('Phân bổ từng vị trí'));
 vm.runInContext("role='QT';location.hash='#refunds';render()",context);assert.equal(context.location.hash,'home');
+vm.runInContext("role='DT';location.hash='#new-return';makeReturn('HD-E01');newR.type='doi';newR.items={L1:1};newR.replacement=[{sku:'ZERO',qty:1}];newR.discount=10001;render()",context);
+assert(nodes.app.innerHTML.includes('Giảm giá vượt giá trị hàng'));assert(/data-action="create-return"[^>]* disabled/.test(nodes.app.innerHTML));
+console.log('PASS invalid replacement estimate displays error and disables submit (markup only).');
 assert.equal(issues.length,0,JSON.stringify(issues));
 console.log('PASS render '+renders+' màn hình / vai trò trong DOM harness; không kiểm chứng bố cục browser.');
 console.log('TOTAL '+passed+' model checks; prototype simulation only, not MVP tests.');

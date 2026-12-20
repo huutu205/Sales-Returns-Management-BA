@@ -79,7 +79,8 @@ def main():
             assert all(f in content for f in [a['given'],a['when'],a['then']])
             acs[aid]=a
             by_ac[aid]=s
-    assert len(acs)==124
+    assert len(acs)==130
+    assert {(s["uc"],f) for s in stories for a in s["criteria"] for f in a["fr"]}=={(u["id"],f) for u in ucs.values() for f in u["fr"]}
     assert {a['kind'] for a in acs.values()}=={'Chính','Ngoại lệ','Biên','Quyền','Đồng thời'}
     cover={f for a in acs.values() for f in a['fr']}
     assert cover==set(fr)
@@ -93,7 +94,7 @@ def main():
     case_ids=unique([t['test_id'] for t in cases])
     tcids={testcase_id(aid) for aid in acs}
     ntids={t['id'] for t in nt}
-    assert case_ids==tcids|ntids and len(cases)==139
+    assert case_ids==tcids|ntids and len(cases)==145
     ntmap={t['id']:t for t in nt}
     for t in cases:
         assert t['status']=='Chưa chạy'

@@ -74,7 +74,7 @@ def main():
     acs={a['id']:(s,a) for s in stories for a in s['criteria']}
     req={**fr,**qr}
     tc_rows=[]
-    story_index=['# User Story & Acceptance Criteria','','**Phiên bản 0.7 · 46 User Story, '+str(len(acs))+' Acceptance Criteria.** Các story là yêu cầu đích, kể cả phần xử lý nội bộ của UC-28/33 được viết từ góc nhìn DT thông qua UC gọi; không thêm actor hệ thống hay thao tác độc lập.','','Mỗi AC có Given/When/Then, nhóm tình huống và FR trực tiếp liên quan. FR của UC được giữ nguyên ở đầu story; không ép mọi AC ánh xạ tất cả FR. M/S kế thừa từ Phase 04; script lấy M nếu có ít nhất một FR M trong UC/AC.','',
+    story_index=['# User Story & Acceptance Criteria','','**Phiên bản 0.7.1 (rà soát Phase 09) · 46 User Story, '+str(len(acs))+' Acceptance Criteria.** Các story là yêu cầu đích, kể cả phần xử lý nội bộ của UC-28/33 được viết từ góc nhìn DT thông qua UC gọi; không thêm actor hệ thống hay thao tác độc lập.','','Mỗi AC có Given/When/Then, nhóm tình huống và FR trực tiếp liên quan. FR của UC được giữ nguyên ở đầu story; không ép mọi AC ánh xạ tất cả FR. M/S kế thừa từ Phase 04; script lấy M nếu có ít nhất một FR M trong UC/AC.','',
                  '| Nhóm | Tài liệu | User Story | AC |','|---|---|---:|---:|']
     test_index=['# Test Case — Danh mục kiểm thử thiết kế','','TC chức năng xuất phát từ một AC, có dữ liệu/điều kiện cụ thể, bước chạy, kết quả kỳ vọng và gợi ý bằng chứng. NT kiểm thử NFR riêng. Mọi case **Chưa chạy**; không có kết quả thực tế.','',
                 '| Nhóm | Tài liệu | TC |','|---|---|---:|']

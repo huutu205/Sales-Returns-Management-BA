@@ -14,7 +14,7 @@ Có thể phục vụ thư mục docs bằng GitHub Pages để có đường d�
 | Kịch bản | Thao tác | Kết quả mong đợi |
 |---|---|---|
 | 1. Bán hàng chuẩn | TN → Bán hàng tại quầy → thêm ST-A × 2 (ưu đãi dòng), BN-B × 1 → giảm 10.001 ₫ → chốt giữ tồn → ghi nhận thu đúng A → hoàn tất; KHO xác nhận giao | G=300.000, A=289.999; phân bổ vị trí ST-A 87.000/86.999; B và R thay đổi đúng bước; hóa đơn hoàn tất |
-| 2. Trả một phần | DT → Đổi trả → tiếp nhận HD-E01, ST-A × 1, lý do → KHO kiểm 1 đạt → DT gửi và chấp nhận → KHO bàn giao/xác nhận | C=87.000; Q tăng ở kiểm; quyền trả giữ khi gửi và giảm khi chấp nhận; tạo nghĩa vụ hoàn; không lấy giá niêm yết 100.000 |
+| 2. Trả một phần | DT → Đổi trả → tiếp nhận HD-E01, ST-A × 1, lý do → KHO kiểm 1 đạt → DT gửi và chấp nhận (trả thuần đã nhận đủ, không giao hàng thay thế) | C=87.000; Q tăng ở kiểm; quyền trả giữ khi gửi và giảm khi chấp nhận; tạo nghĩa vụ hoàn; không lấy giá niêm yết 100.000 |
 | 3. Đổi đắt hơn | DT → HD-DOI, trả ST-A × 1, chọn BN-120 × 1 → KHO kiểm → DT gửi → TN ghi nhận thu thêm 20.000 → DT chấp nhận → KHO bàn giao | C=100.000, S=120.000, T=20.000, F=0; hóa đơn đổi liên kết nguồn |
 | 4. Ngoại lệ | QL → Phê duyệt, chọn hồ sơ HD-DUYET (dữ liệu có sẵn) → xem lý do, F, X → duyệt hoặc từ chối kèm căn cứ | Không tự duyệt ở DT; khi từ chối, trả hàng khách và giải phóng giữ theo trạng thái |
 | 5. Hoàn tiền từng phần | KT → Hoàn tiền & đối soát → chọn nghĩa vụ từ HD-HOAN (N=300.000; mẫu đã chấp nhận) → nếu chưa đủ bàn giao, KHO xác nhận trên hồ sơ nguồn → chuẩn bị 100.000 → ghi kết quả chưa rõ → đối soát đã chi hợp lệ → tiếp tục 200.000 | N cố định; H giữ trong lần chưa rõ; P tăng khi xác minh; chỉ đóng khi P=N, H=0 và điều kiện bàn giao thỏa mãn |

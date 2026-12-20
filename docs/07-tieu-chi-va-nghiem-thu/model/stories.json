@@ -1118,6 +1118,31 @@
         "given": "YC-D03 revision 1 giữ hợp lệ; SKU mới khả dụng 0.",
         "when": "Thử gửi sửa revision 2.",
         "then": "Không ghi bản sửa thành công dở dang; giữ/revision cũ còn nhất quán; thông báo thiếu tồn."
+      },
+      {
+        "id": "AC-27.04",
+        "fr": [
+          "FR-23",
+          "FR-24",
+          "FR-25",
+          "FR-26"
+        ],
+        "kind": "Biên",
+        "title": "Sửa hàng thay thế nhưng giữ nguyên vị trí trả",
+        "given": "Fixture mở rộng E-01: YC-A giữ ST-A vị trí 1=87.000; YC-B đổi ST-A vị trí 2=86.999 lấy BN-80, đã được duyệt vì mất chứng từ giấy (có căn cứ). Chưa thu T; sau đó YC-A được hủy trước chấp nhận, vị trí 1 tự do. BN-120 đang bán, khả dụng đủ.",
+        "when": "DT xác nhận khách chỉ đổi hàng thay thế của YC-B từ BN-80 sang BN-120 (S=120.000), không đổi dòng/lượng trả, lý do hoặc chứng từ; gửi phiên bản mới.",
+        "then": "Vị trí 2 vẫn được giữ, C=86.999, K=86.999, T=33.001, F=0; vị trí 1 vẫn tự do. Giữ BN-80 được thay bằng BN-120; điều kiện chứng từ vẫn yêu cầu phê duyệt độc lập, không dùng quyết định phiên bản cũ."
+      },
+      {
+        "id": "AC-27.05",
+        "fr": [
+          "FR-29"
+        ],
+        "kind": "Biên",
+        "title": "Phiên bản sửa vượt ngưỡng hoàn",
+        "given": "Fixture độc lập: hóa đơn hoàn tất mua 1 hàng C=2.500.000; yêu cầu đổi đúng hạn, đủ chứng từ, chưa thu; S=500.000, F=X=2.000.000, không có ngoại lệ hay yêu cầu khác.",
+        "when": "Đổi phương án sang hàng đang bán, đủ tồn, S=400.000; gửi phiên bản mới.",
+        "then": "F=X=2.100.000, T=0; phiên bản mới chuyển chờ duyệt độc lập (ngưỡng là > 2.000.000, không phải ≥); chưa chấp nhận."
       }
     ]
   },
@@ -1163,6 +1188,19 @@
         "given": "Các fixture F=500.000,X=2.000.000; F=600.000,X=2.100.000; F=0,X=2.100.000; không ngoại lệ.",
         "when": "Gửi mỗi fixture độc lập qua UC gọi.",
         "then": "Chỉ fixture 2 cần duyệt do tiền; F=0 không kích hoạt; nếu ngoại lệ chính sách vẫn cần duyệt."
+      },
+      {
+        "id": "AC-28.04",
+        "fr": [
+          "FR-23",
+          "FR-25",
+          "FR-28"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Kiểm tra lại trong giao dịch sửa",
+        "given": "Hai fixture độc lập của UC-27: (A) YC đổi chưa thu, bản cũ có giữ hợp lệ, SKU thay thế mới đã ngừng bán; (B) YC đổi ngoài hạn D+7 đã được duyệt, bản sửa chỉ đổi SKU thay thế sang SKU đang bán, đủ tồn.",
+        "when": "Gọi xử lý tính/giữ qua UC-27, gửi bản sửa mỗi fixture.",
+        "then": "A: không giữ SKU đã ngừng bán; không ghi revision nửa chừng, giữ cũ và giá trị nguồn vẫn nguyên. B: kiểm tra điều kiện nguồn/thời hạn, giữ bản mới đồng bộ, vẫn là ngoại lệ quá hạn, cần quyết định mới. Không thao tác UC-28 riêng."
       }
     ]
   },
@@ -1210,6 +1248,17 @@
         "given": "YC-D02 C=100.000,T thực thu 20.000, chưa chấp nhận; QL độc lập duyệt, bàn giao đủ.",
         "when": "DT-A hủy; QL-A duyệt hoàn; xem nghĩa vụ; xác minh P đủ.",
         "then": "Tạo N=20.000 không phải C/F; giải phóng giữ, không hóa đơn đổi/C; chưa đủ hoàn chờ xử lý hủy, đủ sạch đóng."
+      },
+      {
+        "id": "AC-29.04",
+        "fr": [
+          "FR-28"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Hủy thay vì sửa sau thu chưa rõ",
+        "given": "Yêu cầu đổi đã gửi, T chưa rõ; tồn thay thế và vị trí trả còn giữ, phiên bản cũ không còn đủ căn cứ để tiếp tục.",
+        "when": "DT không tiếp tục phương án; thử đổi giá/SKU trực tiếp; KT xác minh chắc chắn chưa thu rồi DT hủy, KHO trả hàng khách nếu đã nhận.",
+        "then": "Chặn sửa khi chưa rõ, không tự thay giữ hay quyết định. Sau xác minh và quyết định hủy hợp lệ, quyền/giữ được giải phóng, Q giảm đúng khi trả; không tái sử dụng revision đã hủy. Nếu khách muốn đổi tiếp phải lập hồ sơ mới theo quyền trả còn lại."
       }
     ]
   },
@@ -1674,6 +1723,17 @@
         "given": "NVH-01 có giao nhận bắt buộc chưa xác nhận hoặc chứng từ phương thức khác nguồn.",
         "when": "Thử chuẩn bị 100.000 từng fixture.",
         "then": "Không tạo lần chi/H; yêu cầu hoàn thiện điều kiện theo TB02/TB04."
+      },
+      {
+        "id": "AC-39.05",
+        "fr": [
+          "FR-38"
+        ],
+        "kind": "Ngoại lệ",
+        "title": "Chuẩn bị chi không tự tạo nghĩa vụ",
+        "given": "Ba fixture độc lập: (A) đổi cùng giá F=0 đã bàn giao; (B) hủy có thực thu chưa được QL duyệt; (C) trả đã chấp nhận F=300.000, có đúng một nghĩa vụ liên kết nguồn N=300.000, giao nhận đủ.",
+        "when": "KT thử chuẩn bị chi ở A, B; ở C chuẩn bị lần chi 100.000 và kiểm tra số nghĩa vụ theo nguồn.",
+        "then": "A/B không có nghĩa vụ đủ điều kiện, không tạo N hay H. C giữ H=100.000 trên đúng nghĩa vụ có sẵn, N vẫn 300.000 và số nghĩa vụ nguồn vẫn là 1. UC-39 không tự phát sinh nghĩa vụ."
       }
     ]
   },
@@ -1766,6 +1826,17 @@
         "given": "LC-01 chưa rõ; lần đầu chỉ có ảnh chưa xác minh, lần sau căn cứ chắc chắn chưa chi.",
         "when": "Đối soát lần đầu; thử tạo chi mới; bổ sung căn cứ chắc chắn chưa chi.",
         "then": "Lần đầu giữ H, chặn chi; sau căn cứ chắc chắn H=0,P=0, có thể khởi tạo ID mới."
+      },
+      {
+        "id": "AC-41.03",
+        "fr": [
+          "FR-44"
+        ],
+        "kind": "Chính",
+        "title": "Bổ sung chứng từ đóng đúng nguồn khi đủ",
+        "given": "NVH mẫu N=300.000, P=200.000, H=100.000; lần chi cuối chưa rõ, hồ sơ đổi/trả đã chấp nhận và bàn giao đủ.",
+        "when": "KT xác minh chứng từ thực chi đúng 100.000, tham chiếu duy nhất; thử ghi lại cùng chứng từ.",
+        "then": "P=300.000, H=0, không sai lệch/chưa rõ; nghĩa vụ đã hoàn đủ và nguồn chuyển hoàn tất đúng một lần. Ghi lại chứng từ bị chặn, không cộng trùng hoặc ghi lại kho."
       }
     ]
   },

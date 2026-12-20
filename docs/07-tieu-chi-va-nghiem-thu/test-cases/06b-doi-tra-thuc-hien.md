@@ -51,6 +51,22 @@
 
 **Bằng chứng cần thu:** ID yêu cầu/revision, kiểm tra hàng, vị trí giữ, C/S/K/T/F, B/R/U/Q; quyết định/tiền/nguồn liên quan.
 
+## TC-29.04 — Hủy thay vì sửa sau thu chưa rõ
+
+**Nguồn:** US-29 · AC-29.04 · UC-29 · FR-28 · Ngoại lệ · ưu tiên M · Chưa chạy.
+
+**Điều kiện và dữ liệu thử:** Yêu cầu đổi đã gửi, T chưa rõ; tồn thay thế và vị trí trả còn giữ, phiên bản cũ không còn đủ căn cứ để tiếp tục.
+
+**Bước thực hiện:**
+
+1. DT không tiếp tục phương án.
+2. thử đổi giá/SKU trực tiếp.
+3. KT xác minh chắc chắn chưa thu rồi DT hủy, KHO trả hàng khách nếu đã nhận.
+
+**Kết quả kỳ vọng:** Chặn sửa khi chưa rõ, không tự thay giữ hay quyết định. Sau xác minh và quyết định hủy hợp lệ, quyền/giữ được giải phóng, Q giảm đúng khi trả; không tái sử dụng revision đã hủy. Nếu khách muốn đổi tiếp phải lập hồ sơ mới theo quyền trả còn lại.
+
+**Bằng chứng cần thu:** ID yêu cầu/revision, kiểm tra hàng, vị trí giữ, C/S/K/T/F, B/R/U/Q; quyết định/tiền/nguồn liên quan.
+
 ## TC-30.01 — Thu đúng T
 
 **Nguồn:** US-30 · AC-30.01 · UC-30 · FR-32, FR-16 · Chính · ưu tiên M · Chưa chạy.

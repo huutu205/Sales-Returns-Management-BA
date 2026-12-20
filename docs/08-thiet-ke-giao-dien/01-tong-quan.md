@@ -2,6 +2,8 @@
 
 **Dự án BA cá nhân:** Nguyễn Hữu Tú · Bản thiết kế 0.8.
 
+> **Bản bảo trì Phase 09 (0.8.1):** hiệu chỉnh giữ vị trí khi sửa hàng thay thế, nhật ký lý do hủy, ngày giao dịch khách và lỗi tính dự kiến. Xem [nhật ký rà soát](../09-hoan-thien-portfolio/02-nhat-ky-ra-soat.md).
+
 ## Mục tiêu và phạm vi
 
 Chuyển các baseline Phase 02–07 thành trải nghiệm tiếng Việt để stakeholder giả định có thể review nghiệp vụ. Prototype chạy bằng HTML/CSS/JavaScript, không cần cài server, không yêu cầu tài khoản hoặc thông tin thật.

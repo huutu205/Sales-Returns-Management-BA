@@ -1,6 +1,8 @@
 # Phase 07 — User Story, Acceptance Criteria, Test Case, UAT & RTM
 
-**Sales & Returns Management · v0.7 · Nguyễn Hữu Tú · BA Portfolio**
+**Sales & Returns Management · v0.7.1 · Nguyễn Hữu Tú · BA Portfolio**
+
+> **Bản rà soát Phase 09:** bổ sung 6 AC/TC (124 → 130), giữ nguyên 48 FR/15 NFR/46 UC và mọi trạng thái Chưa chạy. Xem [nhật ký thay đổi](../09-hoan-thien-portfolio/02-nhat-ky-ra-soat.md).
 
 ## 1. Mục tiêu
 
@@ -11,8 +13,8 @@ Chuyển đặc tả nghiệp vụ thành backlog đọc được từ góc nhì
 | Deliverable | Số lượng | Vào tài liệu |
 |---|---:|---|
 | User Story | 46 | [02 — User Story & AC](02-user-story.md) |
-| Acceptance Criteria | 124 | [10 nhóm story](stories/) |
-| Functional Test Case | 124 | [03 — Test Case](03-test-case.md) |
+| Acceptance Criteria | 130 | [10 nhóm story](stories/) |
+| Functional Test Case | 130 | [03 — Test Case](03-test-case.md) |
 | Non-functional Test Case | 15 | [NT-01–15](test-cases/nfr.md) |
 | UAT | 15 kịch bản, 45 bước xác nhận | [04 — Kế hoạch](04-uat.md) · [06 — Kịch bản](06-kich-ban-uat.md) |
 | RTM | 63 yêu cầu (48 FR + 15 NFR) | [05 — RTM](05-rtm.md) · [CSV](rtm.csv) |

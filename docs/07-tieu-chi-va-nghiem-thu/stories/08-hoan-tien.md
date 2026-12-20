@@ -70,6 +70,14 @@
 - **When — Khi:** Thử chuẩn bị 100.000 từng fixture.
 - **Then — Thì:** Không tạo lần chi/H; yêu cầu hoàn thiện điều kiện theo TB02/TB04.
 
+### AC-39.05 — Chuẩn bị chi không tự tạo nghĩa vụ
+
+**Loại:** Ngoại lệ · **FR:** FR-38 · **Test:** TC-39.05.
+
+- **Given — Cho trước:** Ba fixture độc lập: (A) đổi cùng giá F=0 đã bàn giao; (B) hủy có thực thu chưa được QL duyệt; (C) trả đã chấp nhận F=300.000, có đúng một nghĩa vụ liên kết nguồn N=300.000, giao nhận đủ.
+- **When — Khi:** KT thử chuẩn bị chi ở A, B; ở C chuẩn bị lần chi 100.000 và kiểm tra số nghĩa vụ theo nguồn.
+- **Then — Thì:** A/B không có nghĩa vụ đủ điều kiện, không tạo N hay H. C giữ H=100.000 trên đúng nghĩa vụ có sẵn, N vẫn 300.000 và số nghĩa vụ nguồn vẫn là 1. UC-39 không tự phát sinh nghĩa vụ.
+
 ## US-40 — Ghi nhận kết quả lần chi
 
 **Nguồn:** UC-40 · FR-41, FR-44, FR-04 · ưu tiên M.
@@ -137,6 +145,14 @@
 - **Given — Cho trước:** LC-01 chưa rõ; lần đầu chỉ có ảnh chưa xác minh, lần sau căn cứ chắc chắn chưa chi.
 - **When — Khi:** Đối soát lần đầu; thử tạo chi mới; bổ sung căn cứ chắc chắn chưa chi.
 - **Then — Thì:** Lần đầu giữ H, chặn chi; sau căn cứ chắc chắn H=0,P=0, có thể khởi tạo ID mới.
+
+### AC-41.03 — Bổ sung chứng từ đóng đúng nguồn khi đủ
+
+**Loại:** Chính · **FR:** FR-44 · **Test:** TC-41.03.
+
+- **Given — Cho trước:** NVH mẫu N=300.000, P=200.000, H=100.000; lần chi cuối chưa rõ, hồ sơ đổi/trả đã chấp nhận và bàn giao đủ.
+- **When — Khi:** KT xác minh chứng từ thực chi đúng 100.000, tham chiếu duy nhất; thử ghi lại cùng chứng từ.
+- **Then — Thì:** P=300.000, H=0, không sai lệch/chưa rõ; nghĩa vụ đã hoàn đủ và nguồn chuyển hoàn tất đúng một lần. Ghi lại chứng từ bị chặn, không cộng trùng hoặc ghi lại kho.
 
 ## US-42 — Xử lý sai lệch hoàn
 

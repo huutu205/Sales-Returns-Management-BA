@@ -91,6 +91,21 @@
 
 **Bằng chứng cần thu:** ID nghĩa vụ/lần chi/tham chiếu, N/P/H, thực chi/đối chiếu, sự việc và trạng thái trước–sau.
 
+## TC-39.05 — Chuẩn bị chi không tự tạo nghĩa vụ
+
+**Nguồn:** US-39 · AC-39.05 · UC-39 · FR-38 · Ngoại lệ · ưu tiên M · Chưa chạy.
+
+**Điều kiện và dữ liệu thử:** Ba fixture độc lập: (A) đổi cùng giá F=0 đã bàn giao; (B) hủy có thực thu chưa được QL duyệt; (C) trả đã chấp nhận F=300.000, có đúng một nghĩa vụ liên kết nguồn N=300.000, giao nhận đủ.
+
+**Bước thực hiện:**
+
+1. KT thử chuẩn bị chi ở A, B.
+2. ở C chuẩn bị lần chi 100.000 và kiểm tra số nghĩa vụ theo nguồn.
+
+**Kết quả kỳ vọng:** A/B không có nghĩa vụ đủ điều kiện, không tạo N hay H. C giữ H=100.000 trên đúng nghĩa vụ có sẵn, N vẫn 300.000 và số nghĩa vụ nguồn vẫn là 1. UC-39 không tự phát sinh nghĩa vụ.
+
+**Bằng chứng cần thu:** ID nghĩa vụ/lần chi/tham chiếu, N/P/H, thực chi/đối chiếu, sự việc và trạng thái trước–sau.
+
 ## TC-40.01 — Chi đúng và lặp
 
 **Nguồn:** US-40 · AC-40.01 · UC-40 · FR-41, FR-04 · Chính · ưu tiên M · Chưa chạy.
@@ -178,6 +193,21 @@
 3. bổ sung căn cứ chắc chắn chưa chi.
 
 **Kết quả kỳ vọng:** Lần đầu giữ H, chặn chi; sau căn cứ chắc chắn H=0,P=0, có thể khởi tạo ID mới.
+
+**Bằng chứng cần thu:** ID nghĩa vụ/lần chi/tham chiếu, N/P/H, thực chi/đối chiếu, sự việc và trạng thái trước–sau.
+
+## TC-41.03 — Bổ sung chứng từ đóng đúng nguồn khi đủ
+
+**Nguồn:** US-41 · AC-41.03 · UC-41 · FR-44 · Chính · ưu tiên M · Chưa chạy.
+
+**Điều kiện và dữ liệu thử:** NVH mẫu N=300.000, P=200.000, H=100.000; lần chi cuối chưa rõ, hồ sơ đổi/trả đã chấp nhận và bàn giao đủ.
+
+**Bước thực hiện:**
+
+1. KT xác minh chứng từ thực chi đúng 100.000, tham chiếu duy nhất.
+2. thử ghi lại cùng chứng từ.
+
+**Kết quả kỳ vọng:** P=300.000, H=0, không sai lệch/chưa rõ; nghĩa vụ đã hoàn đủ và nguồn chuyển hoàn tất đúng một lần. Ghi lại chứng từ bị chặn, không cộng trùng hoặc ghi lại kho.
 
 **Bằng chứng cần thu:** ID nghĩa vụ/lần chi/tham chiếu, N/P/H, thực chi/đối chiếu, sự việc và trạng thái trước–sau.
 

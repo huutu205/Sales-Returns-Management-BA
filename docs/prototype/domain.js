@@ -54,6 +54,7 @@ function activeHold(s,k,ignore){
 function setHold(s,role,source,lines,delta){lines.forEach(l=>movement(s,role,l.sku,source,0,delta*l.qty,0,delta>0?'Giữ tồn':'Giải phóng giữ tồn'))}
 function checkStock(s,lines,ignore){lines.forEach(l=>assert(sku(s,l.sku).active&&sku(s,l.sku).b-activeHold(s,l.sku,ignore)>=l.qty,'Tồn khả dụng không đủ cho '+l.name+'.'))}
 function sourceMethod(s,r){return by(s.invoices,r.invoice).method}
+function touchCustomer(s,customer){if(customer){const c=by(s.customers,customer);if(!c.last||c.last<DAY)c.last=DAY}}
 const sourceDone=s=>s==='accepted'||s==='done';
 const reserved=s=>['approval','ready','recon','accepted','done'].includes(s);
 function remaining(s,invoice,line,ignore){
@@ -78,13 +79,14 @@ function refreshApprovals(s,invoice){
   else if(!requires(s,r)&&r.status==='approval'){r.status='ready'}
  });
 }
-function calculateReturn(s,r,lock=false){
+function calculateReturn(s,r,lock=false,preserve=false){
  const inv=by(s.invoices,r.invoice);assert(inv.status==='complete','Chỉ dùng hóa đơn đã hoàn tất.');
  assert(r.items.length,'Chọn hàng trả.');
  r.items.forEach(i=>{
   const l=by(inv.lines,i.line);assert(i.sku===l.sku,'SKU không khớp hóa đơn.');
   const available=remaining(s,inv.id,l,r.id);assert(available.length>=i.qty,'Lượng hoặc vị trí trả không còn đủ.');
-  const picked=available.slice(0,i.qty);
+  const picked=preserve?i.positions.map(pos=>available.find(z=>z.pos===pos)):available.slice(0,i.qty);
+  assert(picked.length===i.qty&&picked.every(Boolean)&&new Set(picked.map(z=>z.pos)).size===i.qty,'Vị trí quyền trả đã giữ không còn hợp lệ.');
   if(lock) i.positions=picked.map(z=>z.pos);
   i.value=picked.reduce((n,z)=>n+z.value,0);
  });
@@ -142,7 +144,7 @@ const commands={
  },
  resolveSale(s,role,p){
   must(role,'KT');const v=by(s.invoices,p.id);assert(v.status==='recon','Không có khoản thu cần đối soát.');
-  text(p.reason);if(v.paymentState==='mismatch'){assert(p.result==='cancel','Số đã xác minh lệch: chuyển hủy, không sửa giá.');return commands.cancelSaleInternal(s,role,v)}
+  text(p.reason);if(v.paymentState==='mismatch'){assert(p.result==='cancel','Số đã xác minh lệch: chuyển hủy, không sửa giá.');return commands.cancelSaleInternal(s,role,v,p.reason)}
   if(p.result==='unknown'){event(s,role,v.id,'Tiếp tục đối soát',p.reason);return v.id}
   const amt=p.result==='none'?0:int(p.amount);
   if(amt)actualEvent(s,v.id,'thu',amt,v.method,p.ref);
@@ -152,14 +154,14 @@ const commands={
  finishSale(s,role,p){
   must(role,'TN');const v=by(s.invoices,p.id);assert(v.status==='paid'&&v.paid===v.A&&v.hold,'Chưa xác minh đủ thu hoặc chưa giữ tồn.');
   v.lines.forEach(l=>movement(s,role,l.sku,v.id,-l.qty,-l.qty,0,'Xuất bán'));
-  v.hold=false;v.status='complete';v.at=NOW;v.delivery='pending';event(s,role,v.id,'Hoàn tất bán','Chờ bàn giao hàng thực tế');return v.id;
+  v.hold=false;v.status='complete';v.at=NOW;v.delivery='pending';touchCustomer(s,v.customer);event(s,role,v.id,'Hoàn tất bán','Chờ bàn giao hàng thực tế');return v.id;
  },
- cancelSaleInternal(s,role,v){
-  if(v.hold)setHold(s,role,v.id,v.lines,-1);v.hold=false;v.status=v.paid>0?'cancel_approval':'cancelled';event(s,role,v.id,'Quyết định không tiếp tục',v.paid>0?'Chờ quản lý duyệt hoàn thực thu':'Không phát sinh tiền');return v.id;
+ cancelSaleInternal(s,role,v,reason){
+  if(v.hold)setHold(s,role,v.id,v.lines,-1);v.hold=false;v.status=v.paid>0?'cancel_approval':'cancelled';event(s,role,v.id,'Quyết định không tiếp tục',(v.paid>0?'Chờ quản lý duyệt hoàn thực thu':'Không phát sinh tiền')+' · Lý do: '+text(reason));return v.id;
  },
  cancelSale(s,role,p){
   must(role,'TN');const v=by(s.invoices,p.id);assert(['draft','wait','paid'].includes(v.status)||v.status==='recon'&&v.paymentState==='mismatch','Thu chưa rõ hoặc hóa đơn đã kết thúc: không hủy trực tiếp.');
-  text(p.reason);return commands.cancelSaleInternal(s,role,v);
+  text(p.reason);return commands.cancelSaleInternal(s,role,v,p.reason);
  },
  handSale(s,role,p){must(role,'KHO');const v=by(s.invoices,p.id);assert(v.kind==='ban'&&v.status==='complete'&&v.delivery==='pending','Không có bàn giao bán đang chờ.');v.delivery='done';event(s,role,v.id,'Xác nhận giao đủ','Không xuất kho lần hai');return v.id},
  createReturn(s,role,p){
@@ -187,11 +189,11 @@ const commands={
   must(role,'DT');const r=by(s.returns,p.id);assert(['ready','approval'].includes(r.status)&&r.paid===0&&r.type==='doi','Chỉ sửa hàng thay thế khi chưa thu/chấp nhận.');
   const calc=priceLines(s,p.replacement,p.discount||0);checkStock(s,calc.lines,r.id);
   if(r.hold)setHold(s,role,r.id,r.replacement,-1);r.replacement=calc.lines;r.hold=true;setHold(s,role,r.id,r.replacement,1);
-  r.version++;r.approved=null;calculateReturn(s,r,true);r.status='ready';refreshApprovals(s,r.invoice);event(s,role,r.id,'Sửa phương án','Duyệt cũ hết hiệu lực, phiên bản '+r.version);return r.id;
+  r.version++;r.approved=null;calculateReturn(s,r,true,true);r.status='ready';refreshApprovals(s,r.invoice);event(s,role,r.id,'Sửa phương án','Duyệt cũ hết hiệu lực, phiên bản '+r.version);return r.id;
  },
  approveReturn(s,role,p){
   must(role,'QL');const r=by(s.returns,p.id);assert(r.status==='approval','Không còn yêu cầu chờ duyệt.');assert(r.owner!==role,'Cần quản lý khác người gửi.');const reason=text(p.reason);
-  if(p.decision==='deny'){commands.cancelReturnInternal(s,role,r,'rejected');event(s,role,r.id,'Từ chối',reason)}
+  if(p.decision==='deny'){commands.cancelReturnInternal(s,role,r,'rejected',reason);event(s,role,r.id,'Từ chối',reason)}
   else {r.approved={version:r.version,x:xFor(s,r),reason,role};r.status='ready';event(s,role,r.id,'Duyệt ngoại lệ',reason)}
   return r.id;
  },
@@ -202,18 +204,18 @@ const commands={
  },
  resolveTopup(s,role,p){
   must(role,'KT');const r=by(s.returns,p.id);assert(r.status==='recon','Không có thu T cần xác minh.');text(p.reason);
-  if(r.paymentState==='mismatch'){assert(p.result==='cancel','Thu lệch đã xác minh: chuyển hủy.');return commands.cancelReturnInternal(s,role,r,'cancelled')}
+  if(r.paymentState==='mismatch'){assert(p.result==='cancel','Thu lệch đã xác minh: chuyển hủy.');return commands.cancelReturnInternal(s,role,r,'cancelled',p.reason)}
   if(p.result==='unknown'){event(s,role,r.id,'Tiếp tục đối soát',p.reason);return r.id}
   const amount=p.result==='none'?0:int(p.amount);if(amount)actualEvent(s,r.id,'thu',amount,sourceMethod(s,r),p.ref);
   r.paid=amount;r.paymentState=amount===0?'none':amount===r.t?'correct':'mismatch';r.status=amount===r.t||amount===0?'ready':'recon';refreshApprovals(s,r.invoice);event(s,role,r.id,'Đối soát T',p.reason);return r.id;
  },
- cancelReturnInternal(s,role,r,target){
+ cancelReturnInternal(s,role,r,target,reason){
   if(r.hold)setHold(s,role,r.id,r.replacement,-1);r.hold=false; r.cancelTarget=target;
   r.returned=r.items.every(i=>!i.received);
   r.status=r.paid>0?'cancel_approval':r.returned?target:'cancelling';refreshApprovals(s,r.invoice);
-  event(s,role,r.id,'Không tiếp tục','Giải phóng quyền/giữ; trả Q thực tế nếu có');return r.id;
+  event(s,role,r.id,'Không tiếp tục','Giải phóng quyền/giữ; trả Q thực tế nếu có · Lý do: '+text(reason));return r.id;
  },
- cancelReturn(s,role,p){must(role,'DT');const r=by(s.returns,p.id);assert(['draft','ready','approval'].includes(r.status)||r.status==='recon'&&r.paymentState==='mismatch','Không hủy khi đã chấp nhận hoặc thu chưa rõ.');text(p.reason);return commands.cancelReturnInternal(s,role,r,'cancelled')},
+ cancelReturn(s,role,p){must(role,'DT');const r=by(s.returns,p.id);assert(['draft','ready','approval'].includes(r.status)||r.status==='recon'&&r.paymentState==='mismatch','Không hủy khi đã chấp nhận hoặc thu chưa rõ.');text(p.reason);return commands.cancelReturnInternal(s,role,r,'cancelled',p.reason)},
  approveCancel(s,role,p){
   must(role,'QL');const r=p.kind==='ban-huy'?by(s.invoices,p.id):by(s.returns,p.id);
   assert(r.status==='cancel_approval'&&r.paid>0&&r.owner!==role,'Không có đề nghị hủy có thu hợp lệ.');
@@ -232,7 +234,7 @@ const commands={
    const inv={id:id(s,'HD'),kind:'doi',owner:'DT',status:'complete',hold:false,at:NOW,lines:copy(r.replacement),A:r.s,G:r.replacement.reduce((a,l)=>a+l.g,0),D:r.replacement.reduce((a,l)=>a+l.discount,0),discount:0,method:sourceMethod(s,r),customer:by(s.invoices,r.invoice).customer,paid:r.t,credit:r.k,source:r.id,delivery:'pending'};
    s.invoices.unshift(inv);r.newInvoice=inv.id;r.delivery='pending';
   }else r.delivery='done';
-  r.hold=false;r.status='accepted';r.acceptedAt=NOW;
+  r.hold=false;r.status='accepted';r.acceptedAt=NOW;touchCustomer(s,by(s.invoices,r.invoice).customer);
   if(r.f>0)obligation(s,r.id,'tra-doi',r.f,sourceMethod(s,r));
   tryCloseReturn(s,r);event(s,role,r.id,'Chấp nhận trả/đổi','C='+r.c+' · F='+r.f+'; tiền và hàng theo dõi riêng');return r.id;
  },
@@ -277,7 +279,15 @@ const commands={
 function validate(s){
  s.products.forEach(p=>assert(Number.isInteger(p.b)&&Number.isInteger(p.r)&&Number.isInteger(p.u)&&p.b>=p.r&&p.r>=0&&p.u>=0&&p.r===activeHold(s,p.id),'Sai bất biến tồn của '+p.id));
  const positions=new Set();
- s.returns.filter(r=>reserved(r.status)).forEach(r=>r.items.forEach(i=>i.positions.forEach(p=>{let k=r.invoice+'/'+i.line+'/'+p;assert(!positions.has(k),'Quyền trả trùng.');positions.add(k)})));
+ s.returns.filter(r=>reserved(r.status)).forEach(r=>{
+  const inv=by(s.invoices,r.invoice);
+  r.items.forEach(i=>{const line=by(inv.lines,i.line);
+   assert(i.positions.length===i.qty&&i.positions.every(p=>Number.isInteger(p)&&p>=0&&p<line.units.length),'Vị trí quyền trả ngoài hạn mức.');
+   assert(i.value===i.positions.reduce((n,p)=>n+line.units[p],0),'Giá trị dòng trả không khớp vị trí.');
+   i.positions.forEach(p=>{let k=r.invoice+'/'+i.line+'/'+p;assert(!positions.has(k),'Quyền trả trùng.');positions.add(k)})
+  });
+  assert(lockedC(s,r)===r.c&&r.c===r.k+r.f&&r.s===r.k+r.t&&r.t*r.f===0,'Sai bất biến giá trị trả/đổi.');
+ });
  s.obligations.forEach(o=>{assert(o.n>0&&o.p>=0&&o.h>=0&&o.p+o.h<=o.n,'Sai bất biến nghĩa vụ.');assert(o.h=== (openAttempt(o)?.amount||0),'Sai số giữ chi.');if(o.closedAt)assert(o.n===o.p&&o.h===0,'Đóng nghĩa vụ sai.')});
  assert(new Set(s.cash.map(x=>x.ref)).size===s.cash.length,'Trùng chứng từ tiền.');
  assert(new Set(s.obligations.map(x=>x.source)).size===s.obligations.length,'Trùng nghĩa vụ nguồn.');

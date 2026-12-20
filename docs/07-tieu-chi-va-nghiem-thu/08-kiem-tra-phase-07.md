@@ -32,11 +32,11 @@ Các ID RV kế thừa [Phase 06](../06-mo-hinh-he-thong/06-kiem-tra-phase-06.md
 ## 2. Kiểm tra cấu trúc và chất lượng tài liệu
 
 - [x] Có 46 US đúng ID UC và ngữ cảnh; không thêm actor khách/hệ thống hay cấp quyền mới.
-- [x] 124 AC có điều kiện, hành động, kỳ vọng, FR liên quan, gồm chính/ngoại lệ/biên/quyền/đồng thời.
-- [x] 124 TC chức năng từ 124 AC; 15 NT có phương pháp/điều kiện/tiêu chí; 15 UAT có 45 bước và người phụ trách dự kiến.
+- [x] 130 AC có điều kiện, hành động, kỳ vọng, FR liên quan, gồm chính/ngoại lệ/biên/quyền/đồng thời.
+- [x] 130 TC chức năng từ 130 AC; 15 NT có phương pháp/điều kiện/tiêu chí; 15 UAT có 45 bước và người phụ trách dự kiến.
 - [x] RTM có đủ 63 yêu cầu; nguồn Phase 04 và UC Phase 05 không đổi, tất cả FR/NFR có case trực tiếp; 48 FR có UAT liên quan. Không tuyên bố mọi nhánh hoặc mọi cặp UC–FR đã được kiểm thử.
 - [x] Đã soát xét các ví dụ E-01–07, ngưỡng F/X, ranh giới ngày, giữ B/R/Q, quyền trả, tiền thu/chi thật và N/P/H; chỉ kiểm tra công thức và tính nhất quán trong tài liệu.
-- [x] Có mẫu thực thi 139 ID, mẫu 15 UAT, defect log và biên bản chưa ký. Không gắn Pass giả.
+- [x] Có mẫu thực thi 145 ID, mẫu 15 UAT, defect log và biên bản chưa ký. Không gắn Pass giả.
 - [x] Quy ước ưu tiên M/S đúng baseline. Đã phân biệt review prototype và nghiệm thu MVP.
 
 Chạy các validator tại repo:
@@ -59,6 +59,8 @@ python tools/validate_bpmn.py
 | 15 UAT xuyên vai trò | Kịch bản trọng tâm và UI, không thay test chức năng/phi chức năng đầy đủ; UAT ref chỉ liên quan nghiệp vụ. |
 | Dữ liệu fixture logic, không script seed SQL | ERD Phase 06 chưa phải schema vật lý; fixture sẵn sàng để kỹ thuật cụ thể hóa. |
 | CSV + Markdown | CSV lọc/sort trên Excel, Markdown dễ đọc GitHub; không dùng Excel workbook hoặc quản lý test chuyên dụng ở phase này. |
-| Chưa ký nghiệm thu | Dự án cá nhân giả lập, chưa có stakeholder doanh nghiệp thật hay phần mềm MVP; toàn bộ 139 case và 15 UAT Chưa chạy. |
+| Chưa ký nghiệm thu | Dự án cá nhân giả lập, chưa có stakeholder doanh nghiệp thật hay phần mềm MVP; toàn bộ 145 case và 15 UAT Chưa chạy. |
 
 **Đầu ra cho Phase 08:** prototype bám US/AC, ưu tiên luồng UAT bán/đổi/trả/duyệt/hoàn/báo cáo; review NFR-11–14 trong phạm vi UI. Bố cục tiếng Việt, màu trung tính, trạng thái có nhãn, thông báo lỗi rõ, phân tách quyền mô phỏng; không giả lập kết quả backend thành chứng nhận thật.
+
+**Rà soát Phase 09:** 6 tiêu chí bổ sung lấp 10 liên kết UC–FR thiếu kiểm chứng trực tiếp; kết quả thiết kế không phải thực thi UAT.

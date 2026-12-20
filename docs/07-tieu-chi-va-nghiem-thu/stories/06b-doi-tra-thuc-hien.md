@@ -36,6 +36,14 @@
 - **When — Khi:** DT-A hủy; QL-A duyệt hoàn; xem nghĩa vụ; xác minh P đủ.
 - **Then — Thì:** Tạo N=20.000 không phải C/F; giải phóng giữ, không hóa đơn đổi/C; chưa đủ hoàn chờ xử lý hủy, đủ sạch đóng.
 
+### AC-29.04 — Hủy thay vì sửa sau thu chưa rõ
+
+**Loại:** Ngoại lệ · **FR:** FR-28 · **Test:** TC-29.04.
+
+- **Given — Cho trước:** Yêu cầu đổi đã gửi, T chưa rõ; tồn thay thế và vị trí trả còn giữ, phiên bản cũ không còn đủ căn cứ để tiếp tục.
+- **When — Khi:** DT không tiếp tục phương án; thử đổi giá/SKU trực tiếp; KT xác minh chắc chắn chưa thu rồi DT hủy, KHO trả hàng khách nếu đã nhận.
+- **Then — Thì:** Chặn sửa khi chưa rõ, không tự thay giữ hay quyết định. Sau xác minh và quyết định hủy hợp lệ, quyền/giữ được giải phóng, Q giảm đúng khi trả; không tái sử dụng revision đã hủy. Nếu khách muốn đổi tiếp phải lập hồ sơ mới theo quyền trả còn lại.
+
 ## US-30 — Thu thêm tiền khi đổi
 
 **Nguồn:** UC-30 · FR-32, FR-16, FR-17 · ưu tiên M.
